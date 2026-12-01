@@ -45,6 +45,16 @@ work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
   "Ce que dit la notice officielle" box and a fixed introduction.
 - **Cleanup:** unused images, `media.zip` and `exter.jpg` removed.
 
+### Update 4
+
+- **"Certibiocide Autres produits" course removed** (not sold): page deleted
+  (`/certibiocide-autres-produits` → 301 to `/certibiocide-nuisibles.html`), menu,
+  mobile menu, footer, form option, blog card, related cards and guides links
+  removed; the course selector sends TP8/TP15/TP21 to Nuisibles (which covers
+  them, per the ministry notice). Regulatory facts that mention this certificate
+  (3 certificates since 2024, durations, the TP table) are kept, without links.
+- Blog: 40 articles. Sitemap: 50 URLs.
+
 ### Update 3
 
 - **E-mail:** `contact@formapest.com` everywhere (pages, forms, JS, this document).
@@ -81,7 +91,7 @@ work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
 3. `.htaccess` only does: https + no-www, `article1-3` → new posts (301),
    `/page` or `/page/` → `/page.html` (301), real 404. No rewrite is needed for the
    site to work, so it also runs on GitHub Pages as-is.
-4. In Search Console: submit `https://certibiocide.eu/sitemap.xml` (51 URLs).
+4. In Search Console: submit `https://certibiocide.eu/sitemap.xml` (50 URLs).
 5. Check on the live server:
 
 ```bash

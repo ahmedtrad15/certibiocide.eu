@@ -19,6 +19,8 @@ RewriteRule ^(.*)$ https://certibiocide.eu/$1 [R=301,L]
 # 2. Old blog URLs -> new pages
 RewriteRule ^article1(?:\.html)?/?$ /certibiocide-obligatoire.html [R=301,L,NC]
 RewriteRule ^article2(?:\.html)?/?$ /formation-certibiocide-visio-deroulement.html [R=301,L,NC]
+# Formation "Autres produits" retirée : le Certibiocide Nuisibles couvre les TP8, TP15, TP21
+RewriteRule ^certibiocide-autres-produits(?:\.html)?/?$ /certibiocide-nuisibles.html [R=301,L,NC]
 RewriteRule ^article3(?:\.html)?/?$ /financement-certibiocide-cpf-opco.html [R=301,L,NC]
 
 # 3. Extensionless or trailing-slash addresses -> /page.html (one 301)
