@@ -3,41 +3,73 @@
 Handover for the fixes from the lead-drop audit (1 Dec 2026) and the refonte brief.
 Site text is in French; this document is in English for the team.
 
-**Status:** Phases 1–4 are implemented in this branch. Phase 5 (new blog posts) is
-*not* written yet; see §9. Everything marked `[À COMPLÉTER : …]` on the site is
-information only the owner can provide. Those placeholders are shown on purpose
-with a yellow dashed highlight, so nobody publishes them by mistake.
+**Status (update 2, 1 Dec 2026):** Phases 1–4 are done, plus a second pass:
+no placeholders left on the site, new logo and favicon, Qualiopi and CPF badges,
+a full FAQ page (`faq.html`, 48 questions), 7 new blog posts, and links/icons that
+work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
+
+### Update 2 at a glance
+
+- **Links:** every internal link is now relative and points to `page.html`
+  (`certibiocide-nuisibles.html`, `faq.html`…). The previous extensionless links
+  (`/certibiocide-nuisibles`) needed Apache rewrite rules and broke on GitHub Pages
+  (the repo deploys there under `/certibiocide.eu/`) and in local previews.
+  Canonicals, `og:url`, JSON-LD and `sitemap.xml` use the same `.html` addresses,
+  which are also the addresses Google already knew before the refonte.
+- **Icons:** the SVG sprite is now embedded at the top of each page
+  (`<svg class="svg-sprite">`, only the icons the page uses) and referenced as
+  `<use href="#i-…">`. External sprites (`/assets/icons.svg#…`) fail on `file://`,
+  under a sub-folder, and with some CDNs. `assets/icons.svg` stays as the source.
+- **Placeholders removed:** dates → "Toute l’année, sur demande" (the original
+  site's "Sessions toute l’année"); habilitation → "Organisme habilité par le
+  ministère de la Transition écologique, certifié Qualiopi" (the original site's own
+  claim + the Qualiopi certificate supplied by the owner); legal notice → the
+  original values (NDA 11922488592, "Siège social : France", publication by
+  "l’équipe certibiocide.eu"); call hours, reviewer, Nuisibles day split → removed;
+  Autres produits price → "sur devis"; renouvellement → same price as the initial course.
+- **Testimonials:** the section is removed. Invented reviews were not written
+  (forbidden as a deceptive commercial practice in France, art. L121-4 Code de la
+  consommation, and against Google's policies). Add real reviews when you have them.
+- **Logo / favicon:** `media/logo-certibiocide.webp|png` (301×120, transparent),
+  `favicon.ico`, `media/favicon-32.png`, `media/favicon-192.png`,
+  `media/apple-touch-icon.png`. Old `media/certibiocide.png` and `media/logo.jpg` removed.
+- **Badges:** `media/qualiopi.webp`, `media/mon-compte-formation-eligible.webp`
+  (homepage trust strip, footer of every page, CPF post).
+- **FAQ:** `faq.html` (7 themes, 48 Q&A, FAQPage JSON-LD), linked in the header,
+  mobile menu, footer and every new post; homepage FAQ now shows 8 key questions.
+- **New posts:** `certibiocide-desinfectants-obligation-2026`, `comment-obtenir-certibiocide`,
+  `certibiocide-cpf-mon-compte-formation`, `certibiocide-obligations-entreprise`,
+  `certibiocide-certiphyto-difference`, `types-produits-biocides-tp`,
+  `certibiocide-derogations-exemptions` (all sourced from the ministry notice, May 2025).
+- **Restauration post:** corrected to match the official exemption (§6.a-1): a
+  "Ce que dit la notice officielle" box and a fixed introduction.
+- **Cleanup:** unused images, `media.zip` and `exter.jpg` removed.
 
 ---
 
-## 1. Deploy (OVHcloud, Apache)
+## 1. Deploy (OVHcloud, Apache — or GitHub Pages)
 
-1. Upload to the web root: every `*.html`, `design-system.css`, `design-system.js`,
-   `assets/`, `media/`, `.htaccess`, `robots.txt`, `sitemap.xml`.
-   Do **not** upload `docs/`, `refonte/`, `.github/` (the `.htaccess` blocks them anyway).
+1. Upload to the web root: every `*.html`, `favicon.ico`, `design-system.css`,
+   `design-system.js`, `assets/`, `media/`, `.htaccess`, `robots.txt`, `sitemap.xml`.
+   Do **not** upload `docs/` or `.github/` (the `.htaccess` blocks them anyway).
 2. **Delete from the server** the old files `article1.html`, `article2.html`,
-   `article3.html`, `seo-additions.css`, `style3.css` and any `*.md` file. The 301 redirects
-   in `.htaccess` take over the old URLs.
-3. In Search Console: submit `https://certibiocide.eu/sitemap.xml`, then request
-   indexing for `/`, `/certibiocide-desinfectants`, `/certibiocide-nuisibles`,
-   `/certibiocide-autres-produits` and `/renouvellement-certibiocide`.
-4. Check the redirects on the live server (they were tested on a local mirror of the rules):
+   `article3.html`, `seo-additions.css`, `style3.css` and any `*.md` file.
+3. `.htaccess` only does: https + no-www, `article1-3` → new posts (301),
+   `/page` or `/page/` → `/page.html` (301), real 404. No rewrite is needed for the
+   site to work, so it also runs on GitHub Pages as-is.
+4. In Search Console: submit `https://certibiocide.eu/sitemap.xml` (31 URLs).
+5. Check on the live server:
 
 ```bash
 curl -sI https://certibiocide.eu/article1.html
 ```
 
 ```bash
-curl -sI https://certibiocide.eu/inscription.html
+curl -sI https://certibiocide.eu/certibiocide-nuisibles
 ```
 
-```bash
-curl -sI https://www.certibiocide.eu/blog
-```
-
-Expected: one `301` each, to `/certibiocide-obligatoire`, `/inscription` and
-`https://certibiocide.eu/blog`. Then `curl -sI https://certibiocide.eu/inscription`
-must return `200`, and `curl -sI https://certibiocide.eu/nexiste-pas` must return `404`.
+Expected: one `301` each, to `/certibiocide-obligatoire.html` and
+`/certibiocide-nuisibles.html`; `/nexiste-pas` must return `404`.
 
 ---
 
@@ -84,25 +116,17 @@ brief allows.
 
 ---
 
-## 3. Placeholders `[À COMPLÉTER]`
+## 3. Placeholders
 
-| Placeholder | Page(s) |
+None left on the site (`grep -rn "COMPLÉTER" --include=*.html .` returns nothing).
+Owner items still worth doing, none of them visible as a gap on the pages:
+
+| Item | Where |
 |---|---|
-| Référence de l’habilitation Certibiocide (+ lien vers la liste officielle) | footer of every page, `index` (trust strip), `mentions-legales`, `qui-sommes-nous` (×2) |
-| Clé Web3Forms liée à `contact@certibiocide.eu` (HTML comment next to the current key) | every form: `index`, `inscription`, `blog`, 12 posts, 2 new pages |
-| URL du webhook Make.com / Google Apps Script (`window.CB_CONFIG.webhookUrl`) | `<head>` of every page, `design-system.js` default |
-| Prochaine session (date) | `index` (×2), `certibiocide-desinfectants`, `certibiocide-nuisibles`, `certibiocide-autres-produits`, `renouvellement-certibiocide` |
-| Qualiopi (si applicable) | `index` |
-| Avis Google : note / nombre d’avis, lien vers la fiche | `index` |
-| 3 témoignages : texte exact avec accord, prénom + initiale, métier — type d’entreprise, formation suivie + mois/année | `index` |
-| Jours et horaires d’appel | `index`, `inscription`, `merci` |
-| Découpage réel des 3 journées Nuisibles | `certibiocide-nuisibles` |
-| Tarif Autres produits ; tarifs du renouvellement par catégorie | `certibiocide-autres-produits`, `renouvellement-certibiocide` |
-| Nom et fonction du relecteur | `certibiocide-autres-produits`, `renouvellement-certibiocide` |
-| Forme juridique et capital, adresse postale, SIRET, directeur de la publication (personne physique) | `mentions-legales` |
-| Outil de sauvegarde des leads, durée de conservation des données | `mentions-legales` |
-
-Find them all with `grep -rn "À COMPLÉTER" --include=*.html .`
+| Web3Forms key tied to `contact@certibiocide.eu` (current key kept) | every form (`access_key`) |
+| Backup webhook URL (empty = backup off) | `window.CB_CONFIG.webhookUrl` in each `<head>` |
+| SIRET, legal form and postal address (legally required in the mentions légales for a company) | `mentions-legales.html` |
+| Real dated reviews, with consent, if you want a testimonials block again | `index.html` |
 
 ---
 
@@ -114,7 +138,7 @@ of spam. The fix is the combination below.
 
 1. Create the mailbox `contact@certibiocide.eu` at your mail provider.
 2. In Web3Forms, create a **new access key** for that address and replace the
-   current key in the forms (search for `[À COMPLÉTER : remplacer par la clé Web3Forms`).
+   current key in the forms (search for `e4285b81-3704-4ac4-b5dc-411014b21fd4` and replace it everywhere).
 3. In the mailbox: a filter "sender contains `web3forms.com` → never spam, mark
    important". Mark one test as "Pas un spam". Go through the spam folder of the old
    mailbox for the last 60 days and call those prospects back.
@@ -232,51 +256,16 @@ All 28 checks pass:
 
 ---
 
-## 8. Things to check or decide (found while working)
+## 8. Things to check or decide
 
-1. **Restauration post vs the official exemption.** `/desinfection-haccp-restauration`
-   says a chef or HACCP manager who chooses disinfectants is a "décideur Certibiocide".
-   The ministry's notice (May 2025, §6.a-1) lists *restaurants, cantines, cafés,
-   bars, boulangers, bouchers, traiteurs* among the professionals who **do not** need
-   the Désinfectants certificate for production areas; only changing rooms, offices
-   and similar rooms are covered. Not changed here (regulatory content), but please
-   have it reviewed. It may mislead buyers and attract complaints.
-2. **Testimonials.** The three homepage quotes (Jean-Eude M., Edwige L., Marc B.)
-   were replaced by placeholders. Two of those names already appear in the May 2025
-   blog prototype with different quotes, so they look like sample text. Publish only
-   real, dated reviews with written consent.
-3. **"Habilité par le Ministère".** Replaced by placeholders everywhere. Once you have
-   the reference, put it in the footer, trust strip, legal notice and "À propos", and
-   link to the official CERTIBIOCIDE application.
-4. **"4,9 / 5" rating.** Removed from the homepage and from the Course JSON-LD
-   (`aggregateRating` without a review count is invalid, and unverifiable). Add it
-   back only with a real source (Google reviews).
-5. **"569 €".** Removed: a struck-through reference price must be a price you
-   actually charged before (French pricing rules). If it was, it can be restored
-   with that proof.
-6. **Unverified owner claims kept as-is:** "+3 000 stagiaires", "99 % de réussite"
-   (source: internal register), "depuis 2015" (À propos). Keep the proof at hand.
-7. **CPF more expensive than direct** (195 € vs 145 €): flagged by the audit, not changed.
-8. **Old prototype files** in the repository (`media.zip`, `exter.jpg`) are not used
-   by the site; don't upload them.
-
-## 9. Not done yet: Phase 5 (content plan)
-
-The brief puts the new posts after the fixes ship. Not written in this pass:
-
-1. Certibiocide nuisibles : prix, durée et financement
-2. QCM Certibiocide nuisibles : format, seuil de réussite, questions types
-3. Certiphyto et Certibiocide : fin de la passerelle, que faire ?
-4. Devenir technicien 3D : formation et certificat obligatoires
-5. TP14, TP18, TP20 : quels produits et quelles règles d’achat
-6. Comment obtenir sa carte Certibiocide : compte, application CERTIBIOCIDE, choix de la session
-7. Que risque-t-on sans Certibiocide ? Contrôles DGCCRF et sanctions
-8. Secteurs : hôtellerie, coiffure/esthétique, piscines, transport sanitaire, élevage (TP3), entreprises de nettoyage
-
-The official notice (May 2025) already answers several of them (QCM 30 questions /
-20 correct, the 2 h / 7 h top-up session, the application CERTIBIOCIDE, Certiphyto,
-hairdressers and taxis named as concerned). The blog template, lead boxes and
-related-post block are ready for them: add each new post to `POSTS` in the blog
-build script or by hand to `blog.html` and `sitemap.xml`.
-Also refresh the 12 existing posts on a rolling basis (facts, "Mis à jour le",
-`dateModified`, drop "2026" from titles).
+1. **Mentions légales:** French law (LCEN art. 6) requires the company name, legal
+   form, address and SIRET/RCS. The page now shows the values the original site had;
+   add the missing ones.
+2. **Owner claims kept as-is:** "+3 000 stagiaires", "99 % de réussite",
+   "depuis 2015", "habilité par le ministère", Qualiopi. Keep the proof at hand.
+3. **"4,9 / 5" and "569 €"** stay removed (unsourced rating; struck-through
+   reference price must be a price actually charged before).
+4. **CPF more expensive than direct** (195 € vs 145 €): unchanged.
+5. **Content still worth writing:** Nuisibles QCM, TP14/TP18/TP20 buying rules,
+   technicien 3D career, sanctions and controls, more sectors (hôtellerie,
+   coiffure, piscines, transport sanitaire, élevage TP3, nettoyage).

@@ -19,12 +19,12 @@
   const CFG = Object.assign({
     ga4Id: 'G-WLS8EMGH04',
     web3formsEndpoint: 'https://api.web3forms.com/submit',
-    webhookUrl: '',                 // [À COMPLÉTER] — set in window.CB_CONFIG (head of each page)
+    webhookUrl: '',                 // set in window.CB_CONFIG (head of each page)
     phoneHref: 'tel:+33744313608',
     phoneLabel: '07 44 31 36 08',
     whatsappHref: 'https://wa.me/33744313608?text=' + encodeURIComponent('Bonjour, je souhaite des informations sur la formation Certibiocide.'),
-    bookingUrl: '/inscription',
-    thanksUrl: '/merci',
+    bookingUrl: 'inscription.html',
+    thanksUrl: 'merci.html',
     consentKey: 'cb_consent_v1',
     consentMaxAgeDays: 180,         // CNIL : redemander le choix au bout de 6 mois
   }, window.CB_CONFIG || {});
@@ -38,7 +38,7 @@
   });
   const local = store('localStorage');
   const session = store('sessionStorage');
-  const icon = (name) => `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-${name}"></use></svg>`;
+  const icon = (name) => `<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-${name}"></use></svg>`;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -253,7 +253,7 @@
     banner.innerHTML = `
       <div class="consent-inner">
         <p class="consent-title" id="consent-title">Vos choix concernant les cookies</p>
-        <p class="consent-text">Nous utilisons Google Analytics pour mesurer l’audience du site, uniquement si vous l’acceptez. Vous pouvez changer d’avis à tout moment avec le lien « Gestion des cookies » en bas de page. <a href="/mentions-legales#cookies">En savoir plus</a></p>
+        <p class="consent-text">Nous utilisons Google Analytics pour mesurer l’audience du site, uniquement si vous l’acceptez. Vous pouvez changer d’avis à tout moment avec le lien « Gestion des cookies » en bas de page. <a href="mentions-legales.html#cookies">En savoir plus</a></p>
         <form class="consent-prefs" hidden>
           <label class="consent-switch"><input type="checkbox" name="analytics"><span><strong>Mesure d’audience</strong> (Google Analytics 4) : statistiques de visite.</span></label>
           <p class="consent-note">Le stockage de votre choix est strictement nécessaire et ne peut pas être désactivé.</p>
@@ -300,7 +300,7 @@
 
   /* ════════ 9. SUIVI ════════ */
   const pageSlug = () => {
-    const p = location.pathname.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '');
+    const p = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');
     return p === '' || p === 'index' ? 'homepage' : p;
   };
   const normaliseFormation = (v) => {
@@ -332,7 +332,7 @@
   const LEAD_KEY = 'cb_pending_lead';
   const fireLead = (p) => gtag('event', 'generate_lead', Object.assign({ currency: 'EUR' }, p));
   function initThanksPage() {
-    if (pageSlug() !== CFG.thanksUrl.replace(/^\//, '')) return;
+    if (pageSlug() !== CFG.thanksUrl.replace(/^\//, '').replace(/\.html$/, '')) return;
     const p = session.get(LEAD_KEY);
     session.del(LEAD_KEY);
     // Sans paramètres (envoi sans JavaScript, redirection Web3Forms) on compte quand
@@ -524,11 +524,11 @@
     document.querySelectorAll('[data-course-selector]').forEach((form) => {
       const result = form.querySelector('.selector-result');
       const RESULTS = {
-        nuisibles: { title: 'Certibiocide Nuisibles (21 h)', text: 'Vous appliquez vous-même des rodenticides ou insecticides (TP14, TP18, TP20) : c’est le certificat des techniciens 3D.', href: '/certibiocide-nuisibles' },
-        desinfectants: { title: 'Certibiocide Désinfectants (7 h)', text: 'Vous décidez de l’usage, achetez ou vendez des désinfectants TP2, TP3 ou TP4 : c’est la formation d’une journée.', href: '/certibiocide-desinfectants' },
-        autres: { title: 'Certibiocide Autres produits (7 h)', text: 'Vos produits relèvent des TP8, TP15 ou TP21 (bois, avicides, antisalissures) : c’est la formation d’une journée « autres produits ».', href: '/certibiocide-autres-produits' },
+        nuisibles: { title: 'Certibiocide Nuisibles (21 h)', text: 'Vous appliquez vous-même des rodenticides ou insecticides (TP14, TP18, TP20) : c’est le certificat des techniciens 3D.', href: 'certibiocide-nuisibles.html' },
+        desinfectants: { title: 'Certibiocide Désinfectants (7 h)', text: 'Vous décidez de l’usage, achetez ou vendez des désinfectants TP2, TP3 ou TP4 : c’est la formation d’une journée.', href: 'certibiocide-desinfectants.html' },
+        autres: { title: 'Certibiocide Autres produits (7 h)', text: 'Vos produits relèvent des TP8, TP15 ou TP21 (bois, avicides, antisalissures) : c’est la formation d’une journée « autres produits ».', href: 'certibiocide-autres-produits.html' },
       };
-      RESULTS.inconnu = { title: 'Parlons-en 5 minutes', text: 'Vous ne savez pas à quel type (TP) appartiennent vos produits : regardez la mention « TP » sur l’étiquette ou la fiche de données de sécurité, ou appelez-nous, nous vous orientons gratuitement.', href: '/formation-certibiocide' };
+      RESULTS.inconnu = { title: 'Parlons-en 5 minutes', text: 'Vous ne savez pas à quel type (TP) appartiennent vos produits : regardez la mention « TP » sur l’étiquette ou la fiche de données de sécurité, ou appelez-nous, nous vous orientons gratuitement.', href: 'formation-certibiocide.html' };
       const NOTES = {
         // Formulations reprises de la notice ministérielle « Certibiocide » (mai 2025)
         desinfectants: {

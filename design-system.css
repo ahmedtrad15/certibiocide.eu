@@ -2569,3 +2569,29 @@ details.article-toc[open] > summary { margin-bottom: var(--space-3); }
 .ds-logo { min-height: var(--target); display: flex; align-items: center; }
 .btn--sm { min-height: var(--target); }
 .article-parent-link-text a { display: inline-flex; align-items: center; min-height: var(--target); }
+
+/* ═════════════════════════════════════════════════════════════════
+   29. Logo 2026, badges Qualiopi / CPF, FAQ, sprite inline
+   ═════════════════════════════════════════════════════════════════ */
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ds-logo img { height: 52px; width: auto; max-width: none; }
+@media (max-width: 768px) { .ds-logo img { height: 46px; } }
+.ds-footer-logo { height: 56px; padding: 6px 10px; }
+.ds-footer-badges { display: flex; gap: var(--space-3); align-items: center; margin-block: var(--space-4); flex-wrap: wrap; }
+.ds-footer-badges img { height: 72px; width: auto; background: white; border-radius: var(--radius-md); padding: 4px; }
+
+.trust-item--logo img { height: 56px; width: auto; flex-shrink: 0; }
+
+.figure-inline { margin: var(--space-4) 0; }
+.figure-inline img { width: 180px; height: auto; }
+
+.notice-officielle { margin-bottom: var(--space-6); }
+
+.faq-chips { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.faq-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border-radius: 999px; border: 1px solid var(--color-border); background: white; color: var(--color-text-primary); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
+.faq-chip:hover, .faq-chip:focus-visible { border-color: var(--color-brand); color: var(--color-brand-dark); }
+.faq-page { padding-block: var(--space-10); }
+.faq-group { margin-bottom: var(--space-10); scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.faq-group-title { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+.accordion-body a { color: var(--color-brand-dark); font-weight: 600; }
+.ds-mobile-menu-logo { height: 44px; width: auto; }
