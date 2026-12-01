@@ -494,7 +494,7 @@
      (clavier virtuel) : elle ne recouvre jamais un bouton d'envoi. */
   function initActionBar() {
     if (document.body.hasAttribute('data-no-action-bar') || document.querySelector('.action-bar')) return;
-    const course = { 'certibiocide-desinfectants': 'desinfectants', 'certibiocide-nuisibles': 'nuisibles', 'certibiocide-autres-produits': 'autres', 'renouvellement-certibiocide': 'renouvellement' }[pageSlug()];
+    const course = { 'certibiocide-desinfectants': 'desinfectants', 'certibiocide-nuisibles': 'nuisibles', 'renouvellement-certibiocide': 'renouvellement' }[pageSlug()];
     const booking = course ? `${CFG.bookingUrl}?formation=${course}` : CFG.bookingUrl;
     const bar = document.createElement('nav');
     bar.className = 'action-bar';
@@ -526,7 +526,7 @@
       const RESULTS = {
         nuisibles: { title: 'Certibiocide Nuisibles (21 h)', text: 'Vous appliquez vous-même des rodenticides ou insecticides (TP14, TP18, TP20) : c’est le certificat des techniciens 3D.', href: 'certibiocide-nuisibles.html' },
         desinfectants: { title: 'Certibiocide Désinfectants (7 h)', text: 'Vous décidez de l’usage, achetez ou vendez des désinfectants TP2, TP3 ou TP4 : c’est la formation d’une journée.', href: 'certibiocide-desinfectants.html' },
-        autres: { title: 'Certibiocide Autres produits (7 h)', text: 'Vos produits relèvent des TP8, TP15 ou TP21 (bois, avicides, antisalissures) : c’est la formation d’une journée « autres produits ».', href: 'certibiocide-autres-produits.html' },
+        autres: { title: 'Certibiocide Nuisibles (21 h)', text: 'Vos produits relèvent des TP8, TP15 ou TP21 (bois, avicides, antisalissures) : le Certibiocide Nuisibles les couvre aussi. C’est la formation que nous proposons pour ces produits.', href: 'certibiocide-nuisibles.html' },
       };
       RESULTS.inconnu = { title: 'Parlons-en 5 minutes', text: 'Vous ne savez pas à quel type (TP) appartiennent vos produits : regardez la mention « TP » sur l’étiquette ou la fiche de données de sécurité, ou appelez-nous, nous vous orientons gratuitement.', href: 'formation-certibiocide.html' };
       const NOTES = {
@@ -542,9 +542,9 @@
           vend: 'Le certificat « nuisibles » est aussi exigé des distributeurs de ces produits.',
         },
         autres: {
-          applique: 'Si vous avez déjà le Certibiocide Nuisibles, il couvre aussi ces produits.',
-          achete: 'Si vous avez déjà le Certibiocide Nuisibles, il couvre aussi ces produits.',
-          vend: 'Si vous avez déjà le Certibiocide Nuisibles, il couvre aussi ces produits.',
+          applique: 'Selon la notice du ministère, le Certibiocide Nuisibles couvre aussi les TP8, TP15 et TP21.',
+          achete: 'Selon la notice du ministère, le Certibiocide Nuisibles couvre aussi les TP8, TP15 et TP21.',
+          vend: 'Selon la notice du ministère, le Certibiocide Nuisibles couvre aussi les TP8, TP15 et TP21.',
         },
       };
       form.addEventListener('change', () => {
