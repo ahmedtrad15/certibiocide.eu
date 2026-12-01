@@ -2,27 +2,27 @@
 <html lang="fr">
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WLS8EMGH04"></script>
+  <!-- Google Analytics 4 — Consent Mode v2 (gtag.js est chargé par design-system.js uniquement après consentement) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500});
     gtag('js', new Date());
     gtag('config', 'G-WLS8EMGH04');
+    window.CB_CONFIG = { webhookUrl: '' /* [À COMPLÉTER : URL du webhook Make.com / Google Apps Script] */ };
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exemptions Certibiocide pour professionnels de santé : médecins, infirmières, vétérinaires 2026 | Certibiocide-Formation</title>
+  <title>Exemptions Certibiocide pour professionnels de santé : médecins, infirmières, vétérinaires 2026 | certibiocide.eu</title>
   <meta name="description" content="Médecins, infirmières, vétérinaires : êtes-vous exemptés du Certibiocide Désinfectants ? Conditions précises des exemptions partielles pour les professionnels de santé réglementés en 2026.">
   <link rel="canonical" href="https://certibiocide.eu/exemption-certibiocide-professionnels-sante">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="design-system.css">
   <link rel="stylesheet" href="seo-additions.css">
-  <link rel="icon" type="image/x-icon" href="media/logo.jpg">
+  <link rel="icon" type="image/jpeg" href="/media/logo.jpg">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Exemptions Certibiocide pour professionnels de santé 2026">
@@ -97,60 +97,98 @@
 <body>
 
   <!-- HEADER -->
-  <header class="ds-header" role="banner">
+  <header class="ds-header">
     <div class="ds-header-inner">
-      <a href="index.html" class="ds-logo"><img src="media/certibiocide.png" alt="certibiocide.eu" height="44"></a>
+      <a href="/" class="ds-logo" aria-label="certibiocide.eu — Accueil">
+        <img src="/media/certibiocide.png" alt="certibiocide.eu" width="101" height="44">
+      </a>
+
       <nav class="ds-nav" aria-label="Navigation principale">
         <div class="ds-nav-item">
-          <button class="ds-nav-link" aria-haspopup="true" aria-expanded="false">
-            Nos formations <i class="fas fa-chevron-down" style="font-size:10px;margin-left:4px;"></i>
+          <button class="ds-nav-link" type="button" aria-expanded="false" aria-controls="menu-formations">
+            Nos formations <svg class="icon icon--xs" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-chevron-down"></use></svg>
           </button>
-          <div class="ds-dropdown" role="menu">
-            <a class="ds-dropdown-item" href="certibiocide-desinfectants.html" role="menuitem">
-              <div class="ds-dropdown-icon" style="background:var(--cocon-desinfectants-bg);color:var(--cocon-desinfectants);">🧴</div>
-              <div>
-                <div class="ds-dropdown-text-title">Certibiocide Désinfectants (7h) <span class="ds-nav-badge">🔥 Obligatoire 2026</span></div>
-                <div class="ds-dropdown-text-desc">TP2, TP3, TP4 — Décideurs, acquéreurs, distributeurs</div>
-              </div>
+          <div class="ds-dropdown" id="menu-formations">
+            <a class="ds-dropdown-item" href="/certibiocide-desinfectants">
+              <span class="ds-dropdown-icon ds-dropdown-icon--desinfectants"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-spray"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Désinfectants (7 h)</span>
+                <span class="ds-dropdown-text-desc">TP2, TP3, TP4 — décideurs, acquéreurs, distributeurs</span>
+              </span>
             </a>
-            <a class="ds-dropdown-item" href="certibiocide-nuisibles.html" role="menuitem">
-              <div class="ds-dropdown-icon" style="background:var(--cocon-nuisibles-bg);color:var(--cocon-nuisibles);">🐀</div>
-              <div>
-                <div class="ds-dropdown-text-title">Certibiocide Nuisibles (21h)</div>
-                <div class="ds-dropdown-text-desc">TP14, TP18, TP20 — Techniciens 3D</div>
-              </div>
+            <a class="ds-dropdown-item" href="/certibiocide-nuisibles">
+              <span class="ds-dropdown-icon ds-dropdown-icon--nuisibles"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-bug"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Nuisibles (21 h)</span>
+                <span class="ds-dropdown-text-desc">TP14, TP18, TP20 — techniciens 3D</span>
+              </span>
+            </a>
+            <a class="ds-dropdown-item" href="/certibiocide-autres-produits">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-flask"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Autres produits (7 h)</span>
+                <span class="ds-dropdown-text-desc">TP8, TP15, TP21</span>
+              </span>
+            </a>
+            <hr class="ds-dropdown-sep">
+            <a class="ds-dropdown-item" href="/renouvellement-certibiocide">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-refresh"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Renouvellement Certibiocide</span>
+                <span class="ds-dropdown-text-desc">Validité 5 ans, démarches</span>
+              </span>
+            </a>
+            <a class="ds-dropdown-item" href="/formation-certibiocide">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-list"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Comparer les formations</span>
+                <span class="ds-dropdown-text-desc">Quelle certification choisir ?</span>
+              </span>
             </a>
           </div>
         </div>
-        <a class="ds-nav-link" href="reglementation-biocide-france.html">Réglementation</a>
-        <a class="ds-nav-link" href="blog.html">Blog</a>
-        <a class="ds-nav-link" href="qui-sommes-nous.html">À propos</a>
+        <a class="ds-nav-link" href="/reglementation-biocide-france">Réglementation</a>
+        <a class="ds-nav-link active" href="/blog">Blog</a>
+        <a class="ds-nav-link" href="/qui-sommes-nous">À propos</a>
       </nav>
+
       <div class="ds-nav-actions">
-        <a href="index.html#contact" class="btn btn--secondary btn--sm">Contact</a>
-        <a href="inscription.html" class="btn btn--primary btn--sm">Réserver ma session →</a>
+        <a href="/#contact" class="btn btn--secondary btn--sm">Contact</a>
+        <a href="/inscription" class="btn btn--primary btn--sm">Réserver ma session</a>
       </div>
-      <button class="ds-burger" aria-label="Ouvrir le menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+
+      <button class="ds-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-menu"></use></svg>
+      </button>
     </div>
   </header>
-  <div class="ds-mobile-menu" role="dialog" aria-label="Menu mobile">
+
+  <div class="ds-mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="ds-mobile-menu-header">
-      <img src="media/certibiocide.png" alt="" height="36">
-      <button class="ds-mobile-close" aria-label="Fermer"><i class="fas fa-times" style="font-size:1.4rem;"></i></button>
+      <img src="/media/certibiocide.png" alt="" width="83" height="36">
+      <button class="ds-mobile-close" type="button" aria-label="Fermer le menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-x"></use></svg></button>
     </div>
-    <nav>
-      <a href="certibiocide-desinfectants.html" style="display:block;padding:var(--space-4) 0;border-bottom:1px solid var(--color-border);font-weight:600;">🧴 Désinfectants <span class="ds-nav-badge">2026</span></a>
-      <a href="certibiocide-nuisibles.html" style="display:block;padding:var(--space-4) 0;border-bottom:1px solid var(--color-border);">🐀 Nuisibles</a>
-      <a href="blog.html" style="display:block;padding:var(--space-4) 0;border-bottom:1px solid var(--color-border);">Blog</a>
-      <div style="margin-top:var(--space-6);"><a href="inscription.html" class="btn btn--primary btn--lg" style="width:100%;justify-content:center;">Réserver ma session →</a></div>
+    <nav class="ds-mobile-nav" aria-label="Navigation mobile">
+      <a href="/certibiocide-desinfectants" class="ds-mobile-nav-link">Certibiocide Désinfectants</a>
+      <a href="/certibiocide-nuisibles" class="ds-mobile-nav-link">Certibiocide Nuisibles</a>
+      <a href="/certibiocide-autres-produits" class="ds-mobile-nav-link">Certibiocide Autres produits</a>
+      <a href="/renouvellement-certibiocide" class="ds-mobile-nav-link">Renouvellement</a>
+      <a href="/reglementation-biocide-france" class="ds-mobile-nav-link">Réglementation</a>
+      <a href="/blog" class="ds-mobile-nav-link">Blog</a>
+      <a href="/qui-sommes-nous" class="ds-mobile-nav-link">À propos</a>
+      <div class="ds-mobile-actions">
+        <a href="/inscription" class="btn btn--primary btn--lg">Réserver ma session</a>
+        <a href="/#contact" class="btn btn--secondary btn--lg">Nous contacter</a>
+        <a href="tel:+33744313608" class="btn btn--secondary btn--lg"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> 07 44 31 36 08</a>
+      </div>
     </nav>
   </div>
 
   <!-- BREADCRUMB -->
   <nav class="breadcrumb-nav" aria-label="Fil d'Ariane">
     <ol class="breadcrumb-list">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="certibiocide-desinfectants.html">Certibiocide Désinfectants</a></li>
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/certibiocide-desinfectants">Certibiocide Désinfectants</a></li>
       <li aria-current="page">Exemptions professionnels de santé</li>
     </ol>
   </nav>
@@ -159,11 +197,11 @@
   <section class="article-hero-section">
     <div class="article-hero-container">
       <div class="article-hero-meta">
-        <span class="certibio-tag">Cocon 3 — Page-fille 8</span>
+        <span class="certibio-tag">Réglementation</span>
         <span class="article-date">Mis à jour le 17 mai 2026</span>
       </div>
       <h1>Exemptions Certibiocide pour les professionnels de santé : médecins, infirmières, vétérinaires</h1>
-      <p class="article-chapeau">Certains professionnels de santé bénéficient d'<strong>exemptions partielles</strong> au dispositif <a href="certibiocide-desinfectants.html">Certibiocide Désinfectants</a>, dans le cadre strict de leur exercice professionnel réglementé. Mais ces exemptions ont des limites précises — et de nombreux professionnels de santé sont malgré tout soumis à l'obligation dès lors qu'ils exercent un rôle de <a href="decideur-acquereur-distributeur.html">décideur ou d'acquéreur</a>. Ce guide clarifie les conditions exactes.</p>
+      <p class="article-chapeau">Certains professionnels de santé bénéficient d'<strong>exemptions partielles</strong> au dispositif <a href="/certibiocide-desinfectants">Certibiocide Désinfectants</a>, dans le cadre strict de leur exercice professionnel réglementé. Mais ces exemptions ont des limites précises — et de nombreux professionnels de santé sont malgré tout soumis à l'obligation dès lors qu'ils exercent un rôle de <a href="/decideur-acquereur-distributeur">décideur ou d'acquéreur</a>. Ce guide clarifie les conditions exactes.</p>
     </div>
   </section>
 
@@ -191,11 +229,11 @@
         <section id="en-bref" class="encadre-bref">
           <h2>En bref — l'essentiel en 5 points</h2>
           <ul>
-            <li><i class="fas fa-check"></i> Les exemptions sont <strong>partielles et conditionnées</strong> : elles ne couvrent que l'usage dans le cadre strict de l'exercice professionnel réglementé.</li>
-            <li><i class="fas fa-check"></i> Un médecin qui <strong>choisit les protocoles de désinfection de son cabinet</strong> (décideur) ou <strong>achète les biocides</strong> (acquéreur) n'est plus couvert par l'exemption.</li>
-            <li><i class="fas fa-check"></i> Les <strong>vétérinaires</strong> ont une exemption pour les produits TP3 dans leur exercice, mais peuvent être soumis à l'obligation pour les biocides TP2.</li>
-            <li><i class="fas fa-check"></i> En cas de <strong>doute sur votre situation</strong>, le principe de précaution recommande d'obtenir le Certibiocide.</li>
-            <li><i class="fas fa-check"></i> La <a href="certibiocide-desinfectants.html">formation Certibiocide Désinfectants (7h en visio)</a> reste ouverte à tous les professionnels de santé qui souhaitent se certifier.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> Les exemptions sont <strong>partielles et conditionnées</strong> : elles ne couvrent que l'usage dans le cadre strict de l'exercice professionnel réglementé.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> Un médecin qui <strong>choisit les protocoles de désinfection de son cabinet</strong> (décideur) ou <strong>achète les biocides</strong> (acquéreur) n'est plus couvert par l'exemption.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> Les <strong>vétérinaires</strong> ont une exemption pour les produits TP3 dans leur exercice, mais peuvent être soumis à l'obligation pour les biocides TP2.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> En cas de <strong>doute sur votre situation</strong>, le principe de précaution recommande d'obtenir le Certibiocide.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> La <a href="/certibiocide-desinfectants">formation Certibiocide Désinfectants (7h en visio)</a> reste ouverte à tous les professionnels de santé qui souhaitent se certifier.</li>
           </ul>
         </section>
 
@@ -254,7 +292,7 @@
 
         <section id="veterinaires">
           <h2>Vétérinaires : conditions d'exemption</h2>
-          <p>Les <strong>vétérinaires</strong> bénéficient d'une exemption pour les biocides <a href="tp2-tp3-tp4-difference.html">TP3</a> (hygiène vétérinaire) utilisés dans le cadre strict de leur exercice vétérinaire réglementé — désinfection des espaces de soins, équipements vétérinaires dans le cadre de consultations et soins aux animaux.</p>
+          <p>Les <strong>vétérinaires</strong> bénéficient d'une exemption pour les biocides <a href="/tp2-tp3-tp4-difference">TP3</a> (hygiène vétérinaire) utilisés dans le cadre strict de leur exercice vétérinaire réglementé — désinfection des espaces de soins, équipements vétérinaires dans le cadre de consultations et soins aux animaux.</p>
 
           <h3>Limites de l'exemption vétérinaire</h3>
           <ul>
@@ -298,7 +336,7 @@
           <p>En pratique, la grande majorité des professionnels de santé qui gèrent leur propre cabinet ou structure sont soumis à l'obligation pour au moins un de ces rôles.</p>
 
           <div class="encadre-retenir">
-            <strong>Notre recommandation :</strong> en cas de doute sur votre situation, contactez votre conseil de l'ordre professionnel ou la DGCCRF de votre département. La <a href="certibiocide-desinfectants.html">formation Certibiocide Désinfectants (7h en visioconférence)</a> reste la solution la plus simple pour lever toute ambiguïté et garantir votre conformité.
+            <strong>Notre recommandation :</strong> en cas de doute sur votre situation, contactez votre conseil de l'ordre professionnel ou la DGCCRF de votre département. La <a href="/certibiocide-desinfectants">formation Certibiocide Désinfectants (7h en visioconférence)</a> reste la solution la plus simple pour lever toute ambiguïté et garantir votre conformité.
           </div>
         </section>
 
@@ -307,8 +345,8 @@
           <div class="cta-milieu-content">
             <h3>Levez toute ambiguïté — certifiez-vous en 1 journée</h3>
             <p>Formation Certibiocide Désinfectants 7h · 100 % en visioconférence · Taux de réussite 99 %</p>
-            <a href="inscription.html" class="btn btn--primary btn--lg">Réserver ma session →</a>
-            <a href="index.html#contact" class="btn btn--cta-outline btn--lg">Nous poser une question</a>
+            <a href="/inscription" class="btn btn--primary btn--lg">Réserver ma session →</a>
+            <a href="/#contact" class="btn btn--cta-outline btn--lg">Nous poser une question</a>
           </div>
         </div>
 
@@ -360,19 +398,19 @@
           <h2>Professionnels de santé : clarifiez votre obligation Certibiocide</h2>
           <p>Formation 7h en visioconférence · Taux de réussite 99 % · Certificat sous 24h</p>
           <div class="cta-buttons">
-            <a href="inscription.html" class="btn btn--primary btn--lg">Réserver ma session →</a>
-            <a href="index.html#contact" class="btn btn--cta-outline btn--lg">Poser une question</a>
+            <a href="/inscription" class="btn btn--primary btn--lg">Réserver ma session →</a>
+            <a href="/#contact" class="btn btn--cta-outline btn--lg">Poser une question</a>
           </div>
         </div>
 
         <!-- BOÎTE AUTEUR -->
         <div class="author-box">
           <div class="author-avatar">
-            <img src="media/poste.png" alt="Auteur — expert 3D certibiocide.eu" width="80" height="80" loading="lazy">
+            <img src="/media/poste.png" alt="Auteur — expert 3D certibiocide.eu" width="80" height="80" loading="lazy">
           </div>
           <div class="author-info">
             <p class="author-name">Rédigé par l'équipe pédagogique de certibiocide.eu</p>
-            <p class="author-bio">Nos articles sont rédigés et relus par des <strong>formateurs terrain en activité</strong> — dératiseurs, désinsectiseurs et hygiénistes professionnels avec plusieurs années d'expérience dans le secteur 3D. <a href="qui-sommes-nous.html">En savoir plus sur notre équipe →</a></p>
+            <p class="author-bio">Nos articles sont rédigés et relus par des <strong>formateurs terrain en activité</strong> — dératiseurs, désinsectiseurs et hygiénistes professionnels avec plusieurs années d'expérience dans le secteur 3D. <a href="/qui-sommes-nous">En savoir plus sur notre équipe →</a></p>
           </div>
         </div>
 
@@ -380,10 +418,10 @@
         <div class="articles-lies">
           <h3>Sur le même sujet</h3>
           <ul>
-            <li><a href="certibiocide-desinfectants.html">Formation Certibiocide Désinfectants : obligation 2026 et déroulé complet</a></li>
-            <li><a href="decideur-acquereur-distributeur.html">Décideur, acquéreur, distributeur : quel rôle, quelle obligation ?</a></li>
-            <li><a href="desinfection-milieu-hospitalier.html">Désinfection en milieu hospitalier et Certibiocide</a></li>
-            <li><a href="tp2-tp3-tp4-difference.html">TP2, TP3, TP4 : différences entre les types de produits biocides</a></li>
+            <li><a href="/certibiocide-desinfectants">Formation Certibiocide Désinfectants : obligation 2026 et déroulé complet</a></li>
+            <li><a href="/decideur-acquereur-distributeur">Décideur, acquéreur, distributeur : quel rôle, quelle obligation ?</a></li>
+            <li><a href="/desinfection-milieu-hospitalier">Désinfection en milieu hospitalier et Certibiocide</a></li>
+            <li><a href="/tp2-tp3-tp4-difference">TP2, TP3, TP4 : différences entre les types de produits biocides</a></li>
           </ul>
         </div>
 
@@ -392,53 +430,58 @@
   </main>
 
   <!-- ═══════════ FOOTER ═══════════ -->
-  <footer class="ds-footer" role="contentinfo">
+  <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <img src="media/certibiocide.png" alt="certibiocide.eu" class="ds-footer-logo">
-        <p>Organisme de formation habilité par le Ministère de la Transition Écologique. Formations Certibiocide 100 % en visioconférence, partout en France. Certificats délivrés sous 24h après validation.</p>
+        <img src="/media/certibiocide.png" alt="certibiocide.eu" class="ds-footer-logo" width="101" height="44" loading="lazy">
+        <p>Formations Certibiocide 100 % en visioconférence, partout en France. Organisme de formation — habilitation&nbsp;: <span class="todo">[À COMPLÉTER : référence de l’habilitation Certibiocide]</span>.</p>
         <div class="ds-footer-contact">
-          <a href="tel:0744313608"><i class="fas fa-phone"></i> 07 44 31 36 08</a>
-          <a href="mailto:contact@formapest.com"><i class="fas fa-envelope"></i> contact@formapest.com</a>
+          <a href="tel:+33744313608"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> 07 44 31 36 08</a>
+          <a href="https://wa.me/33744313608?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20formation%20Certibiocide." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-message"></use></svg> WhatsApp</a>
+          <a href="mailto:contact@certibiocide.eu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-mail"></use></svg> contact@certibiocide.eu</a>
         </div>
       </div>
 
       <div>
         <p class="ds-footer-col-title">Formations</p>
         <ul class="ds-footer-links">
-          <li><a href="certibiocide-desinfectants.html"><span class="cocon-dot" style="background:var(--cocon-desinfectants);"></span> Certibiocide Désinfectants</a></li>
-          <li><a href="certibiocide-nuisibles.html"><span class="cocon-dot" style="background:var(--cocon-nuisibles);"></span> Certibiocide Nuisibles</a></li>
-          <li><a href="inscription.html">S'inscrire</a></li>
+          <li><a href="/certibiocide-desinfectants"><span class="cocon-dot cocon-dot--desinfectants"></span> Certibiocide Désinfectants</a></li>
+          <li><a href="/certibiocide-nuisibles"><span class="cocon-dot cocon-dot--nuisibles"></span> Certibiocide Nuisibles</a></li>
+          <li><a href="/certibiocide-autres-produits"><span class="cocon-dot cocon-dot--neutral"></span> Certibiocide Autres produits</a></li>
+          <li><a href="/renouvellement-certibiocide">Renouvellement</a></li>
+          <li><a href="/inscription">S’inscrire</a></li>
         </ul>
       </div>
 
       <div>
-        <p class="ds-footer-col-title">Blog & Guides</p>
+        <p class="ds-footer-col-title">Blog et guides</p>
         <ul class="ds-footer-links">
-          <li><a href="blog.html">Tous les articles</a></li>
-          <li><a href="reglementation-biocide-france.html"><span class="cocon-dot" style="background:var(--cocon-reglementation);"></span> Réglementation biocide</a></li>
-          <li><a href="article1.html">Certibiocide obligatoire</a></li>
-          <li><a href="article2.html">Formation en visio</a></li>
-          <li><a href="article3.html">Financement CPF</a></li>
+          <li><a href="/blog">Tous les articles</a></li>
+          <li><a href="/reglementation-biocide-france"><span class="cocon-dot cocon-dot--reglementation"></span> Réglementation biocide</a></li>
+          <li><a href="/certibiocide-obligatoire">Certibiocide obligatoire</a></li>
+          <li><a href="/formation-certibiocide-visio-deroulement">Formation en visio</a></li>
+          <li><a href="/financement-certibiocide-cpf-opco">Financement CPF et OPCO</a></li>
         </ul>
       </div>
 
       <div>
         <p class="ds-footer-col-title">Entreprise</p>
         <ul class="ds-footer-links">
-          <li><a href="qui-sommes-nous.html">Qui sommes-nous</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
-          <li><a href="mentions-legales.html">Mentions légales</a></li>
-          <li><a href="cgv.html">CGV</a></li>
+          <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/mentions-legales">Mentions légales</a></li>
+          <li><a href="/cgv">CGV</a></li>
+          <li><a href="#" data-cb-consent-open>Gestion des cookies</a></li>
         </ul>
       </div>
     </div>
 
     <div class="ds-footer-bottom">
-      <p>© 2026 Certibiocide.eu by formapest, centre de formation habilité certibiocide.</p>
+      <p>© 2026 certibiocide.eu by formapest</p>
       <div class="ds-footer-legal-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="cgv.html">CGV</a>
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/cgv">CGV</a>
+        <a href="#" data-cb-consent-open>Gestion des cookies</a>
       </div>
     </div>
   </footer>

@@ -2,13 +2,14 @@
 <html lang="fr">
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WLS8EMGH04"></script>
+  <!-- Google Analytics 4 — Consent Mode v2 (gtag.js est chargé par design-system.js uniquement après consentement) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500});
     gtag('js', new Date());
     gtag('config', 'G-WLS8EMGH04');
+    window.CB_CONFIG = { webhookUrl: '' /* [À COMPLÉTER : URL du webhook Make.com / Google Apps Script] */ };
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,9 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="design-system.css">
-  <link rel="icon" type="image/x-icon" href="media/logo.jpg">
+  <link rel="icon" type="image/jpeg" href="/media/logo.jpg">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Certibiocide Désinfectants : formation 7h en ligne — obligation 2026">
@@ -155,60 +155,98 @@
 <body>
 
   <!-- HEADER -->
-  <header class="ds-header" role="banner">
+  <header class="ds-header">
     <div class="ds-header-inner">
-      <a href="index.html" class="ds-logo"><img src="media/certibiocide.png" alt="certibiocide.eu" height="44"></a>
+      <a href="/" class="ds-logo" aria-label="certibiocide.eu — Accueil">
+        <img src="/media/certibiocide.png" alt="certibiocide.eu" width="101" height="44">
+      </a>
+
       <nav class="ds-nav" aria-label="Navigation principale">
         <div class="ds-nav-item">
-          <button class="ds-nav-link" aria-haspopup="true" aria-expanded="false">
-            Nos formations <i class="fas fa-chevron-down" style="font-size:10px;margin-left:4px;"></i>
+          <button class="ds-nav-link active" type="button" aria-expanded="false" aria-controls="menu-formations">
+            Nos formations <svg class="icon icon--xs" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-chevron-down"></use></svg>
           </button>
-          <div class="ds-dropdown" role="menu">
-            <a class="ds-dropdown-item" href="certibiocide-desinfectants.html" role="menuitem">
-              <div class="ds-dropdown-icon" style="background:var(--cocon-desinfectants-bg);color:var(--cocon-desinfectants);">🧴</div>
-              <div>
-                <div class="ds-dropdown-text-title">Certibiocide Désinfectants (7h) <span class="ds-nav-badge">🔥 Obligatoire 2026</span></div>
-                <div class="ds-dropdown-text-desc">TP2, TP3, TP4 — Décideurs, acquéreurs, distributeurs</div>
-              </div>
+          <div class="ds-dropdown" id="menu-formations">
+            <a class="ds-dropdown-item" href="/certibiocide-desinfectants" aria-current="page">
+              <span class="ds-dropdown-icon ds-dropdown-icon--desinfectants"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-spray"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Désinfectants (7 h)</span>
+                <span class="ds-dropdown-text-desc">TP2, TP3, TP4 — décideurs, acquéreurs, distributeurs</span>
+              </span>
             </a>
-            <a class="ds-dropdown-item" href="certibiocide-nuisibles.html" role="menuitem">
-              <div class="ds-dropdown-icon" style="background:var(--cocon-nuisibles-bg);color:var(--cocon-nuisibles);">🐀</div>
-              <div>
-                <div class="ds-dropdown-text-title">Certibiocide Nuisibles (21h)</div>
-                <div class="ds-dropdown-text-desc">TP14, TP18, TP20 — Techniciens 3D</div>
-              </div>
+            <a class="ds-dropdown-item" href="/certibiocide-nuisibles">
+              <span class="ds-dropdown-icon ds-dropdown-icon--nuisibles"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-bug"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Nuisibles (21 h)</span>
+                <span class="ds-dropdown-text-desc">TP14, TP18, TP20 — techniciens 3D</span>
+              </span>
+            </a>
+            <a class="ds-dropdown-item" href="/certibiocide-autres-produits">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-flask"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Autres produits (7 h)</span>
+                <span class="ds-dropdown-text-desc">TP8, TP15, TP21</span>
+              </span>
+            </a>
+            <hr class="ds-dropdown-sep">
+            <a class="ds-dropdown-item" href="/renouvellement-certibiocide">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-refresh"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Renouvellement Certibiocide</span>
+                <span class="ds-dropdown-text-desc">Validité 5 ans, démarches</span>
+              </span>
+            </a>
+            <a class="ds-dropdown-item" href="/formation-certibiocide">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-list"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Comparer les formations</span>
+                <span class="ds-dropdown-text-desc">Quelle certification choisir ?</span>
+              </span>
             </a>
           </div>
         </div>
-        <a class="ds-nav-link" href="reglementation-biocide-france.html">Réglementation</a>
-        <a class="ds-nav-link" href="blog.html">Blog</a>
-        <a class="ds-nav-link" href="qui-sommes-nous.html">À propos</a>
+        <a class="ds-nav-link" href="/reglementation-biocide-france">Réglementation</a>
+        <a class="ds-nav-link" href="/blog">Blog</a>
+        <a class="ds-nav-link" href="/qui-sommes-nous">À propos</a>
       </nav>
+
       <div class="ds-nav-actions">
-        <a href="index.html#contact" class="btn btn--secondary btn--sm">Contact</a>
-        <a href="inscription.html" class="btn btn--primary btn--sm">Réserver ma session →</a>
+        <a href="/#contact" class="btn btn--secondary btn--sm">Contact</a>
+        <a href="/inscription" class="btn btn--primary btn--sm">Réserver ma session</a>
       </div>
-      <button class="ds-burger" aria-label="Ouvrir le menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+
+      <button class="ds-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-menu"></use></svg>
+      </button>
     </div>
   </header>
-  <div class="ds-mobile-menu" role="dialog" aria-label="Menu mobile">
+
+  <div class="ds-mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="ds-mobile-menu-header">
-      <img src="media/certibiocide.png" alt="" height="36">
-      <button class="ds-mobile-close" aria-label="Fermer"><i class="fas fa-times" style="font-size:1.4rem;"></i></button>
+      <img src="/media/certibiocide.png" alt="" width="83" height="36">
+      <button class="ds-mobile-close" type="button" aria-label="Fermer le menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-x"></use></svg></button>
     </div>
-    <nav>
-      <a href="certibiocide-desinfectants.html" style="display:block;padding:var(--space-4) 0;border-bottom:1px solid var(--color-border);font-weight:600;">🧴 Désinfectants <span class="ds-nav-badge">2026</span></a>
-      <a href="certibiocide-nuisibles.html" style="display:block;padding:var(--space-4) 0;border-bottom:1px solid var(--color-border);">🐀 Nuisibles</a>
-      <a href="blog.html" style="display:block;padding:var(--space-4) 0;border-bottom:1px solid var(--color-border);">Blog</a>
-      <div style="margin-top:var(--space-6);"><a href="inscription.html" class="btn btn--primary btn--lg" style="width:100%;justify-content:center;">Réserver ma session →</a></div>
+    <nav class="ds-mobile-nav" aria-label="Navigation mobile">
+      <a href="/certibiocide-desinfectants" class="ds-mobile-nav-link" aria-current="page">Certibiocide Désinfectants</a>
+      <a href="/certibiocide-nuisibles" class="ds-mobile-nav-link">Certibiocide Nuisibles</a>
+      <a href="/certibiocide-autres-produits" class="ds-mobile-nav-link">Certibiocide Autres produits</a>
+      <a href="/renouvellement-certibiocide" class="ds-mobile-nav-link">Renouvellement</a>
+      <a href="/reglementation-biocide-france" class="ds-mobile-nav-link">Réglementation</a>
+      <a href="/blog" class="ds-mobile-nav-link">Blog</a>
+      <a href="/qui-sommes-nous" class="ds-mobile-nav-link">À propos</a>
+      <div class="ds-mobile-actions">
+        <a href="/inscription" class="btn btn--primary btn--lg">Réserver ma session</a>
+        <a href="/#contact" class="btn btn--secondary btn--lg">Nous contacter</a>
+        <a href="tel:+33744313608" class="btn btn--secondary btn--lg"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> 07 44 31 36 08</a>
+      </div>
     </nav>
   </div>
 
   <!-- ═══════════════════════ BREADCRUMB ═══════════════════════ -->
   <nav class="breadcrumb-nav" aria-label="Fil d'Ariane">
     <ol class="breadcrumb-list">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="formation-certibiocide.html">Nos formations</a></li>
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/formation-certibiocide">Nos formations</a></li>
       <li aria-current="page">Certibiocide Désinfectants</li>
     </ol>
   </nav>
@@ -218,20 +256,20 @@
     <div class="article-hero-container" style="display:grid;grid-template-columns:1fr 420px;gap:var(--space-12);align-items:center;">
       <div>
         <div class="article-hero-meta">
-          <span class="certibio-tag">Cocon 3 — Priorité 2026</span>
+          <span class="certibio-tag">Formation Désinfectants</span>
           <span class="article-date">Mis à jour le 16 mai 2026</span>
         </div>
         <h1>Formation Certibiocide Désinfectants : obligation 2026 et déroulé complet</h1>
         <p class="article-chapeau">Depuis le <strong>1ᵉʳ janvier 2026</strong>, le Certibiocide Désinfectants est obligatoire pour tout professionnel qui décide d'utiliser, achète ou vend des produits biocides de type <strong>TP2, TP3 ou TP4</strong>. Cette certification individuelle de <strong>7 heures</strong> — que vous pouvez suivre <strong>100 % en visioconférence</strong> — conditionne votre conformité légale et votre capacité à continuer votre activité. Notre organisme affiche un <strong>taux de réussite de 99 %</strong> au QCM final.</p>
       </div>
       <div style="position:relative;">
-        <img src="media/formation-certibiocide-france.jpg"
+        <img src="/media/formation-certibiocide-france.jpg"
              alt="Technicien certibiocide désinfectants en intervention professionnelle"
              width="420" height="340"
              style="border-radius:var(--radius-2xl);object-fit:cover;width:100%;box-shadow:var(--shadow-xl);"
              loading="eager">
         <div style="position:absolute;bottom:-16px;left:-16px;background:white;border-radius:var(--radius-xl);padding:var(--space-3) var(--space-4);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:var(--space-3);">
-          <span style="font-size:1.5rem;">🏆</span>
+          <span style="font-size:1.5rem;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-award"></use></svg></span>
           <div>
             <div style="font-size:var(--text-lg);font-weight:800;color:var(--color-brand);line-height:1;">99 %</div>
             <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">de réussite au QCM</div>
@@ -276,11 +314,11 @@
         <section id="en-bref" class="encadre-bref">
           <h2>En bref — l'essentiel en 5 points</h2>
           <ul>
-            <li><i class="fas fa-check"></i> <strong>Obligation légale</strong> depuis le 1ᵉʳ janvier 2026 — arrêté du 23 janv. 2023 modifié par les arrêtés du 3 déc. 2024 et du 5 sept. 2025 (JO du 9 sept. 2025).</li>
-            <li><i class="fas fa-check"></i> <strong>Durée :</strong> 7 heures — 1 journée, en visioconférence.</li>
-            <li><i class="fas fa-check"></i> <strong>Public :</strong> décideurs, acquéreurs et distributeurs de produits biocides TP2, TP3, TP4.</li>
-            <li><i class="fas fa-check"></i> <strong>Validité :</strong> 5 ans — renouvelable par une nouvelle formation complète.</li>
-            <li><i class="fas fa-check"></i> <strong>certibiocide.eu :</strong> 100 % en visio, <strong>99 % de réussite</strong> au QCM, certificat délivré sous 24h.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> <strong>Obligation légale</strong> depuis le 1ᵉʳ janvier 2026 — arrêté du 23 janv. 2023 modifié par les arrêtés du 3 déc. 2024 et du 5 sept. 2025 (JO du 9 sept. 2025).</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> <strong>Durée :</strong> 7 heures — 1 journée, en visioconférence.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> <strong>Public :</strong> décideurs, acquéreurs et distributeurs de produits biocides TP2, TP3, TP4.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> <strong>Validité :</strong> 5 ans — renouvelable par une nouvelle formation complète.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> <strong>certibiocide.eu :</strong> 100 % en visio, <strong>99 % de réussite</strong> au QCM, certificat délivré sous 24h.</li>
           </ul>
         </section>
 
@@ -289,7 +327,7 @@
           <h2>Qu'est-ce que la certification Certibiocide Désinfectants ?</h2>
           <p>Le <strong>Certibiocide Désinfectants</strong> est un certificat individuel réglementaire attestant que son titulaire maîtrise les conditions d'utilisation professionnelle des <strong>produits biocides désinfectants</strong> (types TP2, TP3 et TP4 au sens du règlement européen BPR UE 528/2012). Il est délivré à l'issue d'une formation de 7 heures sanctionnée par un QCM.</p>
 
-          <p>Ce certificat s'inscrit dans le dispositif national de certification des utilisateurs professionnels de produits biocides, mis en place progressivement depuis 2015 par le Ministère de la Transition Écologique. Après l'obligation pour les <a href="certibiocide-nuisibles.html">professionnels Certibiocide Nuisibles (21h — TP14, TP18, TP20)</a> en vigueur depuis 2024, c'est au tour des professionnels de la désinfection d'entrer dans le dispositif.</p>
+          <p>Ce certificat s'inscrit dans le dispositif national de certification des utilisateurs professionnels de produits biocides, mis en place progressivement depuis 2015 par le Ministère de la Transition Écologique. Après l'obligation pour les <a href="/certibiocide-nuisibles">professionnels Certibiocide Nuisibles (21h — TP14, TP18, TP20)</a> en vigueur depuis 2024, c'est au tour des professionnels de la désinfection d'entrer dans le dispositif.</p>
 
           <div class="encadre-retenir">
             <strong>À retenir :</strong> le certificat Certibiocide Désinfectants est <strong>individuel</strong>, attaché à la personne et non à l'entreprise. Si vous changez d'employeur, votre certificat reste valable. Il est valable <strong>5 ans</strong> et se renouvelle uniquement par une nouvelle formation complète — il n'existe pas de QCM allégé.
@@ -298,19 +336,19 @@
           <h3>Quel cadre juridique ?</h3>
           <p>Le dispositif Certibiocide s'appuie sur :</p>
           <ul>
-            <li>Le <a href="reglementation-biocide-france.html">règlement européen BPR UE 528/2012</a> sur la mise sur le marché des produits biocides ;</li>
+            <li>Le <a href="/reglementation-biocide-france">règlement européen BPR UE 528/2012</a> sur la mise sur le marché des produits biocides ;</li>
             <li>L'arrêté du 23 janvier 2023 (base légale française du dispositif) ;</li>
             <li>Les arrêtés modificatifs du 3 décembre 2024 et du 5 septembre 2025 (publié au Journal officiel du 9 septembre 2025), qui ont précisé le calendrier d'entrée en vigueur et les conditions d'application pour les désinfectants.</li>
           </ul>
-          <p>Pour aller plus loin sur le cadre réglementaire, consultez notre guide complet : <a href="reglementation-biocide-france.html">Réglementation biocide en France 2026</a>.</p>
+          <p>Pour aller plus loin sur le cadre réglementaire, consultez notre guide complet : <a href="/reglementation-biocide-france">Réglementation biocide en France 2026</a>.</p>
         </section>
 
         <!-- QUI EST CONCERNÉ -->
         <section id="qui-est-concerne">
           <h2>Qui doit obtenir le Certibiocide Désinfectants ?</h2>
-          <p>La certification concerne <strong>trois catégories de professionnels</strong> qui, dans le cadre de leur activité, ont un lien avec les produits biocides désinfectants. Pour connaître précisément votre rôle, consultez notre page dédiée : <a href="decideur-acquereur-distributeur.html">Décideur, acquéreur, distributeur : quel rôle, quelle obligation ?</a></p>
+          <p>La certification concerne <strong>trois catégories de professionnels</strong> qui, dans le cadre de leur activité, ont un lien avec les produits biocides désinfectants. Pour connaître précisément votre rôle, consultez notre page dédiée : <a href="/decideur-acquereur-distributeur">Décideur, acquéreur, distributeur : quel rôle, quelle obligation ?</a></p>
 
-          <div class="tableau-responsive">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (faites défiler horizontalement)">
             <table class="tableau-seo">
               <caption>Les trois rôles soumis à l'obligation Certibiocide Désinfectants</caption>
               <thead>
@@ -349,15 +387,15 @@
           </div>
 
           <h3>Qui est exempté ?</h3>
-          <p>Certains professionnels de santé (médecins, infirmières, vétérinaires) bénéficient d'exemptions partielles dans le cadre strict de leur exercice réglementé. Pour connaître les conditions exactes, consultez notre page : <a href="exemption-certibiocide-professionnels-sante.html">Exemptions Certibiocide pour les professionnels de santé</a>.</p>
+          <p>Certains professionnels de santé (médecins, infirmières, vétérinaires) bénéficient d'exemptions partielles dans le cadre strict de leur exercice réglementé. Pour connaître les conditions exactes, consultez notre page : <a href="/exemption-certibiocide-professionnels-sante">Exemptions Certibiocide pour les professionnels de santé</a>.</p>
         </section>
 
         <!-- TP2 TP3 TP4 -->
         <section id="tp2-tp3-tp4">
           <h2>TP2, TP3, TP4 : quels produits biocides sont concernés ?</h2>
-          <p>Pour comprendre si vous êtes soumis à l'obligation, il faut d'abord identifier le <strong>Type de Produit (TP)</strong> de votre biocide. Le règlement BPR UE 528/2012 définit 22 types de produits. Trois d'entre eux relèvent du Certibiocide Désinfectants. Pour le détail des différences, lisez notre page : <a href="tp2-tp3-tp4-difference.html">TP2, TP3, TP4 : différences entre les types de désinfectants</a>.</p>
+          <p>Pour comprendre si vous êtes soumis à l'obligation, il faut d'abord identifier le <strong>Type de Produit (TP)</strong> de votre biocide. Le règlement BPR UE 528/2012 définit 22 types de produits. Trois d'entre eux relèvent du Certibiocide Désinfectants. Pour le détail des différences, lisez notre page : <a href="/tp2-tp3-tp4-difference">TP2, TP3, TP4 : différences entre les types de désinfectants</a>.</p>
 
-          <div class="tableau-responsive">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (faites défiler horizontalement)">
             <table class="tableau-seo">
               <caption>Résumé des types de produits TP2, TP3, TP4</caption>
               <thead>
@@ -388,7 +426,7 @@
           </div>
 
           <div class="encadre-erreur">
-            <strong>Erreur fréquente :</strong> confondre le TP2 « désinfectant de surface » avec les produits ménagers courants. La javel vendue en grande surface pour les particuliers n'est pas un produit biocide TP2 soumis à Certibiocide. En revanche, les produits désinfectants professionnels achetés en circuit professionnel (grossiste, pharmacie à usage collectif) le sont. Vérifiez sur la <a href="plateforme-biocid-anses.html">plateforme BioCID de l'ANSES</a> si votre produit dispose d'une Autorisation de Mise sur le Marché (AMM) biocide.
+            <strong>Erreur fréquente :</strong> confondre le TP2 « désinfectant de surface » avec les produits ménagers courants. La javel vendue en grande surface pour les particuliers n'est pas un produit biocide TP2 soumis à Certibiocide. En revanche, les produits désinfectants professionnels achetés en circuit professionnel (grossiste, pharmacie à usage collectif) le sont. Vérifiez sur la <a href="/plateforme-biocid-anses">plateforme BioCID de l'ANSES</a> si votre produit dispose d'une Autorisation de Mise sur le Marché (AMM) biocide.
           </div>
         </section>
 
@@ -397,7 +435,7 @@
           <h2>Programme de la formation Certibiocide Désinfectants (7h)</h2>
           <p>La formation de 7 heures est structurée en plusieurs modules couvrant la réglementation biocide, les types de produits, les protocoles de désinfection raisonnée et la sécurité des opérateurs. Elle est dispensée par nos <strong>formateurs terrain</strong> — hygiénistes et experts 3D en activité.</p>
 
-          <div class="tableau-responsive">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (faites défiler horizontalement)">
             <table class="tableau-seo">
               <caption>Modules de la formation Certibiocide Désinfectants 7h</caption>
               <thead>
@@ -442,7 +480,7 @@
             </table>
           </div>
 
-          <p>Pour comprendre l'approche de la désinfection raisonnée enseignée dans le module 4, consultez notre article dédié : <a href="desinfection-raisonnee.html">Désinfection raisonnée : limiter l'usage des biocides</a>.</p>
+          <p>Pour comprendre l'approche de la désinfection raisonnée enseignée dans le module 4, consultez notre article dédié : <a href="/desinfection-raisonnee">Désinfection raisonnée : limiter l'usage des biocides</a>.</p>
         </section>
 
         <!-- QCM -->
@@ -464,11 +502,11 @@
             <h3>Réservez votre session Certibiocide Désinfectants</h3>
             <p>Formation 100 % en visioconférence · 7h · France entière · Certificat sous 24h</p>
             <div class="cta-buttons" style="justify-content:flex-start;margin-top:var(--space-4);">
-              <a href="inscription.html" class="btn btn--secondary btn--lg">Réserver ma session →</a>
-              <a href="index.html#contact" class="btn btn--secondary btn--lg">Devis groupe</a>
+              <a href="/inscription" class="btn btn--secondary btn--lg">Réserver ma session →</a>
+              <a href="/#contact" class="btn btn--secondary btn--lg">Devis groupe</a>
             </div>
           </div>
-          <img src="media/contact-certibiocide.jpg"
+          <img src="/media/contact-certibiocide.jpg"
                alt="Technicien certibiocide désinfectants en intervention"
                style="width:100%;height:100%;object-fit:cover;display:block;"
                loading="lazy">
@@ -488,7 +526,7 @@
             <li><strong>Formation en petits groupes :</strong> nos sessions en visio permettent une interaction directe avec le formateur, des questions-réponses en temps réel et un suivi individualisé.</li>
           </ul>
 
-          <p>Pour en savoir plus sur notre format distanciel, consultez notre page dédiée : <a href="certibiocide-en-visio.html">Certibiocide 100 % en visioconférence : équivalence légale, déroulé, avantages</a>.</p>
+          <p>Pour en savoir plus sur notre format distanciel, consultez notre page dédiée : <a href="/certibiocide-en-visio">Certibiocide 100 % en visioconférence : équivalence légale, déroulé, avantages</a>.</p>
 
           <div class="encadre-retenir">
             <strong>Mots-clés couverts :</strong> certibiocide en ligne · certibiocide visio · certibiocide à distance · formation certibiocide en ligne · certibiocide visioconférence · passer le certibiocide à distance · certibiocide sans déplacement.
@@ -498,7 +536,7 @@
         <!-- TARIF -->
         <section id="tarif">
           <h2>Tarif et financement de la formation Certibiocide Désinfectants</h2>
-          <p>Tarif de la formation Certibiocide Désinfectants (7h, 1 journée) : <strong>145 €</strong> en financement personnel, <strong>195 €</strong> via le CPF. Pour un groupe ou un financement OPCO, contactez-nous pour un devis adapté. Pour les détails sur les financements disponibles, consultez notre page <a href="tarif-formation-certibiocide.html">Tarif et financement Certibiocide</a>.</p>
+          <p>Tarif de la formation Certibiocide Désinfectants (7h, 1 journée) : <strong>145 €</strong> en financement personnel, <strong>195 €</strong> via le CPF. Pour un groupe ou un financement OPCO, contactez-nous pour un devis adapté. Pour les détails sur les financements disponibles, consultez notre page <a href="/tarif-formation-certibiocide">Tarif et financement Certibiocide</a>.</p>
 
           <h3>Dispositifs de financement disponibles</h3>
           <ul>
@@ -518,23 +556,23 @@
 
           <div class="secteurs-grid">
             <div class="secteur-card">
-              <i class="fas fa-hospital"></i>
-              <h3><a href="desinfection-milieu-hospitalier.html">Établissements de santé</a></h3>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-hospital"></use></svg>
+              <h3><a href="/desinfection-milieu-hospitalier">Établissements de santé</a></h3>
               <p>EHPAD, cliniques, hôpitaux — protocoles ISO 22000, désinfectants TP2 et TP3, rôle du responsable hygiène.</p>
             </div>
             <div class="secteur-card">
-              <i class="fas fa-utensils"></i>
-              <h3><a href="desinfection-haccp-restauration.html">Restauration collective</a></h3>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-utensils"></use></svg>
+              <h3><a href="/desinfection-haccp-restauration">Restauration collective</a></h3>
               <p>HACCP et Certibiocide : articulation entre les deux obligations pour les cuisines professionnelles et la restauration collective.</p>
             </div>
             <div class="secteur-card">
-              <i class="fas fa-city"></i>
-              <h3><a href="desinfection-collectivites-territoriales.html">Collectivités territoriales</a></h3>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-building"></use></svg>
+              <h3><a href="/desinfection-collectivites-territoriales">Collectivités territoriales</a></h3>
               <p>Communes, intercommunalités — qui doit être certifié parmi les agents ? Quels produits sont concernés ?</p>
             </div>
             <div class="secteur-card">
-              <i class="fas fa-school"></i>
-              <h3><a href="desinfection-etablissements-scolaires.html">Établissements scolaires</a></h3>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-school"></use></svg>
+              <h3><a href="/desinfection-etablissements-scolaires">Établissements scolaires</a></h3>
               <p>Écoles, collèges, lycées, crèches — obligations Certibiocide et protocoles de désinfection adaptés aux ERP.</p>
             </div>
           </div>
@@ -561,7 +599,7 @@
 
           <div class="faq-item">
             <h3>Combien de temps est valable le Certibiocide Désinfectants ?</h3>
-            <p>Le certificat est valable <strong>5 ans</strong>. Il se renouvelle uniquement par une nouvelle formation complète de 7h — il n'existe pas de QCM allégé pour le renouvellement. Consultez notre page <a href="renouvellement-certibiocide.html">Renouvellement Certibiocide</a> pour les démarches.</p>
+            <p>Le certificat est valable <strong>5 ans</strong>. Il se renouvelle uniquement par une nouvelle formation complète de 7h — il n'existe pas de QCM allégé pour le renouvellement. Consultez notre page <a href="/renouvellement-certibiocide">Renouvellement Certibiocide</a> pour les démarches.</p>
           </div>
 
           <div class="faq-item">
@@ -571,7 +609,7 @@
 
           <div class="faq-item">
             <h3>Les médecins et infirmières sont-ils exemptés du Certibiocide Désinfectants ?</h3>
-            <p>Certains professionnels de santé bénéficient d'exemptions partielles dans le cadre strict de leur exercice réglementé. Consultez notre page dédiée : <a href="exemption-certibiocide-professionnels-sante.html">Exemptions Certibiocide pour les professionnels de santé</a>.</p>
+            <p>Certains professionnels de santé bénéficient d'exemptions partielles dans le cadre strict de leur exercice réglementé. Consultez notre page dédiée : <a href="/exemption-certibiocide-professionnels-sante">Exemptions Certibiocide pour les professionnels de santé</a>.</p>
           </div>
 
           <div class="faq-item">
@@ -603,19 +641,19 @@
           <h2>Obtenez votre Certibiocide Désinfectants en 1 journée</h2>
           <p>Formation 100 % en visioconférence · France entière · Taux de réussite 99 % · Certificat sous 24h</p>
           <div class="cta-buttons">
-            <a href="inscription.html" class="btn btn--primary btn--lg">Réserver ma session →</a>
-            <a href="index.html#contact" class="btn btn--cta-outline btn--lg">Nous contacter pour un devis</a>
+            <a href="/inscription" class="btn btn--primary btn--lg">Réserver ma session →</a>
+            <a href="/#contact" class="btn btn--cta-outline btn--lg">Nous contacter pour un devis</a>
           </div>
         </div>
 
         <!-- BOÎTE AUTEUR -->
         <div class="author-box">
           <div class="author-avatar">
-            <img src="media/poste.png" alt="Auteur — expert 3D certibiocide.eu" width="80" height="80" loading="lazy">
+            <img src="/media/poste.png" alt="Auteur — expert 3D certibiocide.eu" width="80" height="80" loading="lazy">
           </div>
           <div class="author-info">
             <p class="author-name">Rédigé par l'équipe pédagogique de certibiocide.eu</p>
-            <p class="author-bio">Nos articles sont rédigés et relus par des <strong>formateurs terrain en activité</strong> — dératiseurs, désinsectiseurs et hygiénistes professionnels avec plusieurs années d'expérience dans le secteur 3D. <a href="qui-sommes-nous.html">En savoir plus sur notre équipe →</a></p>
+            <p class="author-bio">Nos articles sont rédigés et relus par des <strong>formateurs terrain en activité</strong> — dératiseurs, désinsectiseurs et hygiénistes professionnels avec plusieurs années d'expérience dans le secteur 3D. <a href="/qui-sommes-nous">En savoir plus sur notre équipe →</a></p>
           </div>
         </div>
 
@@ -623,10 +661,10 @@
         <div class="articles-lies">
           <h3>Sur le même sujet</h3>
           <ul>
-            <li><a href="tp2-tp3-tp4-difference.html">TP2, TP3, TP4 : différences entre les types de désinfectants</a></li>
-            <li><a href="decideur-acquereur-distributeur.html">Décideur, acquéreur, distributeur : quel rôle, quelle obligation ?</a></li>
-            <li><a href="desinfection-raisonnee.html">Désinfection raisonnée : limiter l'usage des biocides</a></li>
-            <li><a href="reglementation-biocide-france.html">Réglementation biocide en France : guide 2026</a></li>
+            <li><a href="/tp2-tp3-tp4-difference">TP2, TP3, TP4 : différences entre les types de désinfectants</a></li>
+            <li><a href="/decideur-acquereur-distributeur">Décideur, acquéreur, distributeur : quel rôle, quelle obligation ?</a></li>
+            <li><a href="/desinfection-raisonnee">Désinfection raisonnée : limiter l'usage des biocides</a></li>
+            <li><a href="/reglementation-biocide-france">Réglementation biocide en France : guide 2026</a></li>
           </ul>
         </div>
 
@@ -635,53 +673,58 @@
   </main>
 
   <!-- ═══════════ FOOTER ═══════════ -->
-  <footer class="ds-footer" role="contentinfo">
+  <footer class="ds-footer">
     <div class="ds-footer-grid">
       <div class="ds-footer-brand">
-        <img src="media/certibiocide.png" alt="certibiocide.eu" class="ds-footer-logo">
-        <p>Organisme de formation habilité par le Ministère de la Transition Écologique. Formations Certibiocide 100 % en visioconférence, partout en France. Certificats délivrés sous 24h après validation.</p>
+        <img src="/media/certibiocide.png" alt="certibiocide.eu" class="ds-footer-logo" width="101" height="44" loading="lazy">
+        <p>Formations Certibiocide 100 % en visioconférence, partout en France. Organisme de formation — habilitation&nbsp;: <span class="todo">[À COMPLÉTER : référence de l’habilitation Certibiocide]</span>.</p>
         <div class="ds-footer-contact">
-          <a href="tel:0744313608"><i class="fas fa-phone"></i> 07 44 31 36 08</a>
-          <a href="mailto:contact@formapest.com"><i class="fas fa-envelope"></i> contact@formapest.com</a>
+          <a href="tel:+33744313608"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> 07 44 31 36 08</a>
+          <a href="https://wa.me/33744313608?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20formation%20Certibiocide." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-message"></use></svg> WhatsApp</a>
+          <a href="mailto:contact@certibiocide.eu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-mail"></use></svg> contact@certibiocide.eu</a>
         </div>
       </div>
 
       <div>
         <p class="ds-footer-col-title">Formations</p>
         <ul class="ds-footer-links">
-          <li><a href="certibiocide-desinfectants.html"><span class="cocon-dot" style="background:var(--cocon-desinfectants);"></span> Certibiocide Désinfectants</a></li>
-          <li><a href="certibiocide-nuisibles.html"><span class="cocon-dot" style="background:var(--cocon-nuisibles);"></span> Certibiocide Nuisibles</a></li>
-          <li><a href="inscription.html">S'inscrire</a></li>
+          <li><a href="/certibiocide-desinfectants"><span class="cocon-dot cocon-dot--desinfectants"></span> Certibiocide Désinfectants</a></li>
+          <li><a href="/certibiocide-nuisibles"><span class="cocon-dot cocon-dot--nuisibles"></span> Certibiocide Nuisibles</a></li>
+          <li><a href="/certibiocide-autres-produits"><span class="cocon-dot cocon-dot--neutral"></span> Certibiocide Autres produits</a></li>
+          <li><a href="/renouvellement-certibiocide">Renouvellement</a></li>
+          <li><a href="/inscription">S’inscrire</a></li>
         </ul>
       </div>
 
       <div>
-        <p class="ds-footer-col-title">Blog & Guides</p>
+        <p class="ds-footer-col-title">Blog et guides</p>
         <ul class="ds-footer-links">
-          <li><a href="blog.html">Tous les articles</a></li>
-          <li><a href="reglementation-biocide-france.html"><span class="cocon-dot" style="background:var(--cocon-reglementation);"></span> Réglementation biocide</a></li>
-          <li><a href="article1.html">Certibiocide obligatoire</a></li>
-          <li><a href="article2.html">Formation en visio</a></li>
-          <li><a href="article3.html">Financement CPF</a></li>
+          <li><a href="/blog">Tous les articles</a></li>
+          <li><a href="/reglementation-biocide-france"><span class="cocon-dot cocon-dot--reglementation"></span> Réglementation biocide</a></li>
+          <li><a href="/certibiocide-obligatoire">Certibiocide obligatoire</a></li>
+          <li><a href="/formation-certibiocide-visio-deroulement">Formation en visio</a></li>
+          <li><a href="/financement-certibiocide-cpf-opco">Financement CPF et OPCO</a></li>
         </ul>
       </div>
 
       <div>
         <p class="ds-footer-col-title">Entreprise</p>
         <ul class="ds-footer-links">
-          <li><a href="qui-sommes-nous.html">Qui sommes-nous</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
-          <li><a href="mentions-legales.html">Mentions légales</a></li>
-          <li><a href="cgv.html">CGV</a></li>
+          <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/mentions-legales">Mentions légales</a></li>
+          <li><a href="/cgv">CGV</a></li>
+          <li><a href="#" data-cb-consent-open>Gestion des cookies</a></li>
         </ul>
       </div>
     </div>
 
     <div class="ds-footer-bottom">
-      <p>© 2026 Certibiocide.eu by formapest, centre de formation habilité certibiocide.</p>
+      <p>© 2026 certibiocide.eu by formapest</p>
       <div class="ds-footer-legal-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="cgv.html">CGV</a>
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/cgv">CGV</a>
+        <a href="#" data-cb-consent-open>Gestion des cookies</a>
       </div>
     </div>
   </footer>

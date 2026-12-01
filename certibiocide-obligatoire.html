@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <!-- Google Analytics 4 — Consent Mode v2 (gtag.js est chargé par design-system.js uniquement après consentement) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500});
+    gtag('js', new Date());
+    gtag('config', 'G-WLS8EMGH04');
+    window.CB_CONFIG = { webhookUrl: '' /* [À COMPLÉTER : URL du webhook Make.com / Google Apps Script] */ };
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certibiocide obligatoire : pourquoi vous ne pouvez pas y échapper | certibiocide.eu</title>
+  <meta name="description" content="La certification Certibiocide est obligatoire depuis 2015 pour les nuisibles et 2026 pour les désinfectants. Sanctions, publics concernés, démarches : tout comprendre en 5 minutes.">
+  <link rel="canonical" href="https://certibiocide.eu/certibiocide-obligatoire">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="seo-additions.css">
+  <link rel="icon" type="image/jpeg" href="/media/logo.jpg">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Certibiocide obligatoire : pourquoi vous ne pouvez pas y échapper">
+  <meta property="og:description" content="La certification Certibiocide est obligatoire. Sanctions, publics, démarches : tout comprendre en 5 minutes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://certibiocide.eu/certibiocide-obligatoire">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- JSON-LD : Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Certibiocide obligatoire : pourquoi vous ne pouvez pas y échapper",
+    "description": "La certification Certibiocide est obligatoire depuis 2015 pour les nuisibles et 2026 pour les désinfectants. Sanctions, publics, démarches.",
+    "datePublished": "2025-05-27",
+    "dateModified": "2026-05-16",
+    "author": {
+      "@type": "Organization",
+      "name": "certibiocide.eu",
+      "url": "https://certibiocide.eu"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "certibiocide.eu",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://certibiocide.eu/media/certibiocide.png"
+      }
+    },
+    "image": "https://certibiocide.eu/media/article1-blog.jpg",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://certibiocide.eu/certibiocide-obligatoire"
+    }
+  }
+  </script>
+
+  <!-- JSON-LD : BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://certibiocide.eu/" },
+      { "@type": "ListItem", "position": 2, "name": "Actualités", "item": "https://certibiocide.eu/blog" },
+      { "@type": "ListItem", "position": 3, "name": "Certibiocide obligatoire", "item": "https://certibiocide.eu/certibiocide-obligatoire" }
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD : FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qui est obligé d'avoir le certibiocide ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Toute personne qui, dans un cadre professionnel, utilise (technicien 3D), achète (acquéreur), vend (distributeur) ou décide d'utiliser (décideur) des produits biocides TP14, TP18, TP20 (nuisibles) ou TP2, TP3, TP4 (désinfectants) doit détenir un certificat Certibiocide valide."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Depuis quand le certibiocide est-il obligatoire ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le Certibiocide Nuisibles (TP14, TP18, TP20) est obligatoire depuis 2024. Le Certibiocide Désinfectants (TP2, TP3, TP4) est obligatoire depuis le 1ᵉʳ janvier 2026. Le Certibiocide Autres Produits s'applique également."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles sont les sanctions en cas d'absence de certibiocide ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L'absence de certificat Certibiocide peut entraîner : des amendes administratives, l'impossibilité légale d'acheter des produits biocides professionnels, la suspension de l'activité, et l'exclusion des marchés publics. Les contrôles sont effectués par la DGCCRF, l'Inspection du travail et l'ARS."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien coûte une formation certibiocide en visio ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Chez certibiocide.eu, la formation Nuisibles (21h) est à 490 € TTC au lieu de 569 €, en CPF ou en financement personnel. La formation Désinfectants (7h) est à 145 € en financement personnel ou 195 € via le CPF. La formation est finançable via l'OPCO, le CPF ou le plan de développement des compétences."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelle est la différence entre certibiocide et certiphyto ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le Certiphyto concerne les produits phytosanitaires (agricoles). Le Certibiocide concerne les produits biocides (désinfectants, rodenticides, insecticides urbains). Ce sont deux certifications distinctes, non interchangeables, régies par des textes différents."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="ds-header">
+    <div class="ds-header-inner">
+      <a href="/" class="ds-logo" aria-label="certibiocide.eu — Accueil">
+        <img src="/media/certibiocide.png" alt="certibiocide.eu" width="101" height="44">
+      </a>
+
+      <nav class="ds-nav" aria-label="Navigation principale">
+        <div class="ds-nav-item">
+          <button class="ds-nav-link" type="button" aria-expanded="false" aria-controls="menu-formations">
+            Nos formations <svg class="icon icon--xs" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-chevron-down"></use></svg>
+          </button>
+          <div class="ds-dropdown" id="menu-formations">
+            <a class="ds-dropdown-item" href="/certibiocide-desinfectants">
+              <span class="ds-dropdown-icon ds-dropdown-icon--desinfectants"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-spray"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Désinfectants (7 h)</span>
+                <span class="ds-dropdown-text-desc">TP2, TP3, TP4 — décideurs, acquéreurs, distributeurs</span>
+              </span>
+            </a>
+            <a class="ds-dropdown-item" href="/certibiocide-nuisibles">
+              <span class="ds-dropdown-icon ds-dropdown-icon--nuisibles"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-bug"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Nuisibles (21 h)</span>
+                <span class="ds-dropdown-text-desc">TP14, TP18, TP20 — techniciens 3D</span>
+              </span>
+            </a>
+            <a class="ds-dropdown-item" href="/certibiocide-autres-produits">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-flask"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Certibiocide Autres produits (7 h)</span>
+                <span class="ds-dropdown-text-desc">TP8, TP15, TP21</span>
+              </span>
+            </a>
+            <hr class="ds-dropdown-sep">
+            <a class="ds-dropdown-item" href="/renouvellement-certibiocide">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-refresh"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Renouvellement Certibiocide</span>
+                <span class="ds-dropdown-text-desc">Validité 5 ans, démarches</span>
+              </span>
+            </a>
+            <a class="ds-dropdown-item" href="/formation-certibiocide">
+              <span class="ds-dropdown-icon ds-dropdown-icon--neutral"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-list"></use></svg></span>
+              <span>
+                <span class="ds-dropdown-text-title">Comparer les formations</span>
+                <span class="ds-dropdown-text-desc">Quelle certification choisir ?</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <a class="ds-nav-link" href="/reglementation-biocide-france">Réglementation</a>
+        <a class="ds-nav-link active" href="/blog">Blog</a>
+        <a class="ds-nav-link" href="/qui-sommes-nous">À propos</a>
+      </nav>
+
+      <div class="ds-nav-actions">
+        <a href="/#contact" class="btn btn--secondary btn--sm">Contact</a>
+        <a href="/inscription" class="btn btn--primary btn--sm">Réserver ma session</a>
+      </div>
+
+      <button class="ds-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-menu"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="ds-mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="ds-mobile-menu-header">
+      <img src="/media/certibiocide.png" alt="" width="83" height="36">
+      <button class="ds-mobile-close" type="button" aria-label="Fermer le menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-x"></use></svg></button>
+    </div>
+    <nav class="ds-mobile-nav" aria-label="Navigation mobile">
+      <a href="/certibiocide-desinfectants" class="ds-mobile-nav-link">Certibiocide Désinfectants</a>
+      <a href="/certibiocide-nuisibles" class="ds-mobile-nav-link">Certibiocide Nuisibles</a>
+      <a href="/certibiocide-autres-produits" class="ds-mobile-nav-link">Certibiocide Autres produits</a>
+      <a href="/renouvellement-certibiocide" class="ds-mobile-nav-link">Renouvellement</a>
+      <a href="/reglementation-biocide-france" class="ds-mobile-nav-link">Réglementation</a>
+      <a href="/blog" class="ds-mobile-nav-link">Blog</a>
+      <a href="/qui-sommes-nous" class="ds-mobile-nav-link">À propos</a>
+      <div class="ds-mobile-actions">
+        <a href="/inscription" class="btn btn--primary btn--lg">Réserver ma session</a>
+        <a href="/#contact" class="btn btn--secondary btn--lg">Nous contacter</a>
+        <a href="tel:+33744313608" class="btn btn--secondary btn--lg"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> 07 44 31 36 08</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb-nav" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/blog">Actualités</a></li>
+      <li aria-current="page">Certibiocide obligatoire</li>
+    </ol>
+  </nav>
+
+  <!-- HERO -->
+  <section class="article-hero-section">
+    <div class="article-hero-container">
+      <div class="article-hero-meta">
+        <span class="certibio-tag">Réglementation</span>
+        <span class="article-date">Publié le 27 mai 2025 · Mis à jour le 16 mai 2026</span>
+      </div>
+      <h1>Certibiocide obligatoire : pourquoi vous ne pouvez pas y échapper</h1>
+      <p class="article-chapeau"><strong>Si vous utilisez, vendez ou achetez des produits biocides dans un cadre professionnel, une règle s'impose à vous sans exception : la <a href="/certibiocide-desinfectants">certification Certibiocide</a> est obligatoire.</strong> Sans elle, votre activité est en infraction, vous ne pouvez plus acheter légalement certains produits, et votre responsabilité est engagée en cas de contrôle. Voici tout ce que vous devez savoir pour vous mettre en conformité — rapidement.</p>
+    </div>
+  </section>
+
+  <!-- ARTICLE -->
+  <main class="article-main">
+    <div class="article-layout">
+
+      <!-- SOMMAIRE -->
+      <aside class="article-toc">
+        <h2 class="toc-title">Sommaire</h2>
+        <ol class="toc-list">
+          <li><a href="#en-bref">En bref</a></li>
+          <li><a href="#historique">Une obligation depuis 2015</a></li>
+          <li><a href="#qui-est-concerne">Qui est concerné ?</a></li>
+          <li><a href="#quels-produits">Quels produits sont visés ?</a></li>
+          <li><a href="#calendrier">Calendrier 2024-2026</a></li>
+          <li><a href="#sanctions">Risques et sanctions</a></li>
+          <li><a href="#comment-obtenir">Comment obtenir le Certibiocide ?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <!-- CORPS -->
+      <article class="article-body">
+
+        <img src="/media/article1-blog.jpg" alt="Professionnel devant les obligations réglementaires Certibiocide" class="blog-image" width="800" height="480" loading="eager">
+
+        <!-- EN BREF -->
+        <section id="en-bref" class="encadre-bref">
+          <h2>En bref — 5 points essentiels</h2>
+          <ul>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> Obligation légale depuis 2015 (nuisibles) et <strong>2026 (désinfectants)</strong>.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> Concerne les utilisateurs, acquéreurs, distributeurs <em>et</em> décideurs.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> Certificat <strong>individuel, valable 5 ans</strong>, délivré sur la plateforme officielle du Ministère.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> Formation de <strong>21h (nuisibles)</strong> ou <strong>7h (désinfectants/autres)</strong>.</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg> Sanctions en cas de non-conformité : amendes DGCCRF, suspension d'activité, blocage des achats.</li>
+          </ul>
+        </section>
+
+        <!-- HISTORIQUE -->
+        <section id="historique">
+          <h2>Une obligation réglementaire en vigueur depuis 2015</h2>
+          <p>Depuis le 1ᵉʳ juillet 2015, le Ministère de la Transition Écologique a mis en place un dispositif de <strong>certification des utilisateurs professionnels de produits biocides</strong>. L'objectif est clair : encadrer l'usage de substances potentiellement dangereuses pour la santé humaine et l'environnement, et s'aligner sur le règlement européen <strong>BPR UE 528/2012</strong> (Biocidal Products Regulation).</p>
+
+          <p>Ce n'est pas une démarche volontaire ou une simple recommandation de bonne pratique : c'est la loi. L'arrêté du 23 janvier 2023, modifié par les arrêtés du 3 décembre 2024 et du 5 septembre 2025 (publié au JORF du 9 septembre 2025), définit les modalités précises, les délais d'entrée en vigueur et les sanctions applicables.</p>
+
+          <p>Pour comprendre le cadre réglementaire complet — BPR, ANSES, BioCID — consultez notre guide : <a href="/reglementation-biocide-france">Réglementation biocide en France 2026</a>.</p>
+        </section>
+
+        <!-- QUI EST CONCERNÉ -->
+        <section id="qui-est-concerne">
+          <h2>Qui est concerné par l'obligation Certibiocide ?</h2>
+          <p>Le dispositif distingue quatre types de professionnels, chacun soumis à une obligation spécifique :</p>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (faites défiler horizontalement)">
+            <table class="tableau-seo">
+              <caption>Professionnels soumis à l'obligation Certibiocide</caption>
+              <thead>
+                <tr>
+                  <th>Rôle</th>
+                  <th>Définition</th>
+                  <th>Exemples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Utilisateur TP</strong></td>
+                  <td>Manipule et applique les produits biocides sur le terrain</td>
+                  <td>Technicien 3D, dératiseur, désinsectiseur, désinfecteur professionnel</td>
+                </tr>
+                <tr>
+                  <td><strong>Acquéreur</strong></td>
+                  <td>Achète des produits biocides professionnels pour usage interne</td>
+                  <td>Acheteur en EHPAD, économe de collectivité, responsable achats industrie alimentaire</td>
+                </tr>
+                <tr>
+                  <td><strong>Distributeur</strong></td>
+                  <td>Vend des produits biocides à des professionnels</td>
+                  <td>Grossiste, pharmacie à usage collectif, fournisseur de produits d'entretien pro</td>
+                </tr>
+                <tr>
+                  <td><strong>Décideur</strong></td>
+                  <td>Définit les protocoles et choisit les produits à utiliser</td>
+                  <td>Responsable hygiène, directeur d'établissement, gérant de restauration collective</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="encadre-cas-pratique">
+            <strong>Cas pratique :</strong> vous gérez un restaurant scolaire et choisissez quels désinfectants de surface utiliser dans vos cuisines. Même si vous ne les appliquez pas vous-même, vous êtes <em>décideur</em> et devez détenir le <a href="/certibiocide-desinfectants">Certibiocide Désinfectants</a> depuis le 1ᵉʳ janvier 2026.
+          </div>
+        </section>
+
+        <!-- QUELS PRODUITS -->
+        <section id="quels-produits">
+          <h2>Quels produits biocides sont visés ?</h2>
+          <p>La certification s'applique aux produits portant une Autorisation de Mise sur le Marché (AMM) biocide, vérifiable sur la <strong>plateforme BioCID de l'ANSES</strong> (qui a remplacé SIMMBAD depuis 2023). Les types de produits concernés sont :</p>
+
+          <img src="/media/blog-table.png" alt="Tableau des types de produits biocides concernés par le Certibiocide (TP2, TP3, TP4, TP14, TP18, TP20)" class="blog-image" width="700" height="400" loading="lazy">
+
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (faites défiler horizontalement)">
+            <table class="tableau-seo">
+              <caption>Certifications Certibiocide par type de produit</caption>
+              <thead>
+                <tr>
+                  <th>Certification</th>
+                  <th>Types de produits (TP)</th>
+                  <th>Durée</th>
+                  <th>Public principal</th>
+                  <th>Obligation depuis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="/certibiocide-nuisibles"><strong>Certibiocide Nuisibles</strong></a></td>
+                  <td>TP14 (rongeurs), TP18 (insectes), TP20 (vertébrés)</td>
+                  <td>21h — 3 jours</td>
+                  <td>Techniciens 3D (dératiseurs, désinsectiseurs)</td>
+                  <td>2024</td>
+                </tr>
+                <tr>
+                  <td><a href="/certibiocide-desinfectants"><strong>Certibiocide Désinfectants</strong></a></td>
+                  <td>TP2 (surfaces), TP3 (vétérinaire), TP4 (alimentaire)</td>
+                  <td>7h — 1 jour</td>
+                  <td>Décideurs, acquéreurs, distributeurs</td>
+                  <td>1ᵉʳ janvier 2026</td>
+                </tr>
+                <tr>
+                  <td><strong>Certibiocide Autres Produits</strong></td>
+                  <td>Autres TP biocides hors nuisibles et désinfectants</td>
+                  <td>7h — 1 jour</td>
+                  <td>Utilisateurs de TP spécifiques</td>
+                  <td>Obligatoire</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CALENDRIER -->
+        <section id="calendrier">
+          <h2>Calendrier d'entrée en vigueur 2024-2026</h2>
+          <p>La mise en place progressive du dispositif Certibiocide s'est étalée sur plusieurs années. Voici les grandes étapes :</p>
+          <ul>
+            <li><strong>Juillet 2015 :</strong> création du dispositif Certibiocide et premières obligations pour les utilisateurs de produits antiparasitaires.</li>
+            <li><strong>2024 :</strong> entrée en vigueur de l'obligation Certibiocide Nuisibles (TP14, TP18, TP20) pour tous les techniciens 3D, acquéreurs et distributeurs.</li>
+            <li><strong>1ᵉʳ janvier 2026 :</strong> entrée en vigueur de l'obligation <a href="/certibiocide-desinfectants">Certibiocide Désinfectants</a> (TP2, TP3, TP4) — la nouveauté majeure 2026.</li>
+          </ul>
+
+          <div class="encadre-retenir">
+            <strong>Important :</strong> si vous n'avez pas encore votre Certibiocide Désinfectants, vous êtes en infraction depuis le 1ᵉʳ janvier 2026. Les contrôles de la DGCCRF sont en cours. Ne tardez pas à vous régulariser.
+          </div>
+        </section>
+
+        <!-- SANCTIONS -->
+        <section id="sanctions">
+          <h2>Quels sont les risques si vous n'êtes pas certifié ?</h2>
+          <p>Exercer sans certificat Certibiocide valide expose l'entreprise et le professionnel à des sanctions concrètes. Les contrôles sont effectués par trois autorités :</p>
+          <ul>
+            <li>La <strong>DGCCRF</strong> (Direction générale de la concurrence, de la consommation et de la répression des fraudes)</li>
+            <li>L'<strong>Inspection du travail</strong></li>
+            <li>L'<strong>ARS</strong> (Agence Régionale de Santé)</li>
+          </ul>
+
+          <p>En cas de non-conformité, les sanctions possibles sont :</p>
+          <ul>
+            <li><strong>Amendes administratives</strong> — montants susceptibles d'atteindre plusieurs milliers d'euros par infraction constatée.</li>
+            <li><strong>Blocage des achats :</strong> impossibilité légale d'acquérir des produits biocides professionnels soumis à obligation.</li>
+            <li><strong>Suspension de l'activité</strong> réglementée (dératisation, désinfection…) jusqu'à régularisation.</li>
+            <li><strong>Exclusion des marchés publics</strong> : les collectivités et établissements publics exigent désormais la preuve du Certibiocide dans les appels d'offres.</li>
+            <li><strong>Responsabilité civile et pénale</strong> en cas d'accident ou d'incident lié à une mauvaise utilisation des biocides par un professionnel non certifié.</li>
+          </ul>
+
+          <p>Pour le détail des sanctions et des types de contrôles, consultez notre page : <a href="/sanctions-dgccrf-biocide">Sanctions DGCCRF en cas de non-conformité biocide</a>.</p>
+        </section>
+
+        <!-- CTA MILIEU -->
+        <div class="cta-milieu">
+          <div class="cta-milieu-content">
+            <h3>Régularisez votre situation en 1 journée</h3>
+            <p>Formation Certibiocide Désinfectants 7h · 100 % en visioconférence · Taux de réussite 99 %</p>
+            <a href="/inscription" class="btn btn--primary btn--lg">Réserver ma session →</a>
+            <a href="/#contact" class="btn btn--cta-outline btn--lg">Demander un devis</a>
+          </div>
+        </div>
+
+        <!-- COMMENT OBTENIR -->
+        <section id="comment-obtenir">
+          <h2>Comment obtenir le Certibiocide ?</h2>
+
+          <img src="/media/blog-pic.jpg" alt="Stagiaire suivant la formation Certibiocide en visioconférence" class="blog-image" width="800" height="480" loading="lazy">
+
+          <p>Obtenir le Certibiocide se fait en quelques étapes simples :</p>
+
+          <ol>
+            <li><strong>Choisir la certification correspondant à votre activité :</strong>
+              <ul>
+                <li><a href="/certibiocide-nuisibles">Certibiocide Nuisibles — 21h (3 jours)</a> pour les techniciens 3D</li>
+                <li><a href="/certibiocide-desinfectants">Certibiocide Désinfectants — 7h (1 journée)</a> pour les décideurs, acquéreurs, distributeurs de TP2/TP3/TP4</li>
+              </ul>
+            </li>
+            <li><strong>Suivre la formation</strong> chez un organisme habilité — en visioconférence chez certibiocide.eu, partout en France, sans déplacement.</li>
+            <li><strong>Passer le QCM final</strong> : 30 questions, seuil de réussite à 20/30. Notre taux de réussite : <strong>99 %</strong>.</li>
+            <li><strong>Récupérer votre certificat individuel</strong> dans les 24h suivant la validation du QCM.</li>
+          </ol>
+
+          <p>Le certificat est valable <strong>5 ans</strong> et se renouvelle par une nouvelle formation complète.</p>
+
+          <h3>Financement de la formation</h3>
+          <p>La formation Certibiocide est finançable via plusieurs dispositifs : OPCO (plan de développement des compétences), CPF, ou prise en charge directe par l'employeur. Contactez-nous pour un devis personnalisé.</p>
+
+          <div class="notice-download-box">
+            <h3>Notice officielle à télécharger</h3>
+            <p>Le Ministère de la Transition Écologique publie une notice explicative complète sur le dispositif Certibiocide.</p>
+            <a href="https://formapest.com/wp-content/uploads/2025/01/Notice_explicative_Certibiocide_janvier_2025.pdf" target="_blank" rel="noopener" class="notice-download-btn">
+              Télécharger la notice PDF officielle
+            </a>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+          <h2>FAQ — Questions fréquentes sur l'obligation Certibiocide</h2>
+
+          <div class="faq-item">
+            <h3>Qui est obligé d'avoir le Certibiocide ?</h3>
+            <p>Toute personne qui, dans un cadre professionnel, utilise (technicien 3D), achète (acquéreur), vend (distributeur) ou décide d'utiliser (décideur) des produits biocides TP14, TP18, TP20 (nuisibles) ou TP2, TP3, TP4 (désinfectants) doit détenir un certificat Certibiocide valide.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Depuis quand le Certibiocide est-il obligatoire ?</h3>
+            <p>Le Certibiocide Nuisibles (TP14, TP18, TP20) est obligatoire depuis 2024. Le <a href="/certibiocide-desinfectants">Certibiocide Désinfectants</a> (TP2, TP3, TP4) l'est depuis le 1ᵉʳ janvier 2026.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Quelles sanctions en cas d'absence de Certibiocide ?</h3>
+            <p>Amendes administratives, blocage des achats de produits biocides, suspension d'activité et exclusion des marchés publics. Les contrôles sont effectués par la DGCCRF, l'Inspection du travail et l'ARS.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Combien coûte une formation Certibiocide en visio ?</h3>
+            <p>Chez certibiocide.eu, la formation Nuisibles (21h) est à <s>569 €</s> <strong>490 € TTC</strong>, en CPF ou en financement personnel. La formation Désinfectants (7h) est à 145 € en financement personnel ou 195 € via le CPF. La formation est finançable via l'OPCO, le CPF et le plan de développement des compétences.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Quelle est la différence entre Certibiocide et Certiphyto ?</h3>
+            <p>Le Certiphyto concerne les produits phytosanitaires (pesticides agricoles). Le Certibiocide concerne les produits biocides (désinfectants, rodenticides, insecticides urbains). Ce sont deux certifications distinctes, non interchangeables.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Le Certibiocide peut-il s'obtenir 100 % en ligne ?</h3>
+            <p>Oui. L'arrêté du 23 janvier 2023 (art. 5) autorise la formation à distance en visioconférence, avec la même valeur légale qu'une formation en présentiel. certibiocide.eu dispense toutes ses sessions en visio.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Le Certibiocide est-il pris en charge par l'OPCO ?</h3>
+            <p>Oui, dans le cadre du plan de développement des compétences. La demande de financement est à déposer auprès de l'OPCO de votre branche professionnelle avant le début de la formation. Nous vous accompagnons dans ces démarches.</p>
+          </div>
+        </section>
+
+        <!-- SOURCES -->
+        <section id="sources" class="sources-section">
+          <h2>Sources officielles</h2>
+          <ul>
+            <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047036237" target="_blank" rel="noopener">Arrêté du 23 janvier 2023 relatif aux conditions d'utilisation des produits biocides — Légifrance</a></li>
+            <li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050192348" target="_blank" rel="noopener">Arrêté du 5 septembre 2025 (modificatif) — Légifrance</a></li>
+            <li><a href="https://www.ecologie.gouv.fr/politiques-publiques/certibiocide" target="_blank" rel="noopener">Dispositif Certibiocide — Ministère de la Transition Écologique</a></li>
+            <li><a href="https://biocid.anses.fr/" target="_blank" rel="noopener">Plateforme BioCID — ANSES</a></li>
+            <li><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32012R0528" target="_blank" rel="noopener">Règlement BPR UE 528/2012 — EUR-Lex</a></li>
+          </ul>
+          <p><em>Dernière mise à jour : 16 mai 2026.</em></p>
+        </section>
+
+        <!-- CTA FINAL -->
+        <div class="cta-final">
+          <h2>Obtenez votre Certibiocide en visioconférence</h2>
+          <p>France entière · 100 % en ligne · Taux de réussite 99 % · Certificat sous 24h</p>
+          <div class="cta-buttons">
+            <a href="/inscription" class="btn btn--primary btn--lg">Réserver ma session →</a>
+            <a href="/#contact" class="btn btn--cta-outline btn--lg">Nous contacter</a>
+          </div>
+        </div>
+
+        <!-- BOÎTE AUTEUR -->
+        <div class="author-box">
+          <div class="author-avatar">
+            <img src="/media/poste.png" alt="Auteur certibiocide.eu" width="80" height="80" loading="lazy">
+          </div>
+          <div class="author-info">
+            <p class="author-name">Rédigé par l'équipe pédagogique de certibiocide.eu</p>
+            <p class="author-bio">Cet article a été rédigé et relu par nos <strong>formateurs terrain en activité</strong> — experts 3D (dératisation, désinsectisation, désinfection). <a href="/qui-sommes-nous">Découvrir notre équipe →</a></p>
+          </div>
+        </div>
+
+        <!-- ARTICLES LIÉS -->
+        <div class="articles-lies">
+          <h3>À lire également</h3>
+          <ul>
+            <li><a href="/certibiocide-desinfectants">Certibiocide Désinfectants : obligation 2026, formation 7h, publics concernés</a></li>
+            <li><a href="/certibiocide-nuisibles">Certibiocide Nuisibles : formation 21h, programme et débouchés</a></li>
+            <li><a href="/formation-certibiocide-visio-deroulement">Comment se déroule la formation Certibiocide en visioconférence ?</a></li>
+            <li><a href="/reglementation-biocide-france">Réglementation biocide en France : guide 2026</a></li>
+          </ul>
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="ds-footer">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
+        <img src="/media/certibiocide.png" alt="certibiocide.eu" class="ds-footer-logo" width="101" height="44" loading="lazy">
+        <p>Formations Certibiocide 100 % en visioconférence, partout en France. Organisme de formation — habilitation&nbsp;: <span class="todo">[À COMPLÉTER : référence de l’habilitation Certibiocide]</span>.</p>
+        <div class="ds-footer-contact">
+          <a href="tel:+33744313608"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> 07 44 31 36 08</a>
+          <a href="https://wa.me/33744313608?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20formation%20Certibiocide." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-message"></use></svg> WhatsApp</a>
+          <a href="mailto:contact@certibiocide.eu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-mail"></use></svg> contact@certibiocide.eu</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="ds-footer-col-title">Formations</p>
+        <ul class="ds-footer-links">
+          <li><a href="/certibiocide-desinfectants"><span class="cocon-dot cocon-dot--desinfectants"></span> Certibiocide Désinfectants</a></li>
+          <li><a href="/certibiocide-nuisibles"><span class="cocon-dot cocon-dot--nuisibles"></span> Certibiocide Nuisibles</a></li>
+          <li><a href="/certibiocide-autres-produits"><span class="cocon-dot cocon-dot--neutral"></span> Certibiocide Autres produits</a></li>
+          <li><a href="/renouvellement-certibiocide">Renouvellement</a></li>
+          <li><a href="/inscription">S’inscrire</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="ds-footer-col-title">Blog et guides</p>
+        <ul class="ds-footer-links">
+          <li><a href="/blog">Tous les articles</a></li>
+          <li><a href="/reglementation-biocide-france"><span class="cocon-dot cocon-dot--reglementation"></span> Réglementation biocide</a></li>
+          <li><a href="/certibiocide-obligatoire">Certibiocide obligatoire</a></li>
+          <li><a href="/formation-certibiocide-visio-deroulement">Formation en visio</a></li>
+          <li><a href="/financement-certibiocide-cpf-opco">Financement CPF et OPCO</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="ds-footer-col-title">Entreprise</p>
+        <ul class="ds-footer-links">
+          <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/mentions-legales">Mentions légales</a></li>
+          <li><a href="/cgv">CGV</a></li>
+          <li><a href="#" data-cb-consent-open>Gestion des cookies</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ds-footer-bottom">
+      <p>© 2026 certibiocide.eu by formapest</p>
+      <div class="ds-footer-legal-links">
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/cgv">CGV</a>
+        <a href="#" data-cb-consent-open>Gestion des cookies</a>
+      </div>
+    </div>
+  </footer>
+  <script src="design-system.js" defer></script>
+
+</body>
+</html>
