@@ -67,12 +67,6 @@
         "@type": "Person",
         "name": "Formateur expert 3D en activité (à compléter)"
       }
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "À compléter avec le nombre réel d'avis",
-      "bestRating": "5"
     }
   }
   </script>
@@ -253,7 +247,7 @@
 
   <!-- ═══════════════════════ HERO ARTICLE ═══════════════════════ -->
   <section class="article-hero-section">
-    <div class="article-hero-container u-d-grid u-cols-1fr-420px u-gap-12 u-items-center">
+    <div class="article-hero-container course-hero">
       <div>
         <div class="article-hero-meta">
           <span class="certibio-tag">Formation Désinfectants</span>
@@ -262,29 +256,47 @@
         <h1>Formation Certibiocide Désinfectants : obligation 2026 et déroulé complet</h1>
         <p class="article-chapeau">Depuis le <strong>1ᵉʳ janvier 2026</strong>, le Certibiocide Désinfectants est obligatoire pour tout professionnel qui décide d'utiliser, achète ou vend des produits biocides de type <strong>TP2, TP3 ou TP4</strong>. Cette certification individuelle de <strong>7 heures</strong> — que vous pouvez suivre <strong>100 % en visioconférence</strong> — conditionne votre conformité légale et votre capacité à continuer votre activité. Notre organisme affiche un <strong>taux de réussite de 99 %</strong> au QCM final.</p>
       </div>
-      <div class="u-pos-relative">
-        <img class="u-fit-cover u-w-100pct" src="/media/formation-certibiocide-france.jpg"
-             alt="Technicien certibiocide désinfectants en intervention professionnelle"
-             width="420" height="340"
-             style="border-radius:var(--radius-2xl);box-shadow:var(--shadow-xl);"
-             loading="eager">
-        <div class="u-pos-absolute u-bottom-16px u-left-16px u-p-3-4 u-d-flex u-items-center u-gap-3" style="background:white;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);">
-          <span style="font-size:1.5rem;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-award"></use></svg></span>
-          <div>
-            <div style="font-size:var(--text-lg);font-weight:800;color:var(--color-brand);line-height:1;">99 %</div>
-            <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">de réussite au QCM</div>
+      <div class="booking-card" data-cb-location="booking_hero">
+          <p class="booking-card-title">Certibiocide Désinfectants</p>
+          <dl class="booking-card-facts">
+            <div><dt>Durée</dt><dd>7 h — 1 journée</dd></div>
+            <div><dt>Tarif</dt><dd><strong>145 €</strong> en financement personnel<br>195 € via CPF</dd></div>
+            <div><dt>Prochaine session</dt><dd><span class="todo">[À COMPLÉTER : date]</span></dd></div>
+          </dl>
+          <p class="booking-card-sub">Inclus</p>
+          <ul class="booking-card-included">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-video"></use></svg> Formation en direct en visioconférence</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check-circle"></use></svg> QCM final de 30 questions</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-award"></use></svg> Certificat valable 5 ans</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-users"></use></svg> Accompagnement : inscription et financement</li>
+          </ul>
+          <div class="booking-card-actions">
+            <a href="/inscription?formation=desinfectants" class="btn btn--primary btn--lg btn--block">Réserver ma session</a>
+            <a href="tel:+33744313608" class="btn btn--secondary btn--lg btn--block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> Appeler le 07 44 31 36 08</a>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
   <!-- ═══════════════════════ CORPS ARTICLE ═══════════════════════ -->
-  <main class="article-main">
-    <div class="article-layout">
+  <main class="article-main" id="main-content">
+    <div class="article-layout article-layout--course">
 
       <!-- SOMMAIRE / TABLE DES MATIÈRES -->
-      <details class="article-toc" open>
+      <aside class="course-aside" aria-label="Réservation et sommaire">
+        <div class="booking-card booking-card--compact" data-cb-location="booking_sticky">
+          <p class="booking-card-title">Certibiocide Désinfectants</p>
+          <dl class="booking-card-facts">
+            <div><dt>Durée</dt><dd>7 h — 1 journée</dd></div>
+            <div><dt>Tarif</dt><dd><strong>145 €</strong> en financement personnel<br>195 € via CPF</dd></div>
+            <div><dt>Prochaine session</dt><dd><span class="todo">[À COMPLÉTER : date]</span></dd></div>
+          </dl>
+          <div class="booking-card-actions">
+            <a href="/inscription?formation=desinfectants" class="btn btn--primary btn--lg btn--block">Réserver ma session</a>
+            <a href="tel:+33744313608" class="btn btn--secondary btn--lg btn--block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> Appeler le 07 44 31 36 08</a>
+          </div>
+        </div>
+        <details class="article-toc" open>
           <summary class="toc-title">Sommaire</summary>
         <ol class="toc-list">
           <li><a href="#en-bref">En bref — résumé en 30 secondes</a></li>
@@ -300,6 +312,7 @@
           <li><a href="#sources">Sources officielles</a></li>
         </ol>
       </details>
+      </aside>
 
       <!-- CONTENU PRINCIPAL -->
       <article class="article-body">

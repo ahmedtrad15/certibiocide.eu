@@ -2464,3 +2464,50 @@ details.article-toc[open] > summary { margin-bottom: var(--space-3); }
 
 /* ── Course pages: mid-article CTA image hidden on small screens (was an inline <style> hack) ── */
 @media (max-width: 700px) { .cta-milieu img { display: none; } }
+
+/* ── Course pages: hero booking card + sticky right column ── */
+.course-hero { display: grid; grid-template-columns: 1fr; gap: var(--space-8); align-items: start; }
+@media (min-width: 900px) { .course-hero { grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-12); } }
+.booking-card { background: white; border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-6);
+  box-shadow: var(--shadow-xl); display: grid; gap: var(--space-3); min-width: 0; }
+.booking-card-title { font-size: var(--h3-fluid); font-weight: 800; }
+.booking-card-facts { display: grid; }
+.booking-card-facts > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
+.booking-card-facts dt { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.booking-card-facts dd { font-weight: 600; min-width: 0; }
+.booking-card-sub { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); margin-top: var(--space-2); }
+.booking-card-included { display: grid; gap: var(--space-2); font-size: var(--text-sm); }
+.booking-card-included li { position: relative; padding-left: 1.8em; }
+.booking-card-included .icon { position: absolute; left: 0; top: 0.1em; color: var(--color-brand-dark); }
+.booking-card-actions { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.booking-card--compact { box-shadow: var(--shadow-lg); padding: var(--space-5); }
+.booking-card--compact .booking-card-title { font-size: var(--text-lg); }
+@media (max-width: 400px) { .booking-card-facts > div { grid-template-columns: 1fr; gap: 0; } }
+
+.course-aside { display: grid; gap: var(--space-5); min-width: 0; }
+@media (min-width: 1025px) {
+  .article-layout--course { grid-template-columns: minmax(0, 1fr) 300px; }
+  .article-layout--course > .article-body { grid-column: 1; grid-row: 1; }
+  .article-layout--course > .course-aside { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-height) + var(--space-4));
+    max-height: calc(100vh - var(--header-height) - var(--space-8)); overflow-y: auto; }
+  .article-layout--course .article-toc { position: static; }
+}
+@media (max-width: 1024px) {
+  .booking-card--compact { display: none; }   /* mobile: hero card + bottom action bar */
+}
+
+/* ── Day-by-day programme ── */
+.day-plan { display: grid; gap: var(--space-4); padding-left: 0 !important; margin-block: var(--space-5); }
+.day-plan-item { list-style: none !important; border: 1px solid var(--color-border); border-left: 4px solid var(--cocon-nuisibles); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); }
+.day-plan-day { font-weight: 800; color: var(--color-text-primary) !important; margin-bottom: var(--space-2) !important; }
+.day-plan-item ul { margin-bottom: 0 !important; }
+.source-note { font-size: var(--text-sm) !important; color: var(--color-text-secondary); }
+@media (max-width: 899px) {
+  /* booking facts right under the H1, before the long intro: visible above the fold */
+  .course-hero > div:first-child { display: contents; }
+  .course-hero .article-hero-meta { order: 0; margin-bottom: 0; }
+  .course-hero h1 { order: 1; margin-bottom: 0; }
+  .course-hero .booking-card { order: 2; box-shadow: var(--shadow-md); }
+  .course-hero .article-chapeau { order: 3; }
+  .course-hero { gap: var(--space-5); }
+}

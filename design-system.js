@@ -490,6 +490,8 @@
      (clavier virtuel) : elle ne recouvre jamais un bouton d'envoi. */
   function initActionBar() {
     if (document.body.hasAttribute('data-no-action-bar') || document.querySelector('.action-bar')) return;
+    const course = { 'certibiocide-desinfectants': 'desinfectants', 'certibiocide-nuisibles': 'nuisibles', 'certibiocide-autres-produits': 'autres', 'renouvellement-certibiocide': 'renouvellement' }[pageSlug()];
+    const booking = course ? `${CFG.bookingUrl}?formation=${course}` : CFG.bookingUrl;
     const bar = document.createElement('nav');
     bar.className = 'action-bar';
     bar.setAttribute('aria-label', 'Contact rapide');
@@ -497,7 +499,7 @@
     bar.innerHTML = `
       <a class="action-bar-btn" href="${CFG.phoneHref}">${icon('phone')}<span>Appeler</span></a>
       <a class="action-bar-btn" href="${CFG.whatsappHref}" target="_blank" rel="noopener">${icon('message')}<span>WhatsApp</span></a>
-      <a class="action-bar-btn action-bar-btn--primary" href="${CFG.bookingUrl}">${icon('calendar')}<span>Réserver</span></a>`;
+      <a class="action-bar-btn action-bar-btn--primary" href="${booking}">${icon('calendar')}<span>Réserver</span></a>`;
     document.body.append(bar);
     root.classList.add('has-action-bar');
     const forms = document.querySelectorAll('form[data-cb-lead]');
@@ -524,15 +526,21 @@
       };
       RESULTS.inconnu = { title: 'Parlons-en 5 minutes', text: 'Vous ne savez pas à quel type (TP) appartiennent vos produits : regardez la mention « TP » sur l’étiquette ou la fiche de données de sécurité, ou appelez-nous, nous vous orientons gratuitement.', href: '/formation-certibiocide' };
       const NOTES = {
+        // Formulations reprises de la notice ministérielle « Certibiocide » (mai 2025)
         desinfectants: {
-          applique: 'Si c’est vous qui décidez d’utiliser ces produits dans votre activité, vous êtes « décideur » au sens de la réglementation.',
-          achete: 'Vous choisissez ou achetez ces produits : vous êtes « décideur » ou « acquéreur » au sens de la réglementation.',
-          vend: 'Vous vendez ces produits : vous êtes « distributeur » au sens de la réglementation.',
+          applique: 'Le certificat est exigé du « décideur », la personne qui choisit les produits et définit les protocoles. Si vous appliquez uniquement des produits choisis par un décideur, en suivant ses protocoles, il n’est pas exigé pour vous.',
+          achete: 'Vous choisissez les produits ou ordonnez leur achat : vous êtes « décideur » ou « acquéreur », le certificat est exigé.',
+          vend: 'Vous vendez ces produits à des utilisateurs finaux : vous êtes « distributeur », le certificat est exigé.',
         },
         nuisibles: {
-          applique: 'C’est la formation des techniciens 3D (dératisation, désinsectisation) qui appliquent ces produits.',
-          achete: 'Vous achetez sans appliquer vous-même ? Appelez-nous : nous vérifions avec vous la catégorie adaptée.',
-          vend: 'Vous vendez ces produits ? Appelez-nous : nous vérifions avec vous la catégorie adaptée.',
+          applique: 'Le certificat « nuisibles » est exigé des utilisateurs professionnels, notamment les techniciens 3D.',
+          achete: 'Le certificat « nuisibles » est aussi exigé des acquéreurs de ces produits.',
+          vend: 'Le certificat « nuisibles » est aussi exigé des distributeurs de ces produits.',
+        },
+        autres: {
+          applique: 'Si vous avez déjà le Certibiocide Nuisibles, il couvre aussi ces produits.',
+          achete: 'Si vous avez déjà le Certibiocide Nuisibles, il couvre aussi ces produits.',
+          vend: 'Si vous avez déjà le Certibiocide Nuisibles, il couvre aussi ces produits.',
         },
       };
       form.addEventListener('change', () => {

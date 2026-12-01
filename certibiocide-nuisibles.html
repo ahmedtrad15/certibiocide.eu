@@ -54,8 +54,7 @@
       "@type": "CourseInstance",
       "courseMode": "Online",
       "courseWorkload": "PT21H"
-    },
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5" }
+    }
   }
   </script>
 
@@ -186,7 +185,7 @@
 
   <!-- HERO -->
   <section class="article-hero-section" style="background:linear-gradient(135deg,#FEE2E2 0%,#FFF1F2 100%);">
-    <div class="article-hero-container u-d-grid u-cols-1fr-420px u-gap-12 u-items-center">
+    <div class="article-hero-container course-hero">
       <div>
         <div class="article-hero-meta">
           <span class="certibio-tag" style="background:var(--cocon-nuisibles);">Techniciens 3D — TP14, TP18, TP20</span>
@@ -195,36 +194,55 @@
         <h1>Formation Certibiocide Nuisibles : 21h en visioconférence pour techniciens 3D</h1>
         <p class="article-chapeau">Le <strong>Certibiocide Nuisibles</strong> est obligatoire pour tout technicien 3D (dératisation, désinsectisation, désinfection) qui utilise, achète ou vend des produits biocides <strong>TP14, TP18 ou TP20</strong>. Cette certification individuelle de <strong>21 heures</strong> (3 jours) est proposée <strong>100 % en visioconférence</strong>, partout en France. Notre taux de réussite au QCM est de <strong>99 %</strong>.</p>
       </div>
-      <div class="u-pos-relative">
-        <img class="u-fit-cover u-w-100pct" src="/media/certibiocide-nuisibles.jpg"
-             alt="Technicien 3D en intervention — formation Certibiocide Nuisibles"
-             width="420" height="340"
-             style="border-radius:var(--radius-2xl);box-shadow:var(--shadow-xl);"
-             loading="eager">
-        <div class="u-pos-absolute u-bottom-16px u-left-16px u-p-3-4 u-d-flex u-items-center u-gap-3" style="background:white;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);">
-          <span style="font-size:1.5rem;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-bug"></use></svg></span>
-          <div>
-            <div style="font-size:var(--text-lg);font-weight:800;color:var(--cocon-nuisibles);line-height:1;">21h</div>
-            <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">3 jours en visio</div>
+      <div class="booking-card" data-cb-location="booking_hero">
+          <p class="booking-card-title">Certibiocide Nuisibles</p>
+          <dl class="booking-card-facts">
+            <div><dt>Durée</dt><dd>21 h — 3 jours</dd></div>
+            <div><dt>Tarif</dt><dd><strong>490 € TTC</strong><br>CPF ou financement personnel</dd></div>
+            <div><dt>Prochaine session</dt><dd><span class="todo">[À COMPLÉTER : date]</span></dd></div>
+          </dl>
+          <p class="booking-card-sub">Inclus</p>
+          <ul class="booking-card-included">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-video"></use></svg> Formation en direct en visioconférence</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check-circle"></use></svg> QCM final de 30 questions</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-award"></use></svg> Certificat valable 5 ans</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-users"></use></svg> Accompagnement : inscription et financement</li>
+          </ul>
+          <div class="booking-card-actions">
+            <a href="/inscription?formation=nuisibles" class="btn btn--primary btn--lg btn--block">Réserver ma session</a>
+            <a href="tel:+33744313608" class="btn btn--secondary btn--lg btn--block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> Appeler le 07 44 31 36 08</a>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
   <!-- CORPS -->
   <main class="article-main" id="main-content">
-    <div class="article-layout">
+    <div class="article-layout article-layout--course">
 
       <!-- SOMMAIRE -->
-      <details class="article-toc" open>
+      <aside class="course-aside" aria-label="Réservation et sommaire">
+        <div class="booking-card booking-card--compact" data-cb-location="booking_sticky">
+          <p class="booking-card-title">Certibiocide Nuisibles</p>
+          <dl class="booking-card-facts">
+            <div><dt>Durée</dt><dd>21 h — 3 jours</dd></div>
+            <div><dt>Tarif</dt><dd><strong>490 € TTC</strong><br>CPF ou financement personnel</dd></div>
+            <div><dt>Prochaine session</dt><dd><span class="todo">[À COMPLÉTER : date]</span></dd></div>
+          </dl>
+          <div class="booking-card-actions">
+            <a href="/inscription?formation=nuisibles" class="btn btn--primary btn--lg btn--block">Réserver ma session</a>
+            <a href="tel:+33744313608" class="btn btn--secondary btn--lg btn--block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg> Appeler le 07 44 31 36 08</a>
+          </div>
+        </div>
+        <details class="article-toc" open>
           <summary class="toc-title">Sommaire</summary>
         <ol class="toc-list">
           <li><a href="#en-bref">En bref — résumé</a></li>
           <li><a href="#definition">Qu'est-ce que le Certibiocide Nuisibles ?</a></li>
           <li><a href="#qui-est-concerne">Qui doit l'obtenir ?</a></li>
           <li><a href="#tp14-tp18-tp20">TP14, TP18, TP20 : quels produits ?</a></li>
-          <li><a href="#programme">Programme de la formation 21h</a></li>
+          <li><a href="#programme">Programme jour par jour (21 h)</a></li>
+          <li><a href="#certiphyto">Vous avez un Certiphyto ?</a></li>
           <li><a href="#qcm">Le QCM Certibiocide Nuisibles</a></li>
           <li><a href="#visio">Formation en visioconférence</a></li>
           <li><a href="#financement">Tarif et financement</a></li>
@@ -232,6 +250,7 @@
           <li><a href="#sources">Sources officielles</a></li>
         </ol>
       </details>
+      </aside>
 
       <!-- CONTENU -->
       <article class="article-body">
@@ -404,6 +423,48 @@
               </tbody>
             </table>
           </div>
+        
+          <h3>Déroulé sur 3 jours</h3>
+          <p>Répartition indicative des modules ci-dessus sur trois journées de 7 heures, dans l’ordre du programme. <span class="todo">[À COMPLÉTER : confirmer le découpage réel des journées et les horaires]</span></p>
+          <ol class="day-plan">
+            <li class="day-plan-item">
+              <p class="day-plan-day">Jour 1 — Réglementation et biologie des nuisibles</p>
+              <ul>
+                <li>Module 1 : réglementation biocide (BPR, arrêtés nationaux, BioCID, obligations, responsabilités) — 2 h</li>
+                <li>Module 2 : biologie des nuisibles (rongeurs, insectes rampants et volants, vertébrés) — 4 h</li>
+                <li>Module 3 : rodenticides TP14 — début (1 h)</li>
+              </ul>
+            </li>
+            <li class="day-plan-item">
+              <p class="day-plan-day">Jour 2 — Produits et méthodes de lutte</p>
+              <ul>
+                <li>Module 3 : rodenticides TP14 — suite (2 h)</li>
+                <li>Module 4 : insecticides TP18 (familles chimiques, résistances, application, EPI, déchets) — 3 h</li>
+                <li>Module 5 : lutte intégrée (IPM) — début (2 h)</li>
+              </ul>
+            </li>
+            <li class="day-plan-item">
+              <p class="day-plan-day">Jour 3 — Sécurité, cas pratiques et QCM</p>
+              <ul>
+                <li>Module 5 : lutte intégrée (IPM) — fin (1 h)</li>
+                <li>Module 6 : sécurité et environnement (toxicologie, EPI, FDS, incidents, faune non cible) — 3 h</li>
+                <li>Module 7 : cas pratiques et retours d’expérience — 2 h 30</li>
+                <li>QCM final : 30 questions, 20 bonnes réponses requises — 30 min</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <!-- CERTIPHYTO -->
+        <section id="certiphyto">
+          <h2>Vous avez un Certiphyto : que faire ?</h2>
+          <p>Le Certiphyto concerne les produits phytopharmaceutiques (usage agricole) ; le Certibiocide concerne les produits biocides. Ce sont deux certifications distinctes.</p>
+          <ul>
+            <li><strong>Plus de formation réduite depuis le 1ᵉʳ janvier 2024.</strong> Selon la notice explicative du ministère, « le certibiocide et le certiphyto sont dissociés » : les détenteurs d’un Certiphyto « doivent suivre la même formation que les professionnels qui ne sont pas en possession d’un certiphyto », soit les 21 heures complètes pour le Certibiocide Nuisibles.</li>
+            <li><strong>Votre ancien Certibiocide reste valable.</strong> Les certibiocides délivrés avant le 31 décembre 2023 restent valides jusqu’à leur date de fin de validité et valent pour les trois nouvelles catégories (désinfectants, nuisibles, autres produits).</li>
+            <li><strong>À l’échéance</strong>, le renouvellement se fait dans les mêmes conditions que l’obtention initiale : vérifiez la date de fin de validité de votre certificat et anticipez votre session. Voir <a href="/renouvellement-certibiocide">le renouvellement du Certibiocide</a>.</li>
+          </ul>
+          <p class="source-note">Source : <a href="https://www.ecologie.gouv.fr/sites/default/files/documents/Notice_explicative_Certibiocide_mai_2025.pdf" target="_blank" rel="noopener">notice explicative de l’arrêté « Certibiocide », ministère de la Transition écologique, mai 2025</a>, partie I.2.</p>
         </section>
 
         <!-- QCM -->
@@ -450,7 +511,7 @@
         <!-- FINANCEMENT -->
         <section id="financement">
           <h2>Tarif et financement de la formation Certibiocide Nuisibles</h2>
-          <p>Tarif de la formation Certibiocide Nuisibles (21h, 3 jours) : <s>569 €</s> <strong>490 € TTC</strong>, en financement CPF comme en financement personnel. Pour un groupe ou un financement OPCO, contactez-nous pour un devis adapté.</p>
+          <p>Tarif de la formation Certibiocide Nuisibles (21h, 3 jours) : <strong>490 € TTC</strong>, en financement CPF comme en financement personnel. Pour un groupe ou un financement OPCO, contactez-nous pour un devis adapté.</p>
           <h3>Dispositifs de financement disponibles</h3>
           <ul>
             <li><strong>Plan de développement des compétences :</strong> prise en charge par l'OPCO de votre branche (OPCO EP pour les entreprises de services à la personne et aux bâtiments).</li>
