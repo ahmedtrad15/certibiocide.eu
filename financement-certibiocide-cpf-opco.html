@@ -196,20 +196,7 @@
       <div class="container">
 
         <!-- TOC mobile -->
-        <div class="ds-toc-mobile">
-          <button class="ds-toc-mobile-trigger">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-list"></use></svg> Sommaire <span class="ds-toc-arrow" style="transition:transform 200ms;font-size:var(--text-sm);">▼</span>
-          </button>
-          <div class="ds-toc-mobile-content">
-            <ol class="u-p-0-5-4 u-m-0 u-d-flex u-fdir-column u-gap-2">
-              <li><a href="#dispositifs" style="font-size:var(--text-sm);color:var(--color-brand);">1. Les dispositifs disponibles</a></li>
-              <li><a href="#cpf-etapes" style="font-size:var(--text-sm);color:var(--color-brand);">2. Financement via le CPF — étapes</a></li>
-              <li><a href="#opco" style="font-size:var(--text-sm);color:var(--color-brand);">3. Financement via l'OPCO</a></li>
-              <li><a href="#plan-formation" style="font-size:var(--text-sm);color:var(--color-brand);">4. Plan de développement des compétences</a></li>
-              <li><a href="#faq" style="font-size:var(--text-sm);color:var(--color-brand);">FAQ</a></li>
-            </ol>
-          </div>
-        </div>
+        
 
         <!-- Parent link -->
         <div class="article-parent-link" style="border-color:var(--cocon-formation);">
@@ -217,9 +204,19 @@
           <span class="article-parent-link-text">Cet article fait partie du dossier : <a href="/formation-certibiocide" style="color:var(--cocon-formation);">Formation Certibiocide 2026 — Le guide complet →</a></span>
         </div>
 
-        <div class="article-layout-v2">
+        <div class="article-layout">
+          <details class="article-toc" open>
+            <summary class="toc-title">Sommaire</summary>
+            <ol class="toc-list">
+              <li><a href="#dispositifs">1. Les dispositifs disponibles</a></li>
+              <li><a href="#cpf-etapes">2. Via le CPF — étapes</a></li>
+              <li><a href="#opco">3. Via l'OPCO</a></li>
+              <li><a href="#plan-formation">4. Plan de formation employeur</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ol>
+          </details>
 
-          <article class="article-content">
+          <article class="article-body article-content prose">
             <img class="u-mb-8 u-w-100pct u-fit-cover" src="/media/article3.jpg" alt="Financement formation Certibiocide CPF OPCO" width="720" height="405" style="border-radius:var(--radius-xl);" loading="eager">
 
             <!-- EN BREF -->
@@ -235,6 +232,37 @@
                 </ul>
               </div>
             </div>
+
+            <aside class="lead-box" aria-labelledby="lb1-title" data-cb-location="blog_top">
+          <p class="lead-box-title" id="lb1-title">Une question sur votre Certibiocide ?</p>
+          <p>Laissez vos coordonnées : un conseiller vous rappelle sous 24 h ouvrées pour vous indiquer la bonne formation et la prochaine session.</p>
+          <form class="ds-form" data-cb-lead data-cb-success="inline" data-form-location="financement-certibiocide-cpf-opco" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="e4285b81-3704-4ac4-b5dc-411014b21fd4"><!-- [À COMPLÉTER : remplacer par la clé Web3Forms liée à contact@certibiocide.eu] -->
+            <input type="hidden" name="redirect" value="https://certibiocide.eu/merci">
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb1-formation">Formation <span class="required" aria-hidden="true">*</span></label>
+              <select class="ds-form-select" id="lb1-formation" name="formation" required>
+              <option value="">Choisissez une formation</option>
+              <option value="Certibiocide Désinfectants (7 h)">Certibiocide Désinfectants — 7 h (TP2, TP3, TP4)</option>
+              <option value="Certibiocide Nuisibles (21 h)">Certibiocide Nuisibles — 21 h (TP14, TP18, TP20)</option>
+              <option value="Certibiocide Autres produits (7 h)">Certibiocide Autres produits — 7 h (TP8, TP15, TP21)</option>
+              <option value="Renouvellement Certibiocide">Renouvellement de mon certificat</option>
+              <option value="Autre / je ne sais pas">Je ne sais pas encore / autre demande</option>
+              </select>
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb1-tel">Téléphone <span class="required" aria-hidden="true">*</span></label>
+              <input class="ds-form-input" type="tel" id="lb1-tel" name="telephone" inputmode="tel" autocomplete="tel" required pattern="(?:\+33|0)\s?[1-9](?:[\s.\-]?[0-9]{2}){4}" placeholder="06 12 34 56 78">
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb1-email">E-mail <span class="required" aria-hidden="true">*</span></label>
+              <input class="ds-form-input" type="email" id="lb1-email" name="email" autocomplete="email" required placeholder="vous@entreprise.fr">
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Être rappelé</button>
+            <p class="ds-form-legal">Vos coordonnées servent uniquement à vous recontacter.</p>
+          </form>
+        </aside>
 
             <div class="prose">
 
@@ -333,7 +361,7 @@
               <p>Choisissez la date qui vous convient parmi les sessions disponibles. Envoyez votre demande de devis via la plateforme et complétez les informations jusqu'à la fin de l'étape.</p>
 
               <h3>Étape 5 — Attendez la validation et confirmez</h3>
-              <p>Une fois la demande transmise, notre organisme valide votre inscription. Vous devrez ensuite <strong>confirmer définitivement votre participation</strong> dans votre espace CPF, rubrique « Vos dossiers de formation » > « Devis à valider ». Après cette confirmation, vous êtes officiellement inscrit.</div>
+              <p>Une fois la demande transmise, notre organisme valide votre inscription. Vous devrez ensuite <strong>confirmer définitivement votre participation</strong> dans votre espace CPF, rubrique « Vos dossiers de formation » > « Devis à valider ». Après cette confirmation, vous êtes officiellement inscrit.</p>
 
               <div class="encadre encadre--erreur">
                 <span class="encadre-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-alert"></use></svg></span>
@@ -432,6 +460,37 @@
             </div>
 
             <!-- CTA final -->
+            <aside class="lead-box" aria-labelledby="lb2-title" data-cb-location="blog_bottom">
+          <p class="lead-box-title" id="lb2-title">Une question sur votre Certibiocide ?</p>
+          <p>Laissez vos coordonnées : un conseiller vous rappelle sous 24 h ouvrées pour vous indiquer la bonne formation et la prochaine session.</p>
+          <form class="ds-form" data-cb-lead data-cb-success="inline" data-form-location="financement-certibiocide-cpf-opco" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="e4285b81-3704-4ac4-b5dc-411014b21fd4"><!-- [À COMPLÉTER : remplacer par la clé Web3Forms liée à contact@certibiocide.eu] -->
+            <input type="hidden" name="redirect" value="https://certibiocide.eu/merci">
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb2-formation">Formation <span class="required" aria-hidden="true">*</span></label>
+              <select class="ds-form-select" id="lb2-formation" name="formation" required>
+              <option value="">Choisissez une formation</option>
+              <option value="Certibiocide Désinfectants (7 h)">Certibiocide Désinfectants — 7 h (TP2, TP3, TP4)</option>
+              <option value="Certibiocide Nuisibles (21 h)">Certibiocide Nuisibles — 21 h (TP14, TP18, TP20)</option>
+              <option value="Certibiocide Autres produits (7 h)">Certibiocide Autres produits — 7 h (TP8, TP15, TP21)</option>
+              <option value="Renouvellement Certibiocide">Renouvellement de mon certificat</option>
+              <option value="Autre / je ne sais pas">Je ne sais pas encore / autre demande</option>
+              </select>
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb2-tel">Téléphone <span class="required" aria-hidden="true">*</span></label>
+              <input class="ds-form-input" type="tel" id="lb2-tel" name="telephone" inputmode="tel" autocomplete="tel" required pattern="(?:\+33|0)\s?[1-9](?:[\s.\-]?[0-9]{2}){4}" placeholder="06 12 34 56 78">
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb2-email">E-mail <span class="required" aria-hidden="true">*</span></label>
+              <input class="ds-form-input" type="email" id="lb2-email" name="email" autocomplete="email" required placeholder="vous@entreprise.fr">
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Être rappelé</button>
+            <p class="ds-form-legal">Vos coordonnées servent uniquement à vous recontacter.</p>
+          </form>
+        </aside>
+
             <div class="cta-final-block u-mt-10" style="border-radius:var(--radius-2xl);">
               <h2 class="u-fs-3xl">Besoin d'aide pour votre dossier de financement ?</h2>
               <p>Notre équipe vous accompagne dans la constitution de votre dossier CPF ou OPCO.</p>
@@ -452,53 +511,54 @@
             </div>
 
             <!-- Articles liés -->
-            <div class="related-articles">
-              <h3 class="related-articles-title">Articles liés</h3>
-              <div class="related-articles-grid">
-                <a class="u-d-block u-p-4" href="/formation-certibiocide" style="background:var(--cocon-formation-bg);border:1px solid var(--cocon-formation);border-radius:var(--radius-lg);">
-                  <span class="badge badge--formation u-mb-2">Article-pilier</span>
-                  <div class="u-mb-1" style="font-size:var(--text-sm);font-weight:600;color:var(--color-text-primary);">Formation Certibiocide 2026 : le guide complet</div>
-                  <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">Dossier complet →</div>
-                </a>
-                <a class="u-d-block u-p-4" href="/formation-certibiocide-visio-deroulement" style="background:white;border:1px solid var(--color-border);border-radius:var(--radius-lg);">
-                  <span class="badge badge--formation u-mb-2">Formation</span>
-                  <div class="u-mb-1" style="font-size:var(--text-sm);font-weight:600;color:var(--color-text-primary);">Comment se déroule la formation en visioconférence ?</div>
-                  <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">Déroulé complet →</div>
-                </a>
-                <a class="u-d-block u-p-4" href="/certibiocide-obligatoire" style="background:white;border:1px solid var(--color-border);border-radius:var(--radius-lg);">
-                  <span class="badge badge--reglementation u-mb-2">Réglementation</span>
-                  <div class="u-mb-1" style="font-size:var(--text-sm);font-weight:600;color:var(--color-text-primary);">Certibiocide obligatoire : pourquoi vous ne pouvez pas y échapper</div>
-                  <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">Sanctions et obligations →</div>
-                </a>
-              </div>
+            <section class="related-posts" aria-labelledby="related-title">
+          <h2 id="related-title" class="related-posts-title">Articles liés</h2>
+          <div class="related-posts-grid">
+          <article class="card-blog" data-category="reglementation nuisibles" data-search="Certibiocide Autres produits (TP8, TP15, TP21) : qui est concerné ? Produits de protection du bois, avicides, antisalissures : qui doit obtenir ce certificat, et pourquoi le Certibiocide Nuisibles suffit.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--reglementation"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-scale"></use></svg></span>
+              <span class="card-blog-badge badge--reglementation">Réglementation</span>
             </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 1 décembre 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 6 min</span></p>
+              <h3 class="card-blog-title"><a href="/certibiocide-autres-produits" class="card-blog-link">Certibiocide Autres produits (TP8, TP15, TP21) : qui est concerné ?</a></h3>
+              <p class="card-blog-excerpt">Produits de protection du bois, avicides, antisalissures : qui doit obtenir ce certificat, et pourquoi le Certibiocide Nuisibles suffit.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="reglementation nuisibles desinfectants" data-search="Renouveler son Certibiocide : validité 5 ans et démarches Votre certificat expire au bout de 5 ans : comment le renouveler, quelle formation suivre et que deviennent les certificats délivrés avant 2024.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--reglementation"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-scale"></use></svg></span>
+              <span class="card-blog-badge badge--reglementation">Réglementation</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 1 décembre 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 6 min</span></p>
+              <h3 class="card-blog-title"><a href="/renouvellement-certibiocide" class="card-blog-link">Renouveler son Certibiocide : validité 5 ans et démarches</a></h3>
+              <p class="card-blog-excerpt">Votre certificat expire au bout de 5 ans : comment le renouveler, quelle formation suivre et que deviennent les certificats délivrés avant 2024.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="desinfectants" data-search="Décideur, acquéreur, distributeur de biocides : quel rôle, quelle obligation Certibiocide ? Identifiez votre rôle face à l&#x27;obligation Certibiocide Désinfectants : tableau comparatif et cas pratiques par secteur.">
+            <div class="card-blog-image-wrap">
+              <img src="/media/exterminator-small.jpg" alt="" loading="lazy" width="400" height="225">
+              <span class="card-blog-badge badge--desinfectants">Désinfectants</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 7 min</span></p>
+              <h3 class="card-blog-title"><a href="/decideur-acquereur-distributeur" class="card-blog-link">Décideur, acquéreur, distributeur de biocides : quel rôle, quelle obligation Certibiocide ?</a></h3>
+              <p class="card-blog-excerpt">Identifiez votre rôle face à l&#x27;obligation Certibiocide Désinfectants : tableau comparatif et cas pratiques par secteur.</p>
+            </div>
+          </article>
+          </div>
+        </section>
 
           </article>
 
           <!-- TOC sidebar -->
-          <aside class="ds-toc" aria-label="Table des matières">
-            <div class="ds-toc-inner">
-              <div class="ds-toc-progress" id="toc-progress"></div>
-              <p class="ds-toc-title">Sommaire</p>
-              <nav class="ds-toc-list">
-                <a href="#dispositifs" class="ds-toc-link">1. Les dispositifs disponibles</a>
-                <a href="#cpf-etapes" class="ds-toc-link">2. Via le CPF — étapes</a>
-                <a href="#opco" class="ds-toc-link">3. Via l'OPCO</a>
-                <a href="#plan-formation" class="ds-toc-link">4. Plan de formation employeur</a>
-                <a href="#faq" class="ds-toc-link">FAQ</a>
-              </nav>
-              <a class="u-d-flex u-items-center u-gap-2 u-mt-5 u-pt-4" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="font-size:var(--text-xs);color:var(--color-text-tertiary);border-top:1px solid var(--color-border);">↑ Retour en haut</a>
-            </div>
-          </aside>
+          
 
         </div>
       </div>
     </div>
 
-    <!-- CTA Mobile Float -->
-      <a href="/inscription" class="btn btn--primary btn--sm">Réserver →</a>
-      <button class="cta-mobile-float-close" aria-label="Fermer"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-x"></use></svg></button>
-    </div>
 
     <!-- Newsletter -->
     <section class="section section--light">

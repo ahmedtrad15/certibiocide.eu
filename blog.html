@@ -128,374 +128,250 @@
   </div>
 
   <main id="main-content">
-
-    <!-- HERO BLOG -->
-    <section class="u-p-16-0-10" style="background:var(--color-bg-secondary);border-bottom:1px solid var(--color-border);">
-      <div class="container u-ta-center">
-        <nav class="ds-breadcrumbs u-justify-center u-mb-4" aria-label="Fil d'Ariane">
-          <ol class="ds-breadcrumbs-list u-justify-center">
-            <li><a href="/" class="ds-breadcrumbs-link">Accueil</a></li>
-            <li><span class="ds-breadcrumbs-sep">›</span></li>
-            <li><span class="ds-breadcrumbs-current">Blog</span></li>
-          </ol>
-        </nav>
-        <h1 class="u-fs-5xl u-mb-4" style="font-weight:800;">Le blog certibiocide.eu</h1>
-        <p class="u-maxw-600px u-m-0-auto-8" style="font-size:var(--text-xl);color:var(--color-text-secondary);">Réglementation biocide, formations, métiers 3D — guides et actualités publiés par nos formateurs terrain en activité.</p>
-
-        <!-- Search -->
-        <div class="blog-search-wrap u-m-0-auto">
+    <section class="blog-hero">
+      <div class="container">
+        <nav class="breadcrumb-inline" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Blog</span></nav>
+        <h1 class="blog-hero-title">Le blog certibiocide.eu</h1>
+        <p class="blog-hero-lead">Réglementation biocide, formations, secteurs concernés : des guides clairs, rédigés par nos formateurs et appuyés sur les textes officiels.</p>
+        <div class="blog-search-wrap">
           <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-search"></use></svg>
           <input type="search" class="blog-search-input" placeholder="Rechercher un article…" aria-label="Rechercher un article">
         </div>
       </div>
     </section>
 
-    <!-- FILTRES -->
-    <section class="u-pos-sticky u-top-72px u-z-50" style="background:white;border-bottom:1px solid var(--color-border);">
+    <section class="section section--sm" aria-labelledby="featured-title">
       <div class="container">
-        <div class="blog-filters" role="tablist" aria-label="Filtrer par cocon sémantique">
-          <button class="blog-filter-btn active" data-filter="all" role="tab" aria-selected="true" style="--filter-color:var(--color-text-primary);">
-            <span class="filter-dot" style="background:var(--color-text-tertiary);"></span> Tous les articles
-          </button>
-          <button class="blog-filter-btn" data-filter="formation" role="tab" aria-selected="false" style="--filter-color:var(--cocon-formation);">
-            <span class="filter-dot" style="background:var(--cocon-formation);"></span> Formation
-          </button>
-          <button class="blog-filter-btn" data-filter="nuisibles" role="tab" aria-selected="false" style="--filter-color:var(--cocon-nuisibles);">
-            <span class="filter-dot" style="background:var(--cocon-nuisibles);"></span> Nuisibles
-          </button>
-          <button class="blog-filter-btn" data-filter="desinfectants" role="tab" aria-selected="false" style="--filter-color:var(--cocon-desinfectants);">
-            <span class="filter-dot" style="background:var(--cocon-desinfectants);"></span> Désinfectants
-          </button>
-          <button class="blog-filter-btn" data-filter="reglementation" role="tab" aria-selected="false" style="--filter-color:var(--cocon-reglementation);">
-            <span class="filter-dot" style="background:var(--cocon-reglementation);"></span> Réglementation
-          </button>
-          <button class="blog-filter-btn" data-filter="actus" role="tab" aria-selected="false" style="--filter-color:var(--cocon-actus);">
-            <span class="filter-dot" style="background:var(--cocon-actus);"></span> Actualités
-          </button>
-          <span class="blog-results-count u-ml-auto" style="font-size:var(--text-sm);color:var(--color-text-tertiary);" aria-live="polite">11 articles</span>
+        <h2 id="featured-title" class="blog-section-title">Les guides de nos deux formations</h2>
+        <div class="grid-2">
+          <article class="card-feature card-feature--desinfectants">
+            <img src="/media/formation-certibiocide-france.jpg" alt="" loading="lazy" width="560" height="315" class="card-feature-img">
+            <div class="card-feature-body">
+              <span class="badge badge--desinfectants">Désinfectants</span>
+              <h3 class="card-feature-title"><a href="/certibiocide-desinfectants" class="card-blog-link">Certibiocide Désinfectants : obligation et déroulé de la formation de 7 h</a></h3>
+              <p>Qui est concerné (décideurs, acquéreurs, distributeurs), produits TP2, TP3 et TP4, programme, QCM, tarif et financement.</p>
+            </div>
+          </article>
+          <article class="card-feature card-feature--nuisibles">
+            <img src="/media/certibiocide-nuisibles.jpg" alt="" loading="lazy" width="560" height="315" class="card-feature-img">
+            <div class="card-feature-body">
+              <span class="badge badge--nuisibles">Nuisibles</span>
+              <h3 class="card-feature-title"><a href="/certibiocide-nuisibles" class="card-blog-link">Certibiocide Nuisibles : la formation de 21 h des techniciens 3D</a></h3>
+              <p>Produits TP14, TP18 et TP20, programme jour par jour, QCM, titulaires d’un Certiphyto, tarif et financement.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ARTICLE EN UNE (featured) -->
-    <section class="section--sm" style="background:white;">
+    <section class="section section--light" aria-labelledby="articles-title">
       <div class="container">
-        <p class="u-mb-4" style="font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-text-tertiary);">À la une</p>
-        <article class="card-blog card-blog--featured" data-cocon="reglementation" data-search="certibiocide obligatoire sanctions 2026 janvier">
-          <div class="card-blog-image-wrap">
-            <img src="/media/dérasiteur.jpg" alt="Obligation Certibiocide 2026 — pourquoi vous ne pouvez pas y échapper" loading="eager" width="600" height="338">
-            <span class="card-blog-badge badge--reglementation">Réglementation</span>
-          </div>
-          <div class="card-blog-body">
-            <div class="u-d-flex u-gap-3 u-items-center u-mb-4">
-              <span class="badge badge--warning">À la une</span>
-              <span class="card-blog-meta"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 5 min · <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Mis à jour 16 mai 2026</span>
-            </div>
-            <h2 class="card-blog-title" style="-webkit-line-clamp:unset;font-size:var(--text-2xl);">Certibiocide obligatoire : pourquoi vous ne pouvez pas y échapper</h2>
-            <p class="card-blog-excerpt" style="-webkit-line-clamp:4;">Sanctions DGCCRF, publics concernés, calendrier 2024-2026 : tout comprendre sur l'obligation Certibiocide en 5 minutes. Qui doit se certifier ? Quels risques en cas de non-conformité ?</p>
-            <div class="card-blog-author u-mt-5">
-              <div class="card-blog-author-avatar">É</div>
-              <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-            </div>
-            <a href="/certibiocide-obligatoire" class="btn btn--primary btn--md u-mt-5 u-self-flex-start">Lire l'article complet →</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- GRID ARTICLES -->
-    <section class="section" style="background:var(--color-bg-secondary);" aria-labelledby="articles-title">
-      <div class="container">
-        <h2 id="articles-title" class="sr-only">Tous les articles</h2>
+        <div class="blog-list-head">
+          <h2 id="articles-title" class="blog-section-title">Tous les articles</h2>
+          <p class="blog-results-count" aria-live="polite">14 articles</p>
+        </div>
+        <div class="blog-filters" role="group" aria-label="Filtrer les articles par thème">
+          <button type="button" class="blog-filter-btn" data-filter="all" aria-pressed="true"><span class="cocon-dot cocon-dot--neutral"></span>Tous</button>
+          <button type="button" class="blog-filter-btn" data-filter="desinfectants" aria-pressed="false"><span class="cocon-dot cocon-dot--desinfectants"></span>Désinfectants</button>
+          <button type="button" class="blog-filter-btn" data-filter="nuisibles" aria-pressed="false"><span class="cocon-dot cocon-dot--nuisibles"></span>Nuisibles</button>
+          <button type="button" class="blog-filter-btn" data-filter="financement" aria-pressed="false"><span class="cocon-dot cocon-dot--formation"></span>Financement</button>
+          <button type="button" class="blog-filter-btn" data-filter="secteurs" aria-pressed="false"><span class="cocon-dot cocon-dot--desinfectants"></span>Secteurs</button>
+          <button type="button" class="blog-filter-btn" data-filter="reglementation" aria-pressed="false"><span class="cocon-dot cocon-dot--reglementation"></span>Réglementation</button>
+          <button type="button" class="blog-filter-btn" data-filter="formation" aria-pressed="false"><span class="cocon-dot cocon-dot--formation"></span>Formation en ligne</button>
+        </div>
         <div class="grid-blog" id="blog-grid">
-
-          <!-- Blog grid item 1 -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="formation" data-search="formation certibiocide visio en ligne déroulé QCM">
-              <div class="card-blog-image-wrap">
-                <img src="/media/exterminator.jpg" alt="Formation Certibiocide en visioconférence — déroulé complet" loading="lazy" width="400" height="225">
-                <span class="card-blog-badge badge--formation">Formation en ligne</span>
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 6 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 27 mai 2025</span>
-                </div>
-                <h3 class="card-blog-title">Comment se déroule la formation Certibiocide en visioconférence ?</h3>
-                <p class="card-blog-excerpt">De l'inscription à la délivrance du certificat : déroulé complet d'une session, outils nécessaires et passage du QCM.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/formation-certibiocide-visio-deroulement" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Blog grid item 2 -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="formation" data-search="CPF financement certibiocide OPCO moncompteformation">
-              <div class="card-blog-image-wrap">
-                <img src="/media/formation-certibiocide.jpg" alt="Financer sa formation Certibiocide via CPF ou OPCO" loading="lazy" width="400" height="225">
-                <span class="card-blog-badge badge--formation">Financement CPF</span>
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 7 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 27 mai 2025</span>
-                </div>
-                <h3 class="card-blog-title">Financer sa formation Certibiocide via le CPF ou l'OPCO</h3>
-                <p class="card-blog-excerpt">La formation Certibiocide est éligible au CPF et à l'OPCO. Guide étape par étape pour monter votre dossier de financement.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/financement-certibiocide-cpf-opco" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Certibiocide Désinfectants — page-mère -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="certibiocide désinfectants 2026 tp2 tp3 tp4 obligation formation 7h">
-              <div class="card-blog-image-wrap">
-                <img src="/media/formation-certibiocide-france.jpg" alt="Certibiocide Désinfectants — obligation 2026" loading="lazy" width="400" height="225">
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 10 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">Certibiocide Désinfectants : obligation 2026 et formation 7h</h3>
-                <p class="card-blog-excerpt">Depuis le 1ᵉʳ janvier 2026, le Certibiocide Désinfectants est obligatoire pour décideurs, acquéreurs et distributeurs de produits TP2, TP3, TP4.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/certibiocide-desinfectants" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- TP2 TP3 TP4 -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="TP2 TP3 TP4 différences types produits biocides désinfectants">
-              <div class="card-blog-image-wrap u-d-flex u-items-center u-justify-center u-minh-200px" style="background:var(--cocon-desinfectants-bg);">
-                <span class="u-fs-4rem"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-search"></use></svg></span>
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 8 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">TP2, TP3, TP4 : différences entre les types de produits biocides</h3>
-                <p class="card-blog-excerpt">TP2 hygiéniques, TP3 vétérinaires, TP4 contact alimentaire : tableau comparatif et obligations Certibiocide par type de produit.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/tp2-tp3-tp4-difference" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Décideur acquéreur distributeur -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="décideur acquéreur distributeur biocides rôle obligation certibiocide">
-              <div class="card-blog-image-wrap">
-                <img src="/media/exterminator-small.jpg" alt="Décideur acquéreur distributeur biocides" loading="lazy" width="400" height="225">
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 7 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">Décideur, acquéreur, distributeur : quel rôle, quelle obligation ?</h3>
-                <p class="card-blog-excerpt">Identifiez votre rôle face à l'obligation Certibiocide Désinfectants : tableau comparatif et cas pratiques par secteur.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/decideur-acquereur-distributeur" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Milieu hospitalier -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="certibiocide hôpital EHPAD clinique milieu hospitalier responsable hygiène">
-              <div class="card-blog-image-wrap u-d-flex u-items-center u-justify-center u-minh-200px" style="background:var(--cocon-desinfectants-bg);">
-                <span class="u-fs-4rem"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-hospital"></use></svg></span>
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 8 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">Certibiocide en milieu hospitalier : EHPAD, cliniques, hôpitaux</h3>
-                <p class="card-blog-excerpt">Qui doit être certifié dans un établissement de santé ? Rôle du responsable hygiène, des achats et de la PUI face à l'obligation 2026.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/desinfection-milieu-hospitalier" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- HACCP restauration -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="HACCP certibiocide restauration collective chef cuisinier obligation 2026">
-              <div class="card-blog-image-wrap u-d-flex u-items-center u-justify-center u-minh-200px" style="background:var(--cocon-desinfectants-bg);">
-                <span class="u-fs-4rem"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-utensils"></use></svg></span>
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 9 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">HACCP et Certibiocide en restauration collective : deux obligations</h3>
-                <p class="card-blog-excerpt">Comment articuler les obligations HACCP et Certibiocide Désinfectants en restauration collective ? Qui doit se certifier ?</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/desinfection-haccp-restauration" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Collectivités territoriales -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="certibiocide collectivités territoriales mairie commune agents territoriaux">
-              <div class="card-blog-image-wrap u-d-flex u-items-center u-justify-center u-minh-200px" style="background:var(--cocon-desinfectants-bg);">
-                <span class="u-fs-4rem"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-landmark"></use></svg></span>
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 7 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">Certibiocide pour les collectivités territoriales</h3>
-                <p class="card-blog-excerpt">Communes, intercommunalités, agents territoriaux : qui doit être certifié ? Marchés publics biocides et piscines municipales.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/desinfection-collectivites-territoriales" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Établissements scolaires -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="certibiocide école lycée crèche établissements scolaires intendant">
-              <div class="card-blog-image-wrap u-d-flex u-items-center u-justify-center u-minh-200px" style="background:var(--cocon-desinfectants-bg);">
-                <span class="u-fs-4rem"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-school"></use></svg></span>
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 6 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">Certibiocide dans les établissements scolaires : écoles, lycées, crèches</h3>
-                <p class="card-blog-excerpt">Directeur, intendant, mairie : qui est responsable de la conformité Certibiocide dans votre établissement scolaire ?</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/desinfection-etablissements-scolaires" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Désinfection raisonnée -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="désinfection raisonnée IPM biocides réduction résistance microbienne">
-              <div class="card-blog-image-wrap u-d-flex u-items-center u-justify-center u-minh-200px" style="background:var(--cocon-desinfectants-bg);">
-                <span class="u-fs-4rem"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-flask"></use></svg></span>
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 9 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">Désinfection raisonnée : limiter l'usage des biocides</h3>
-                <p class="card-blog-excerpt">Principes IPM appliqués à la désinfection : nettoyage vs désinfection, alternance des principes actifs, réduction des résistances microbiennes.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/desinfection-raisonnee" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Exemptions professionnels de santé -->
-          <div class="blog-grid-item">
-            <article class="card-blog" data-cocon="desinfectants" data-search="exemption certibiocide médecin infirmière vétérinaire professionnels santé">
-              <div class="card-blog-image-wrap">
-                <img src="/media/ceritbiocide_apiculteur.jpg" alt="Exemptions Certibiocide professionnels de santé" loading="lazy" width="400" height="225">
-              </div>
-              <div class="card-blog-body">
-                <div class="card-blog-meta">
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 8 min</span>
-                  <span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> 17 mai 2026</span>
-                </div>
-                <h3 class="card-blog-title">Exemptions Certibiocide pour les professionnels de santé</h3>
-                <p class="card-blog-excerpt">Médecins, infirmières, vétérinaires : conditions précises des exemptions partielles et cas où l'obligation s'applique malgré tout.</p>
-                <div class="card-blog-author">
-                  <div class="card-blog-author-avatar">É</div>
-                  <span class="card-blog-author-name">Équipe certibiocide.eu</span>
-                </div>
-                <a href="/exemption-certibiocide-professionnels-sante" class="card-blog-read-more">Lire l'article <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-              </div>
-            </article>
-          </div>
-
-        </div>
-
-        <!-- Message si aucun résultat -->
-        <div class="u-d-none u-ta-center u-p-16-0" id="no-results" style="color:var(--color-text-secondary);">
-          <div class="u-mb-4" style="font-size:3rem;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-search"></use></svg></div>
-          <h3>Aucun article trouvé</h3>
-          <p>Essayez un autre terme de recherche ou explorez tous les articles.</p>
-        </div>
-
-        <!-- Pagination -->
-        <nav class="pagination" aria-label="Pagination">
-          <button class="pagination-btn prev" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-chevron-left"></use></svg> Précédent</button>
-          <button class="pagination-btn active" aria-current="page">1</button>
-          <button class="pagination-btn next" disabled>Suivant <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-chevron-right"></use></svg></button>
-        </nav>
-
-        <!-- NOTE ÉDITORIALE -->
-        <div class="u-p-6 u-mt-8 u-d-flex u-gap-4 u-items-flex-start" style="background:var(--color-accent-light);border:1px solid #FED7AA;border-radius:var(--radius-xl);">
-          <span class="u-shrink-0" style="font-size:1.5rem;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-pencil"></use></svg></span>
-          <div>
-            <strong style="font-size:var(--text-sm);">Plan éditorial 2026 en cours</strong>
-            <p class="u-mt-1" style="font-size:var(--text-sm);color:var(--color-text-secondary);">50 articles sont en cours de production dans le cadre de notre cocon sémantique Certibiocide. Nuisibles, Désinfectants, Réglementation et Actualités seront publiés progressivement d'ici fin 2026. <a href="/#contact" style="color:var(--color-accent-dark);font-weight:600;">Abonnez-vous à la newsletter</a> pour recevoir les nouveaux articles.</p>
-          </div>
+          <article class="card-blog" data-category="reglementation nuisibles" data-search="Certibiocide Autres produits (TP8, TP15, TP21) : qui est concerné ? Produits de protection du bois, avicides, antisalissures : qui doit obtenir ce certificat, et pourquoi le Certibiocide Nuisibles suffit.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--reglementation"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-scale"></use></svg></span>
+              <span class="card-blog-badge badge--reglementation">Réglementation</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 1er décembre 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 6 min</span></p>
+              <h3 class="card-blog-title"><a href="/certibiocide-autres-produits" class="card-blog-link">Certibiocide Autres produits (TP8, TP15, TP21) : qui est concerné ?</a></h3>
+              <p class="card-blog-excerpt">Produits de protection du bois, avicides, antisalissures : qui doit obtenir ce certificat, et pourquoi le Certibiocide Nuisibles suffit.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="reglementation nuisibles desinfectants" data-search="Renouveler son Certibiocide : validité 5 ans et démarches Votre certificat expire au bout de 5 ans : comment le renouveler, quelle formation suivre et que deviennent les certificats délivrés avant 2024.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--reglementation"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-scale"></use></svg></span>
+              <span class="card-blog-badge badge--reglementation">Réglementation</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 1er décembre 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 6 min</span></p>
+              <h3 class="card-blog-title"><a href="/renouvellement-certibiocide" class="card-blog-link">Renouveler son Certibiocide : validité 5 ans et démarches</a></h3>
+              <p class="card-blog-excerpt">Votre certificat expire au bout de 5 ans : comment le renouveler, quelle formation suivre et que deviennent les certificats délivrés avant 2024.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="desinfectants" data-search="Décideur, acquéreur, distributeur de biocides : quel rôle, quelle obligation Certibiocide ? Identifiez votre rôle face à l&#x27;obligation Certibiocide Désinfectants : tableau comparatif et cas pratiques par secteur.">
+            <div class="card-blog-image-wrap">
+              <img src="/media/exterminator-small.jpg" alt="" loading="lazy" width="400" height="225">
+              <span class="card-blog-badge badge--desinfectants">Désinfectants</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 7 min</span></p>
+              <h3 class="card-blog-title"><a href="/decideur-acquereur-distributeur" class="card-blog-link">Décideur, acquéreur, distributeur de biocides : quel rôle, quelle obligation Certibiocide ?</a></h3>
+              <p class="card-blog-excerpt">Identifiez votre rôle face à l&#x27;obligation Certibiocide Désinfectants : tableau comparatif et cas pratiques par secteur.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="desinfectants" data-search="TP2, TP3, TP4 : différences et obligations des trois types de produits biocides TP2 hygiéniques, TP3 vétérinaires, TP4 contact alimentaire : tableau comparatif et obligations Certibiocide par type de produit.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--desinfectants"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-spray"></use></svg></span>
+              <span class="card-blog-badge badge--desinfectants">Désinfectants</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 8 min</span></p>
+              <h3 class="card-blog-title"><a href="/tp2-tp3-tp4-difference" class="card-blog-link">TP2, TP3, TP4 : différences et obligations des trois types de produits biocides</a></h3>
+              <p class="card-blog-excerpt">TP2 hygiéniques, TP3 vétérinaires, TP4 contact alimentaire : tableau comparatif et obligations Certibiocide par type de produit.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="desinfectants" data-search="Désinfection raisonnée : limiter l&#x27;usage des biocides et appliquer les principes IPM Principes IPM appliqués à la désinfection : nettoyage vs désinfection, alternance des principes actifs, réduction des résistances microbiennes.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--desinfectants"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-spray"></use></svg></span>
+              <span class="card-blog-badge badge--desinfectants">Désinfectants</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 9 min</span></p>
+              <h3 class="card-blog-title"><a href="/desinfection-raisonnee" class="card-blog-link">Désinfection raisonnée : limiter l&#x27;usage des biocides et appliquer les principes IPM</a></h3>
+              <p class="card-blog-excerpt">Principes IPM appliqués à la désinfection : nettoyage vs désinfection, alternance des principes actifs, réduction des résistances microbiennes.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="reglementation secteurs" data-search="Exemptions Certibiocide pour les professionnels de santé : médecins, infirmières, vétérinaires Médecins, infirmières, vétérinaires : conditions précises des exemptions partielles et cas où l&#x27;obligation s&#x27;applique malgré tout.">
+            <div class="card-blog-image-wrap">
+              <img src="/media/ceritbiocide_apiculteur.jpg" alt="" loading="lazy" width="400" height="225">
+              <span class="card-blog-badge badge--reglementation">Réglementation</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 8 min</span></p>
+              <h3 class="card-blog-title"><a href="/exemption-certibiocide-professionnels-sante" class="card-blog-link">Exemptions Certibiocide pour les professionnels de santé : médecins, infirmières, vétérinaires</a></h3>
+              <p class="card-blog-excerpt">Médecins, infirmières, vétérinaires : conditions précises des exemptions partielles et cas où l&#x27;obligation s&#x27;applique malgré tout.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="secteurs desinfectants" data-search="Certibiocide Désinfectants en milieu hospitalier : EHPAD, cliniques, hôpitaux Qui doit être certifié dans un établissement de santé ? Rôle du responsable hygiène, des achats et de la PUI face à l&#x27;obligation 2026.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--secteurs"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-building"></use></svg></span>
+              <span class="card-blog-badge badge--desinfectants">Secteurs</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 8 min</span></p>
+              <h3 class="card-blog-title"><a href="/desinfection-milieu-hospitalier" class="card-blog-link">Certibiocide Désinfectants en milieu hospitalier : EHPAD, cliniques, hôpitaux</a></h3>
+              <p class="card-blog-excerpt">Qui doit être certifié dans un établissement de santé ? Rôle du responsable hygiène, des achats et de la PUI face à l&#x27;obligation 2026.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="secteurs desinfectants" data-search="HACCP et Certibiocide en restauration collective : deux obligations qui s&#x27;articulent Comment articuler les obligations HACCP et Certibiocide Désinfectants en restauration collective ? Qui doit se certifier ?">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--secteurs"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-building"></use></svg></span>
+              <span class="card-blog-badge badge--desinfectants">Secteurs</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 9 min</span></p>
+              <h3 class="card-blog-title"><a href="/desinfection-haccp-restauration" class="card-blog-link">HACCP et Certibiocide en restauration collective : deux obligations qui s&#x27;articulent</a></h3>
+              <p class="card-blog-excerpt">Comment articuler les obligations HACCP et Certibiocide Désinfectants en restauration collective ? Qui doit se certifier ?</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="secteurs desinfectants" data-search="Certibiocide Désinfectants pour les collectivités territoriales : qui doit se certifier en 2026 ? Communes, intercommunalités, agents territoriaux : qui doit être certifié ? Marchés publics biocides et piscines municipales.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--secteurs"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-building"></use></svg></span>
+              <span class="card-blog-badge badge--desinfectants">Secteurs</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 7 min</span></p>
+              <h3 class="card-blog-title"><a href="/desinfection-collectivites-territoriales" class="card-blog-link">Certibiocide Désinfectants pour les collectivités territoriales : qui doit se certifier en 2026 ?</a></h3>
+              <p class="card-blog-excerpt">Communes, intercommunalités, agents territoriaux : qui doit être certifié ? Marchés publics biocides et piscines municipales.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="secteurs desinfectants" data-search="Certibiocide Désinfectants dans les établissements scolaires : écoles, collèges, lycées, crèches Directeur, intendant, mairie : qui est responsable de la conformité Certibiocide dans votre établissement scolaire ?">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--secteurs"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-building"></use></svg></span>
+              <span class="card-blog-badge badge--desinfectants">Secteurs</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 6 min</span></p>
+              <h3 class="card-blog-title"><a href="/desinfection-etablissements-scolaires" class="card-blog-link">Certibiocide Désinfectants dans les établissements scolaires : écoles, collèges, lycées, crèches</a></h3>
+              <p class="card-blog-excerpt">Directeur, intendant, mairie : qui est responsable de la conformité Certibiocide dans votre établissement scolaire ?</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="reglementation" data-search="Réglementation biocide en France 2026 : guide complet Règlement BPR, arrêtés nationaux, Certibiocide : le cadre réglementaire des produits biocides en France, expliqué simplement.">
+            <div class="card-blog-image-wrap">
+              <span class="card-blog-placeholder card-blog-placeholder--reglementation"><svg class="icon icon--xl" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-scale"></use></svg></span>
+              <span class="card-blog-badge badge--reglementation">Réglementation</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Publié le 17 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 3 min</span></p>
+              <h3 class="card-blog-title"><a href="/reglementation-biocide-france" class="card-blog-link">Réglementation biocide en France 2026 : guide complet</a></h3>
+              <p class="card-blog-excerpt">Règlement BPR, arrêtés nationaux, Certibiocide : le cadre réglementaire des produits biocides en France, expliqué simplement.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="reglementation" data-search="Certibiocide obligatoire : pourquoi vous ne pouvez pas y échapper Sanctions DGCCRF, publics concernés, calendrier 2024-2026 : tout comprendre sur l&#x27;obligation Certibiocide en 5 minutes. Qui doit se certifier ? Quels risques en cas de non-conformité ?">
+            <div class="card-blog-image-wrap">
+              <img src="/media/dérasiteur.jpg" alt="" loading="lazy" width="400" height="225">
+              <span class="card-blog-badge badge--reglementation">Réglementation</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Mis à jour le 16 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 5 min</span></p>
+              <h3 class="card-blog-title"><a href="/certibiocide-obligatoire" class="card-blog-link">Certibiocide obligatoire : pourquoi vous ne pouvez pas y échapper</a></h3>
+              <p class="card-blog-excerpt">Sanctions DGCCRF, publics concernés, calendrier 2024-2026 : tout comprendre sur l&#x27;obligation Certibiocide en 5 minutes. Qui doit se certifier ? Quels risques en cas de non-conformité ?</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="formation" data-search="Comment se déroule la formation Certibiocide en visioconférence ? De l&#x27;inscription à la délivrance du certificat : déroulé complet d&#x27;une session, outils nécessaires et passage du QCM.">
+            <div class="card-blog-image-wrap">
+              <img src="/media/exterminator.jpg" alt="" loading="lazy" width="400" height="225">
+              <span class="card-blog-badge badge--formation">Formation en ligne</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Mis à jour le 16 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 6 min</span></p>
+              <h3 class="card-blog-title"><a href="/formation-certibiocide-visio-deroulement" class="card-blog-link">Comment se déroule la formation Certibiocide en visioconférence ?</a></h3>
+              <p class="card-blog-excerpt">De l&#x27;inscription à la délivrance du certificat : déroulé complet d&#x27;une session, outils nécessaires et passage du QCM.</p>
+            </div>
+          </article>
+          <article class="card-blog" data-category="financement" data-search="Comment financer sa formation Certibiocide via le CPF ou l&#x27;OPCO ? La formation Certibiocide est éligible au CPF et à l&#x27;OPCO. Guide étape par étape pour monter votre dossier de financement.">
+            <div class="card-blog-image-wrap">
+              <img src="/media/formation-certibiocide.jpg" alt="" loading="lazy" width="400" height="225">
+              <span class="card-blog-badge badge--formation">Financement</span>
+            </div>
+            <div class="card-blog-body">
+              <p class="card-blog-meta"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-calendar"></use></svg> Mis à jour le 16 mai 2026</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg> 7 min</span></p>
+              <h3 class="card-blog-title"><a href="/financement-certibiocide-cpf-opco" class="card-blog-link">Comment financer sa formation Certibiocide via le CPF ou l&#x27;OPCO ?</a></h3>
+              <p class="card-blog-excerpt">La formation Certibiocide est éligible au CPF et à l&#x27;OPCO. Guide étape par étape pour monter votre dossier de financement.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- NEWSLETTER -->
-    <section class="section section--light">
-      <div class="container u-maxw-640px">
-        <div class="newsletter-block">
-          <div class="u-mb-3" style="font-size:2rem;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-mail"></use></svg></div>
-          <h3>Recevez nos nouveaux articles</h3>
-          <p>Réglementation biocide, formations, espèces émergentes, actualités 3D — directement dans votre boîte mail.</p>
-          <form class="newsletter-form" onsubmit="event.preventDefault();if(this.querySelector('input[type=email]').value){window.location.href='merci.html';}">
-            <input type="email" class="newsletter-input-field" placeholder="Votre e-mail professionnel" aria-label="Adresse email" required>
-            <button type="submit" class="btn btn--primary btn--md">S'abonner</button>
+    <section class="section" aria-labelledby="blog-lead-title">
+      <div class="container container--narrow">
+        <aside class="lead-box" aria-labelledby="blog-lead-title" data-cb-location="blog_top">
+          <p class="lead-box-title" id="blog-lead-title">Vous ne trouvez pas la réponse ?</p>
+          <p>Laissez vos coordonnées : un formateur vous rappelle sous 24 h ouvrées pour répondre à votre question.</p>
+          <form class="ds-form" data-cb-lead data-cb-success="inline" data-form-location="blog" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="e4285b81-3704-4ac4-b5dc-411014b21fd4"><!-- [À COMPLÉTER : remplacer par la clé Web3Forms liée à contact@certibiocide.eu] -->
+            <input type="hidden" name="redirect" value="https://certibiocide.eu/merci">
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb1-formation">Formation <span class="required" aria-hidden="true">*</span></label>
+              <select class="ds-form-select" id="lb1-formation" name="formation" required>
+              <option value="">Choisissez une formation</option>
+              <option value="Certibiocide Désinfectants (7 h)">Certibiocide Désinfectants — 7 h (TP2, TP3, TP4)</option>
+              <option value="Certibiocide Nuisibles (21 h)">Certibiocide Nuisibles — 21 h (TP14, TP18, TP20)</option>
+              <option value="Certibiocide Autres produits (7 h)">Certibiocide Autres produits — 7 h (TP8, TP15, TP21)</option>
+              <option value="Renouvellement Certibiocide">Renouvellement de mon certificat</option>
+              <option value="Autre / je ne sais pas">Je ne sais pas encore / autre demande</option>
+              </select>
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb1-tel">Téléphone <span class="required" aria-hidden="true">*</span></label>
+              <input class="ds-form-input" type="tel" id="lb1-tel" name="telephone" inputmode="tel" autocomplete="tel" required pattern="(?:\+33|0)\s?[1-9](?:[\s.\-]?[0-9]{2}){4}" placeholder="06 12 34 56 78">
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="lb1-email">E-mail <span class="required" aria-hidden="true">*</span></label>
+              <input class="ds-form-input" type="email" id="lb1-email" name="email" autocomplete="email" required placeholder="vous@entreprise.fr">
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Être rappelé</button>
+            <p class="ds-form-legal">Vos coordonnées servent uniquement à vous recontacter.</p>
           </form>
-          <p class="newsletter-disclaimer">Désabonnement à tout moment. RGPD-compliant.</p>
-        </div>
+        </aside>
       </div>
     </section>
-
   </main>
 
   <!-- ═══════════ FOOTER ═══════════ -->

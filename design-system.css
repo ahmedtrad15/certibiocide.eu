@@ -2511,3 +2511,54 @@ details.article-toc[open] > summary { margin-bottom: var(--space-3); }
   .course-hero .article-chapeau { order: 3; }
   .course-hero { gap: var(--space-5); }
 }
+
+/* ── Blog index ── */
+.blog-hero { background: var(--color-bg-secondary); border-bottom: 1px solid var(--color-border); padding-block: var(--space-10) var(--space-8); text-align: center; }
+.breadcrumb-inline { font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4); }
+.breadcrumb-inline a { display: inline-flex; align-items: center; min-height: var(--target); text-decoration: underline; text-underline-offset: 3px; }
+.blog-hero-title { font-size: var(--h1-fluid); font-weight: 800; line-height: 1.1; margin-bottom: var(--space-4); }
+.blog-hero-lead { font-size: var(--text-lg); color: var(--color-text-secondary); max-width: 640px; margin: 0 auto var(--space-6); }
+.blog-search-wrap { max-width: 520px; margin-inline: auto; }
+.blog-search-input { font-size: 16px; min-height: 44px; }
+.blog-section-title { font-size: var(--h2-fluid); font-weight: 800; margin-bottom: var(--space-6); }
+.blog-list-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.blog-list-head .blog-section-title { margin-bottom: var(--space-2); }
+.blog-results-count { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.blog-filters { padding-block: var(--space-4); margin-bottom: var(--space-6); gap: var(--space-2); }
+.blog-filter-btn { min-height: var(--target); white-space: normal; }
+.blog-filter-btn[aria-pressed="true"] { background: var(--color-text-primary); border-color: var(--color-text-primary); color: white; }
+.blog-filter-btn .cocon-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.card-blog[hidden] { display: none !important; }
+.card-blog { position: relative; }
+.card-blog-title a.card-blog-link::after, .card-feature-title a.card-blog-link::after { content: ""; position: absolute; inset: 0; } /* whole card clickable */
+.card-blog:focus-within { outline: 3px solid var(--color-focus, #1D4ED8); outline-offset: 2px; }
+.card-blog-link:focus-visible { outline: none; }
+.card-blog-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.card-blog-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.card-blog-placeholder { display: flex; }
+.card-blog-placeholder--desinfectants, .card-blog-placeholder--secteurs { background: var(--cocon-desinfectants-bg); color: var(--cocon-desinfectants-text); }
+.card-blog-placeholder--nuisibles { background: var(--cocon-nuisibles-bg); color: var(--cocon-nuisibles-text); }
+.card-blog-placeholder--reglementation { background: var(--cocon-reglementation-bg); color: var(--cocon-reglementation-text); }
+.card-blog-placeholder--financement, .card-blog-placeholder--formation { background: var(--cocon-formation-bg); color: var(--cocon-formation-text); }
+.card-feature { position: relative; background: white; border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md);
+  display: flex; flex-direction: column; min-width: 0; }
+.card-feature-img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.card-feature-body { padding: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
+.card-feature-title { font-size: var(--h3-fluid); font-weight: 800; line-height: 1.25; }
+.card-feature-body p { color: var(--color-text-secondary); }
+.card-feature:focus-within { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+
+/* ── Related posts (3) at the end of every article ── */
+.related-posts { margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--color-border); }
+.related-posts-title { font-size: var(--h3-fluid) !important; border: 0 !important; padding: 0 !important; margin: 0 0 var(--space-5) !important; }
+.related-posts-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-5); }
+@media (min-width: 700px) { .related-posts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.related-posts .card-blog-excerpt { display: none; }
+.related-posts .card-blog-title { font-size: var(--text-base); }
+.article-body .related-posts p, .article-body .lead-box p { font-size: var(--text-base); }
+.article-body .lead-box .ds-form-legal { font-size: var(--text-sm); }
+
+/* ── Mid-article CTA (template B posts): wrap on small screens ── */
+.cta-contextuel { flex-wrap: wrap; }
+.cta-contextuel-actions { flex-wrap: wrap; flex-shrink: 1; min-width: 0; }
+@media (max-width: 640px) { .cta-contextuel-actions, .cta-contextuel-actions .btn { width: 100%; } }
