@@ -45,6 +45,30 @@ work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
   "Ce que dit la notice officielle" box and a fixed introduction.
 - **Cleanup:** unused images, `media.zip` and `exter.jpg` removed.
 
+### Update 3
+
+- **E-mail:** `contact@formapest.com` everywhere (pages, forms, JS, this document).
+- **`poste.png` removed** from every page (author boxes now use the site icon; the
+  "Identité Numérique La Poste" image in the CPF post is gone).
+- **Footer:** WhatsApp link and CPF badge removed (WhatsApp stays in the mobile
+  action bar and contact blocks; Qualiopi stays in the footer).
+- **CPF badge** now only in the homepage hero and the finance sections
+  (`certibiocide-desinfectants#tarif`, `certibiocide-nuisibles#financement`,
+  `financement-certibiocide-cpf-opco`, `certibiocide-cpf-mon-compte-formation`).
+  The trust strip shows "100 % en visio" instead.
+- **20 new posts** (41 articles in the blog): QCM Nuisibles, technicien 3D,
+  TP14/TP18/TP20, contrôles et risques, coiffure, taxis, EHPAD, gardiens/bailleurs,
+  centres équestres/élevages, entreprises de nettoyage, distributeurs/vente en ligne,
+  laboratoires, façades/toitures, eau ozonée, acheteurs, agriculture/horticulture,
+  punaises de lit, frelons/moustiques, détergent ou désinfectant, lire une étiquette.
+- **Internal linking:** "Guides utiles" blocks on the Désinfectants, Nuisibles,
+  Formations and Réglementation pages; sector links from the "Obligation 2026" and
+  "Dérogations" posts; each new post links to its course page and 2–4 related guides,
+  plus 3 related cards. Every new post receives at least 3 internal links.
+- **Animations:** hero fade-in, staggered scroll reveal, hover lift on buttons and
+  cards, action-bar slide-in. All disabled when the visitor asks the system for
+  reduced motion; nothing is hidden when JavaScript is off.
+
 ---
 
 ## 1. Deploy (OVHcloud, Apache — or GitHub Pages)
@@ -57,7 +81,7 @@ work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
 3. `.htaccess` only does: https + no-www, `article1-3` → new posts (301),
    `/page` or `/page/` → `/page.html` (301), real 404. No rewrite is needed for the
    site to work, so it also runs on GitHub Pages as-is.
-4. In Search Console: submit `https://certibiocide.eu/sitemap.xml` (31 URLs).
+4. In Search Console: submit `https://certibiocide.eu/sitemap.xml` (51 URLs).
 5. Check on the live server:
 
 ```bash
@@ -84,7 +108,7 @@ Expected: one `301` each, to `/certibiocide-obligatoire.html` and
 | `404.html` (new) | Noindex 404 page with links to the two courses and the blog | Real 404 status, not a soft 404 |
 | All 25 pages | One shared header, mobile menu and footer (same links everywhere, `aria-current`); root-relative extensionless links; canonicals, `og:url`, breadcrumbs and JSON-LD on clean URLs | T2, T5 (dead links), consistency |
 | All pages `<head>` | GA4 tag replaced by Consent Mode v2 defaults (`denied`); `gtag.js` is only downloaded after "Accepter"; Font Awesome CDN removed | T7 / CNIL; speed |
-| All pages | `contact@formapest.com` → `contact@certibiocide.eu`; one brand in `<title>` (`… \| certibiocide.eu`); internal labels "Cocon 3 — Priorité 2026 / Page-fille N" and "Requêtes couvertes" removed | T6, brand and trust |
+| All pages | `contact@formapest.com` → `contact@formapest.com`; one brand in `<title>` (`… \| certibiocide.eu`); internal labels "Cocon 3 — Priorité 2026 / Page-fille N" and "Requêtes couvertes" removed | T6, brand and trust |
 | `assets/icons.svg` (new) | Lucide-style SVG sprite; replaces Font Awesome icons and every emoji used as an icon | Phase 4: one icon set, no emojis |
 | `design-system.css` | AA contrast (`--color-brand` #15803D, tertiary text #64748B); fluid headings with `clamp()`; 2 button styles; mobile header (logo + burger, 64 px, 44 px targets); mobile menu hidden with `visibility`; article layouts stack and stretch below 1024 px; collapsible Sommaire; `.table-scroll`; one-column forms (48 px fields, 16 px text, inline errors); cookie banner; mobile action bar; lead box; homepage, course, blog and booking components; generated layout utilities (§2.1) | M1–M7, Phase 4 |
 | `seo-additions.css`, `style3.css` | Removed | Legacy prototype palette (#0D4C46) overriding the design system on 13 pages, and causing the M4 flex-row bug |
@@ -123,7 +147,7 @@ Owner items still worth doing, none of them visible as a gap on the pages:
 
 | Item | Where |
 |---|---|
-| Web3Forms key tied to `contact@certibiocide.eu` (current key kept) | every form (`access_key`) |
+| Web3Forms key tied to `contact@formapest.com` (current key kept) | every form (`access_key`) |
 | Backup webhook URL (empty = backup off) | `window.CB_CONFIG.webhookUrl` in each `<head>` |
 | SIRET, legal form and postal address (legally required in the mentions légales for a company) | `mentions-legales.html` |
 | Real dated reviews, with consent, if you want a testimonials block again | `index.html` |
@@ -136,7 +160,7 @@ Owner items still worth doing, none of them visible as a gap on the pages:
 SPF/DKIM/DMARC on `certibiocide.eu` do not, on their own, keep that notification out
 of spam. The fix is the combination below.
 
-1. Create the mailbox `contact@certibiocide.eu` at your mail provider.
+1. Create the mailbox `contact@formapest.com` at your mail provider.
 2. In Web3Forms, create a **new access key** for that address and replace the
    current key in the forms (search for `e4285b81-3704-4ac4-b5dc-411014b21fd4` and replace it everywhere).
 3. In the mailbox: a filter "sender contains `web3forms.com` → never spam, mark
@@ -145,7 +169,7 @@ of spam. The fix is the combination below.
 4. Turn on the backup webhook (§5), so a lead reaches a Google Sheet even if the
    email is filtered. **This is the real safety net:** the site counts a lead as sent
    if either Web3Forms or the webhook accepts it.
-5. Add these DNS records. They protect mail sent **from** `contact@certibiocide.eu`
+5. Add these DNS records. They protect mail sent **from** `contact@formapest.com`
    (your replies, the confirmation email):
 
 | Type | Name | Value | Notes |
@@ -153,7 +177,7 @@ of spam. The fix is the combination below.
 | MX | `@` | from your provider | needed to receive mail at the domain |
 | TXT (SPF) | `@` | `v=spf1 include:<provider> ~all` | **only one** SPF record. Google Workspace `include:_spf.google.com` · Microsoft 365 `include:spf.protection.outlook.com` · OVH `include:mx.ovh.com` · Zoho EU `include:zoho.eu`. Add the include of any SMTP that Make.com uses. |
 | TXT (DKIM) | `<selector>._domainkey` | public key generated in the provider console | e.g. `google._domainkey`; enable signing after adding it |
-| TXT (DMARC) | `_dmarc` | `v=DMARC1; p=none; rua=mailto:contact@certibiocide.eu; fo=1` | after 2–4 weeks of clean reports, move to `p=quarantine` |
+| TXT (DMARC) | `_dmarc` | `v=DMARC1; p=none; rua=mailto:contact@formapest.com; fo=1` | after 2–4 weeks of clean reports, move to `p=quarantine` |
 
 Check with mail-tester.com (aim for 9/10 or more) once DNS has propagated.
 
@@ -164,7 +188,7 @@ Check with mail-tester.com (aim for 9/10 or more) once DNS has propagated.
    same on every page). The site sends form-encoded fields: `formation, nom,
    telephone, email, entreprise, message, form_location, subject, received_at, page_url`.
 2. **Google Sheets › Add a row** (sheet "Leads").
-3. **Email › Send an email** from `contact@certibiocide.eu` to `{{email}}`:
+3. **Email › Send an email** from `contact@formapest.com` to `{{email}}`:
 
    > Objet : Nous avons bien reçu votre demande — certibiocide.eu
    >
