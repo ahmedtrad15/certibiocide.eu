@@ -1,0 +1,83 @@
+# =====================================================================
+# certibiocide.eu — URL canonicalisation (Apache, server confirmed: Apache)
+# Goal: one URL per page, extensionless, https, no www.
+# Place this file at the web root. Test on a staging copy first.
+# =====================================================================
+
+# MultiViews is what made /page and /page.html both answer 200.
+Options -MultiViews
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteBase /
+
+# ---------------------------------------------------------------------
+# 1. Old blog URLs -> new clean slugs (single hop, absolute target)
+#    Requires the files to be renamed:
+#      article1.html -> certibiocide-obligatoire.html
+#      article2.html -> formation-certibiocide-visio-deroulement.html
+#      article3.html -> financement-certibiocide-cpf-opco.html
+# ---------------------------------------------------------------------
+RewriteRule ^article1(?:\.html)?/?$ https://certibiocide.eu/certibiocide-obligatoire [R=301,L,NC]
+RewriteRule ^article2(?:\.html)?/?$ https://certibiocide.eu/formation-certibiocide-visio-deroulement [R=301,L,NC]
+RewriteRule ^article3(?:\.html)?/?$ https://certibiocide.eu/financement-certibiocide-cpf-opco [R=301,L,NC]
+
+# ---------------------------------------------------------------------
+# 2. Force https and the bare domain
+# ---------------------------------------------------------------------
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://certibiocide.eu/$1 [R=301,L]
+
+# ---------------------------------------------------------------------
+# 3. /index and /index.html -> /
+# ---------------------------------------------------------------------
+RewriteCond %{THE_REQUEST} \s/+index(?:\.html)?[\s?] [NC]
+RewriteRule ^ https://certibiocide.eu/ [R=301,L]
+
+# ---------------------------------------------------------------------
+# 4. Any /page.html requested by a browser or crawler -> /page
+#    (THE_REQUEST only matches the original request, so the internal
+#    rewrite in step 6 cannot loop back here.)
+# ---------------------------------------------------------------------
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+RewriteRule ^ https://certibiocide.eu/%1 [R=301,L]
+
+# ---------------------------------------------------------------------
+# 5. Trailing slash on a page -> no trailing slash
+# ---------------------------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ https://certibiocide.eu/$1 [R=301,L]
+
+# ---------------------------------------------------------------------
+# 6. Serve /page from page.html (internal, no redirect)
+# ---------------------------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# ---------------------------------------------------------------------
+# 7. Real 404 status for missing pages (404.html is noindex)
+# ---------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------------------
+# 7b. Never serve internal files if the whole repository is uploaded
+#     (SEO notes, docs, Git/CI config, Markdown)
+# ---------------------------------------------------------------------
+RedirectMatch 404 ^/(docs|refonte|\.github|\.git)(/.*)?$
+<FilesMatch "\.(md|py|json|zip|yml)$">
+  Require all denied
+</FilesMatch>
+
+# ---------------------------------------------------------------------
+# 8. Small hardening + caching (safe defaults)
+# ---------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(css|js|svg|jpg|jpeg|png|webp|avif|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

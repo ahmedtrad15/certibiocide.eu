@@ -335,6 +335,10 @@
     if (pageSlug() !== CFG.thanksUrl.replace(/^\//, '')) return;
     const p = session.get(LEAD_KEY);
     session.del(LEAD_KEY);
+    // Sans paramètres (envoi sans JavaScript, redirection Web3Forms) on compte quand
+    // même le lead, mais une seule fois par onglet : un rechargement ne recompte pas.
+    if (!p && session.get('cb_lead_counted')) return;
+    session.set('cb_lead_counted', true);
     fireLead(p || { form_location: 'inconnu', formation: 'autre' });
   }
 
