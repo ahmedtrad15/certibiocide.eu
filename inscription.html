@@ -19,8 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="design-system.css">
-  <link rel="stylesheet" href="seo-additions.css">
+  <link rel="stylesheet" href="/design-system.css">
   <link rel="icon" type="image/jpeg" href="/media/logo.jpg">
   <meta property="og:title" content="Inscription à une session Certibiocide — certibiocide.eu">
   <meta property="og:type" content="website">
@@ -125,85 +124,75 @@
   <section class="article-hero-section">
     <div class="article-hero-container">
       <h1>Réserver ma session Certibiocide</h1>
-      <p class="article-chapeau">Remplissez ce formulaire pour réserver votre session de formation Certibiocide. Notre équipe vous contacte sous <strong>24h</strong> pour confirmer votre inscription et vous communiquer les dates disponibles.</p>
+      <p class="article-chapeau">Remplissez ce formulaire pour réserver votre session de formation Certibiocide. Notre équipe vous rappelle sous <strong>24 h ouvrées</strong> pour confirmer votre inscription et vous proposer les prochaines dates.</p>
     </div>
   </section>
 
-  <main style="max-width:700px;margin:3rem auto;padding:0 2rem;" id="contact">
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2.5rem;">
-      <div style="background:#EDF5F3;border-radius:10px;padding:1rem;text-align:center;">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check-circle"></use></svg>
-        <p style="font-size:0.85rem;font-weight:600;color:#0D4C46;margin:0;">Réponse sous 24h</p>
+  <main id="main-content" class="section section--sm">
+    <div class="container booking-layout">
+      <div class="booking-form-card">
+        <h2 class="booking-form-title">Vos coordonnées</h2>
+        <form class="ds-form" data-cb-lead data-form-location="inscription" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="e4285b81-3704-4ac4-b5dc-411014b21fd4"><!-- [À COMPLÉTER : remplacer par la clé Web3Forms liée à contact@certibiocide.eu] -->
+            <input type="hidden" name="redirect" value="https://certibiocide.eu/merci">
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="f-formation">Formation souhaitée <span class="required" aria-hidden="true">*</span></label>
+              <select class="ds-form-select" id="f-formation" name="formation" required>
+              <option value="">Choisissez une formation</option>
+              <option value="Certibiocide Désinfectants (7 h)">Certibiocide Désinfectants — 7 h (TP2, TP3, TP4)</option>
+              <option value="Certibiocide Nuisibles (21 h)">Certibiocide Nuisibles — 21 h (TP14, TP18, TP20)</option>
+              <option value="Certibiocide Autres produits (7 h)">Certibiocide Autres produits — 7 h (TP8, TP15, TP21)</option>
+              <option value="Renouvellement Certibiocide">Renouvellement de mon certificat</option>
+              <option value="Autre / je ne sais pas">Je ne sais pas encore / autre demande</option>
+              </select>
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="f-nom">Prénom et nom</label>
+              <input class="ds-form-input" type="text" id="f-nom" name="nom" autocomplete="name" placeholder="Jean Dupont">
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="f-tel">Téléphone <span class="required" aria-hidden="true">*</span></label>
+              <input class="ds-form-input" type="tel" id="f-tel" name="telephone" inputmode="tel" autocomplete="tel" required pattern="(?:\+33|0)\s?[1-9](?:[\s.\-]?[0-9]{2}){4}" placeholder="06 12 34 56 78">
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="f-email">E-mail <span class="required" aria-hidden="true">*</span></label>
+              <input class="ds-form-input" type="email" id="f-email" name="email" autocomplete="email" required placeholder="vous@entreprise.fr">
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="f-entreprise">Entreprise <span class="optional">(facultatif)</span></label>
+              <input class="ds-form-input" type="text" id="f-entreprise" name="entreprise" autocomplete="organization">
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-form-label" for="f-message">Message <span class="optional">(facultatif)</span></label>
+              <textarea class="ds-form-textarea" id="f-message" name="message" rows="4" placeholder="Nombre de stagiaires, financement CPF ou OPCO, date souhaitée…"></textarea>
+            </div>
+            <p class="ds-form-legal">Champs marqués <span aria-hidden="true">*</span> obligatoires. Vos données servent uniquement à répondre à votre demande (<a href="/mentions-legales#donnees">en savoir plus</a>).</p>
+            <button type="submit" class="btn btn--primary btn--lg">Envoyer ma demande d’inscription</button>
+          </form>
       </div>
-      <div style="background:#EDF5F3;border-radius:10px;padding:1rem;text-align:center;">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-video"></use></svg>
-        <p style="font-size:0.85rem;font-weight:600;color:#0D4C46;margin:0;">100 % en visioconférence</p>
-      </div>
-      <div style="background:#EDF5F3;border-radius:10px;padding:1rem;text-align:center;">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-award"></use></svg>
-        <p style="font-size:0.85rem;font-weight:600;color:#0D4C46;margin:0;">99 % de réussite</p>
-      </div>
-    </div>
-
-
-     <form action="https://api.web3forms.com/submit" method="POST" style="background:white;border-radius:12px;padding:2rem;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
-              <input type="hidden" name="access_key" value="e4285b81-3704-4ac4-b5dc-411014b21fd4">
-             
-               <input type="hidden" name="redirect" value="https://certibiocide.eu/merci">
-           
-              <input type="hidden" name="page_url" value="https://certibiocide.eu">
-      <div style="margin-bottom:1.25rem;">
-        <label for="formation" style="display:block;font-weight:600;color:#0D4C46;margin-bottom:0.4rem;font-size:0.95rem;">Formation souhaitée *</label>
-        <select id="formation" name="formation" required style="width:100%;padding:0.65rem 0.9rem;border:1px solid #dee2e6;border-radius:6px;font-size:0.95rem;font-family:inherit;">
-          <option value="">-- Choisir une formation --</option>
-          <option value="desinfectants">Certibiocide Désinfectants — 7h (TP2, TP3, TP4)</option>
-          <option value="nuisibles">Certibiocide Nuisibles — 21h (TP14, TP18, TP20)</option>
-        </select>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;">
-        <div>
-          <label for="prenom" style="display:block;font-weight:600;color:#0D4C46;margin-bottom:0.4rem;font-size:0.95rem;">Prénom *</label>
-          <input type="text" id="prenom" name="prenom" required placeholder="Votre prénom" style="width:100%;padding:0.65rem 0.9rem;border:1px solid #dee2e6;border-radius:6px;font-size:0.95rem;font-family:inherit;box-sizing:border-box;">
+      <aside class="booking-aside" aria-label="Informations pratiques">
+        <div class="included-box">
+          <p class="included-title">Ce qui est inclus</p>
+          <ul class="included-list">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-video"></use></svg> La formation en visioconférence, en direct avec un formateur</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check-circle"></use></svg> La préparation et le passage du QCM final</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-award"></use></svg> Votre certificat, disponible sous 24 h après le QCM</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-users"></use></svg> L’accompagnement pour vos démarches et votre financement</li>
+          </ul>
         </div>
-        <div>
-          <label for="nom" style="display:block;font-weight:600;color:#0D4C46;margin-bottom:0.4rem;font-size:0.95rem;">Nom *</label>
-          <input type="text" id="nom" name="nom" required placeholder="Votre nom" style="width:100%;padding:0.65rem 0.9rem;border:1px solid #dee2e6;border-radius:6px;font-size:0.95rem;font-family:inherit;box-sizing:border-box;">
+        <div class="included-box">
+          <p class="included-title">Financement</p>
+          <p>La formation est éligible au CPF et au plan de développement des compétences (OPCO). Indiquez-le dans votre message : nous vous aidons à monter le dossier.</p>
         </div>
-      </div>
-
-      <div style="margin-bottom:1.25rem;">
-        <label for="email" style="display:block;font-weight:600;color:#0D4C46;margin-bottom:0.4rem;font-size:0.95rem;">Email professionnel *</label>
-        <input type="email" id="email" name="email" required placeholder="votre@email.pro" style="width:100%;padding:0.65rem 0.9rem;border:1px solid #dee2e6;border-radius:6px;font-size:0.95rem;font-family:inherit;box-sizing:border-box;">
-      </div>
-
-      <div style="margin-bottom:1.25rem;">
-        <label for="telephone" style="display:block;font-weight:600;color:#0D4C46;margin-bottom:0.4rem;font-size:0.95rem;">Téléphone</label>
-        <input type="tel" id="telephone" name="telephone" placeholder="06 XX XX XX XX" style="width:100%;padding:0.65rem 0.9rem;border:1px solid #dee2e6;border-radius:6px;font-size:0.95rem;font-family:inherit;box-sizing:border-box;">
-      </div>
-
-      <div style="margin-bottom:1.25rem;">
-        <label for="entreprise" style="display:block;font-weight:600;color:#0D4C46;margin-bottom:0.4rem;font-size:0.95rem;">Entreprise / Établissement</label>
-        <input type="text" id="entreprise" name="entreprise" placeholder="Nom de votre structure" style="width:100%;padding:0.65rem 0.9rem;border:1px solid #dee2e6;border-radius:6px;font-size:0.95rem;font-family:inherit;box-sizing:border-box;">
-      </div>
-
-      <div style="margin-bottom:1.5rem;">
-        <label for="message" style="display:block;font-weight:600;color:#0D4C46;margin-bottom:0.4rem;font-size:0.95rem;">Message (optionnel)</label>
-        <textarea id="message" name="message" rows="3" placeholder="Précisez vos contraintes de dates, le nombre de participants, etc." style="width:100%;padding:0.65rem 0.9rem;border:1px solid #dee2e6;border-radius:6px;font-size:0.95rem;font-family:inherit;resize:vertical;box-sizing:border-box;"></textarea>
-      </div>
-
-      <button type="submit" style="width:100%;background:#0D4C46;color:white;padding:0.85rem;border:none;border-radius:6px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;">
-        Envoyer ma demande d'inscription →
-      </button>
-
-      <p style="font-size:0.8rem;color:#6c757d;text-align:center;margin-top:1rem;">Vos données sont traitées conformément à notre <a href="/politique-confidentialite" style="color:#0D4C46;">politique de confidentialité</a>.</p>
-    </form>
-
-    <div style="background:#fff3cd;border-left:4px solid #ffc107;border-radius:8px;padding:1rem 1.25rem;margin-top:2rem;font-size:0.92rem;">
-      <strong>Financement :</strong> la formation Certibiocide est éligible au plan de développement des compétences (OPCO) et au CPF. Mentionnez-le dans votre message et notre équipe vous aidera à constituer votre dossier.
+        <p class="included-title">Une question avant de vous inscrire ?</p>
+        <ul class="contact-options" data-cb-location="inscription">
+            <li><a href="tel:+33744313608" class="contact-option"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg><span><strong>07 44 31 36 08</strong><small><span class="todo">[À COMPLÉTER : jours et horaires d’appel]</span></small></span></a></li>
+            <li><a href="https://wa.me/33744313608?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20formation%20Certibiocide." class="contact-option" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-message"></use></svg><span><strong>WhatsApp</strong><small>Réponse rapide par message</small></span></a></li>
+            <li><a href="mailto:contact@certibiocide.eu" class="contact-option"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-mail"></use></svg><span><strong>contact@certibiocide.eu</strong><small>Réponse sous 24 h ouvrées</small></span></a></li>
+          </ul>
+      </aside>
     </div>
-
   </main>
 
   <!-- ═══════════ FOOTER ═══════════ -->
@@ -262,6 +251,6 @@
       </div>
     </div>
   </footer>
-  <script src="design-system.js" defer></script>
+  <script src="/design-system.js" defer></script>
 </body>
 </html>

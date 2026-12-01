@@ -19,10 +19,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="/design-system.css">
 </head>
 
-<body>
+<body data-no-action-bar>
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
   <!-- HEADER -->
@@ -114,38 +114,21 @@
   </div>
 
   <main id="main-content">
-    <section style="min-height:70vh;display:flex;align-items:center;justify-content:center;padding:var(--space-20) var(--space-6);background:linear-gradient(160deg,#F0FDF4 0%,#DCFCE7 40%,#F8FAFC 100%);">
-      <div style="max-width:560px;width:100%;text-align:center;">
-
-        <!-- Icône succès -->
-        <div style="width:80px;height:80px;background:var(--color-brand);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-6);box-shadow:0 8px 24px rgb(22 163 74 / 0.3);">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg>
+    <section class="thanks">
+      <div class="thanks-inner">
+        <span class="thanks-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-check"></use></svg></span>
+        <h1 class="thanks-title">Merci, nous avons bien reçu votre demande</h1>
+        <p class="thanks-lead">Un conseiller vous rappelle <strong>sous 24 h ouvrées</strong> au numéro indiqué. Si vous attendez un e-mail de notre part, pensez à vérifier vos courriers indésirables.</p>
+        <p class="included-title">Besoin d’une réponse plus rapide ?</p>
+        <ul class="contact-options" data-cb-location="merci">
+            <li><a href="tel:+33744313608" class="contact-option"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-phone"></use></svg><span><strong>07 44 31 36 08</strong><small><span class="todo">[À COMPLÉTER : jours et horaires d’appel]</span></small></span></a></li>
+            <li><a href="https://wa.me/33744313608?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20formation%20Certibiocide." class="contact-option" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-message"></use></svg><span><strong>WhatsApp</strong><small>Réponse rapide par message</small></span></a></li>
+            <li><a href="mailto:contact@certibiocide.eu" class="contact-option"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-mail"></use></svg><span><strong>contact@certibiocide.eu</strong><small>Réponse sous 24 h ouvrées</small></span></a></li>
+          </ul>
+        <div class="thanks-actions">
+          <a href="/" class="btn btn--primary btn--lg">Retour à l’accueil</a>
+          <a href="/formation-certibiocide" class="btn btn--secondary btn--lg">Voir les formations</a>
         </div>
-
-        <h1 style="font-size:var(--text-4xl);font-weight:800;color:var(--color-text-primary);margin-bottom:var(--space-4);line-height:1.15;">Merci, votre message<br>a bien été envoyé !</h1>
-
-        <p style="font-size:var(--text-lg);color:var(--color-text-secondary);line-height:1.7;margin-bottom:var(--space-8);">
-          Notre équipe a bien reçu votre demande et vous répondra <strong>sous 24h ouvrées</strong>. Pensez à vérifier vos spams si vous ne recevez pas de réponse.
-        </p>
-
-        <!-- Réassurance -->
-        <div style="display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-10);text-align:left;">
-          <div style="display:flex;align-items:center;gap:var(--space-3);background:white;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);">
-            <span style="width:36px;height:36px;background:var(--color-brand-light);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;color:var(--color-brand);flex-shrink:0;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-clock"></use></svg></span>
-            <span style="font-size:var(--text-sm);color:var(--color-text-secondary);">Réponse garantie <strong style="color:var(--color-text-primary);">sous 24h ouvrées</strong></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:var(--space-3);background:white;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);">
-            <span style="width:36px;height:36px;background:var(--color-brand-light);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;color:var(--color-brand);flex-shrink:0;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-mail"></use></svg></span>
-            <span style="font-size:var(--text-sm);color:var(--color-text-secondary);">Vous pouvez aussi nous écrire directement : <a href="mailto:contact@certibiocide.eu" style="color:var(--color-brand);font-weight:600;">contact@certibiocide.eu</a></span>
-          </div>
-        </div>
-
-        <!-- CTAs -->
-        <div style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap;">
-          <a href="/" class="btn btn--primary btn--lg">Retour à l'accueil →</a>
-          <a href="/certibiocide-desinfectants" class="btn btn--secondary btn--lg">Voir les formations</a>
-        </div>
-
       </div>
     </section>
   </main>
@@ -207,6 +190,6 @@
     </div>
   </footer>
 
-  <script src="design-system.js" defer></script>
+  <script src="/design-system.js" defer></script>
 </body>
 </html>

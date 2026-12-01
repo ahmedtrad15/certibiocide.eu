@@ -20,8 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="design-system.css">
-  <link rel="stylesheet" href="seo-additions.css">
+  <link rel="stylesheet" href="/design-system.css">
   <link rel="icon" type="image/jpeg" href="/media/logo.jpg">
 
   <!-- Open Graph -->
@@ -209,8 +208,8 @@
   <main class="article-main">
     <div class="article-layout">
 
-      <aside class="article-toc">
-        <h2 class="toc-title">Sommaire</h2>
+      <details class="article-toc" open>
+          <summary class="toc-title">Sommaire</summary>
         <ol class="toc-list">
           <li><a href="#en-bref">En bref</a></li>
           <li><a href="#definition">Qu'est-ce que la désinfection raisonnée ?</a></li>
@@ -222,7 +221,7 @@
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#sources">Sources officielles</a></li>
         </ol>
-      </aside>
+      </details>
 
       <article class="article-body">
 
@@ -512,7 +511,7 @@
       </div>
     </div>
   </footer>
-  <script src="design-system.js" defer></script>
+  <script src="/design-system.js" defer></script>
 
 </body>
 </html>

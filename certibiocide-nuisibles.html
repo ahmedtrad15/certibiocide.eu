@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="/design-system.css">
   <link rel="icon" type="image/jpeg" href="/media/logo.jpg">
 
   <meta property="og:title" content="Certibiocide Nuisibles : formation 21h — TP14, TP18, TP20">
@@ -186,7 +186,7 @@
 
   <!-- HERO -->
   <section class="article-hero-section" style="background:linear-gradient(135deg,#FEE2E2 0%,#FFF1F2 100%);">
-    <div class="article-hero-container" style="display:grid;grid-template-columns:1fr 420px;gap:var(--space-12);align-items:center;">
+    <div class="article-hero-container u-d-grid u-cols-1fr-420px u-gap-12 u-items-center">
       <div>
         <div class="article-hero-meta">
           <span class="certibio-tag" style="background:var(--cocon-nuisibles);">Techniciens 3D — TP14, TP18, TP20</span>
@@ -195,13 +195,13 @@
         <h1>Formation Certibiocide Nuisibles : 21h en visioconférence pour techniciens 3D</h1>
         <p class="article-chapeau">Le <strong>Certibiocide Nuisibles</strong> est obligatoire pour tout technicien 3D (dératisation, désinsectisation, désinfection) qui utilise, achète ou vend des produits biocides <strong>TP14, TP18 ou TP20</strong>. Cette certification individuelle de <strong>21 heures</strong> (3 jours) est proposée <strong>100 % en visioconférence</strong>, partout en France. Notre taux de réussite au QCM est de <strong>99 %</strong>.</p>
       </div>
-      <div style="position:relative;">
-        <img src="/media/certibiocide-nuisibles.jpg"
+      <div class="u-pos-relative">
+        <img class="u-fit-cover u-w-100pct" src="/media/certibiocide-nuisibles.jpg"
              alt="Technicien 3D en intervention — formation Certibiocide Nuisibles"
              width="420" height="340"
-             style="border-radius:var(--radius-2xl);object-fit:cover;width:100%;box-shadow:var(--shadow-xl);"
+             style="border-radius:var(--radius-2xl);box-shadow:var(--shadow-xl);"
              loading="eager">
-        <div style="position:absolute;bottom:-16px;left:-16px;background:white;border-radius:var(--radius-xl);padding:var(--space-3) var(--space-4);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:var(--space-3);">
+        <div class="u-pos-absolute u-bottom-16px u-left-16px u-p-3-4 u-d-flex u-items-center u-gap-3" style="background:white;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);">
           <span style="font-size:1.5rem;"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-bug"></use></svg></span>
           <div>
             <div style="font-size:var(--text-lg);font-weight:800;color:var(--cocon-nuisibles);line-height:1;">21h</div>
@@ -211,20 +211,14 @@
       </div>
     </div>
   </section>
-  <style>
-    @media (max-width: 900px) {
-      .article-hero-container[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
-      .article-hero-container[style*="grid-template-columns"] > div:last-child { display: none; }
-    }
-  </style>
 
   <!-- CORPS -->
   <main class="article-main" id="main-content">
     <div class="article-layout">
 
       <!-- SOMMAIRE -->
-      <aside class="article-toc">
-        <h2 class="toc-title">Sommaire</h2>
+      <details class="article-toc" open>
+          <summary class="toc-title">Sommaire</summary>
         <ol class="toc-list">
           <li><a href="#en-bref">En bref — résumé</a></li>
           <li><a href="#definition">Qu'est-ce que le Certibiocide Nuisibles ?</a></li>
@@ -237,7 +231,7 @@
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#sources">Sources officielles</a></li>
         </ol>
-      </aside>
+      </details>
 
       <!-- CONTENU -->
       <article class="article-body">
@@ -426,21 +420,20 @@
         </section>
 
         <!-- CTA MILIEU -->
-        <div class="cta-milieu" style="display:grid;grid-template-columns:1fr 280px;gap:0;overflow:hidden;padding:0;text-align:left;">
-          <div class="cta-milieu-content" style="padding:var(--space-8);">
+        <div class="cta-milieu u-d-grid u-cols-1fr-280px u-gap-0 u-ovf-hidden u-p-0 u-ta-left">
+          <div class="cta-milieu-content u-p-8">
             <h3>Réservez votre session Certibiocide Nuisibles</h3>
             <p>Formation 100 % en visioconférence · 21h — 3 jours · France entière · Certificat sous 24h</p>
-            <div class="cta-buttons" style="justify-content:flex-start;margin-top:var(--space-4);">
+            <div class="cta-buttons u-justify-flex-start u-mt-4">
               <a href="/inscription" class="btn btn--secondary btn--lg">Réserver ma session →</a>
               <a href="/#contact" class="btn btn--secondary btn--lg">Devis groupe</a>
             </div>
           </div>
-          <img src="/media/exterminator.jpg"
+          <img class="u-w-100pct u-h-100pct u-fit-cover u-d-block" src="/media/exterminator.jpg"
                alt="Technicien 3D en intervention — Certibiocide Nuisibles"
-               style="width:100%;height:100%;object-fit:cover;display:block;"
+              
                loading="lazy">
         </div>
-        <style>@media(max-width:700px){.cta-milieu[style*="grid-template-columns"]{grid-template-columns:1fr !important} .cta-milieu[style*="grid-template-columns"] img{display:none}}</style>
 
         <!-- VISIO -->
         <section id="visio">
@@ -606,6 +599,6 @@
     </div>
   </footer>
 
-  <script src="design-system.js" defer></script>
+  <script src="/design-system.js" defer></script>
 </body>
 </html>
