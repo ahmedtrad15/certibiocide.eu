@@ -17,8 +17,8 @@
   <link rel="canonical" href="https://certibiocide.eu/certibiocide-nuisibles.html.html.html.html.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"></noscript>
   <link rel="stylesheet" href="design-system.css">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png">
@@ -214,7 +214,7 @@
           <dl class="booking-card-facts">
             <div><dt>Durée</dt><dd>21 h — 3 jours</dd></div>
             <div><dt>Tarif</dt><dd><strong>490 € TTC</strong><br>CPF ou financement personnel</dd></div>
-            <div><dt>Prochaine session</dt><dd>Toute l’année, sur demande</dd></div>
+            <div><dt>Prochaine session</dt><dd data-next-session="nuisibles">Toute l’année, sur demande</dd></div>
           </dl>
           <p class="booking-card-sub">Inclus</p>
           <ul class="booking-card-included">
@@ -242,7 +242,7 @@
           <dl class="booking-card-facts">
             <div><dt>Durée</dt><dd>21 h — 3 jours</dd></div>
             <div><dt>Tarif</dt><dd><strong>490 € TTC</strong><br>CPF ou financement personnel</dd></div>
-            <div><dt>Prochaine session</dt><dd>Toute l’année, sur demande</dd></div>
+            <div><dt>Prochaine session</dt><dd data-next-session="nuisibles">Toute l’année, sur demande</dd></div>
           </dl>
           <div class="booking-card-actions">
             <a href="inscription.html?formation=nuisibles" class="btn btn--primary btn--lg btn--block">Réserver ma session</a>
@@ -253,6 +253,7 @@
           <summary class="toc-title">Sommaire</summary>
         <ol class="toc-list">
           <li><a href="#en-bref">En bref — résumé</a></li>
+          <li><a href="#sessions">Prochaines sessions</a></li>
           <li><a href="#definition">Qu'est-ce que le Certibiocide Nuisibles ?</a></li>
           <li><a href="#qui-est-concerne">Qui doit l'obtenir ?</a></li>
           <li><a href="#tp14-tp18-tp20">TP14, TP18, TP20 : quels produits ?</a></li>
@@ -283,6 +284,14 @@
         </section>
 
         <!-- DÉFINITION -->
+        <section id="sessions" class="sessions" aria-labelledby="sessions-title">
+          <h2 id="sessions-title">Prochaines sessions</h2>
+          <div class="sessions-info" data-sessions-info="nuisibles"></div>
+          <div class="sessions-calendar" data-sessions="nuisibles">
+            <noscript><p>Le calendrier des sessions nécessite JavaScript. Appelez-nous au <a href="tel:+33744313608">07 44 31 36 08</a> pour connaître les dates.</p></noscript>
+          </div>
+        </section>
+
         <section id="definition">
           <h2>Qu'est-ce que la certification Certibiocide Nuisibles ?</h2>
           <p>Le <strong>Certibiocide Nuisibles</strong> est un certificat individuel réglementaire attestant que son titulaire maîtrise les conditions d'utilisation professionnelle des <strong>produits biocides contre les nuisibles</strong> : rodenticides (TP14), insecticides à usage professionnel (TP18) et produits contre les autres vertébrés (TP20). Il est délivré à l'issue d'une formation de 21 heures sanctionnée par un QCM.</p>
@@ -694,6 +703,7 @@
     </div>
   </footer>
 
+  <script src="assets/sessions.js" defer></script>
   <script src="design-system.js" defer></script>
 </body>
 </html>
