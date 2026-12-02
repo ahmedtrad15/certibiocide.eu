@@ -2695,3 +2695,15 @@ a.sessions-chip:focus-visible { outline: 2px solid var(--color-brand); outline-o
   .sessions-tab, .sessions-tab + .sessions-tab { flex: 1 1 0; min-width: 0; white-space: normal; padding: var(--space-3) var(--space-2); }
   .sessions-tab-name { font-size: var(--text-base); line-height: 1.25; }
 }
+
+/* ═════════════════════════════════════════════════════════════════
+   32. Photos (media/*.webp)
+   ═════════════════════════════════════════════════════════════════ */
+.article-figure, .page-figure, .aside-figure { margin: 0 0 var(--space-6); }
+.article-figure img, .page-figure img, .aside-figure img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-lg); background: var(--color-bg-secondary); }
+.article-body section > .article-figure { margin-top: var(--space-4); }
+.page-figure { margin-top: var(--space-4); }
+.aside-figure img { aspect-ratio: 16 / 10; }
+.course-card-img { display: block; width: calc(100% + 2 * var(--course-card-pad, var(--space-6))); max-width: none; height: auto; aspect-ratio: 3 / 1; object-fit: cover; margin: calc(-1 * var(--course-card-pad, var(--space-6))) calc(-1 * var(--course-card-pad, var(--space-6))) var(--space-5); }
+.formation-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); margin-bottom: var(--space-4); }
+.card-blog-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
