@@ -568,10 +568,32 @@
     initHeader(); initTOC(); initAccordion(); initBlog(); initCounters(); initSmoothScroll(); initImages();
     initConsent(); initClickTracking(); initThanksPage();
     document.querySelectorAll('form[data-cb-lead]').forEach(initForm);
-    initActionBar(); initSelector(); initSessions();
+    initActionBar(); initSelector(); initReveal(); initSessions();
   };
 
-
+  /* ════════ 12. ANIMATIONS AU DÉFILEMENT ════════
+     Les éléments apparaissent en fondu quand ils entrent à l'écran.
+     Rien n'est masqué sans JavaScript ni quand l'utilisateur
+     a demandé moins d'animations. */
+  function initReveal() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sel = ['.section-header', '.trust-item', '.usp-card', '.step-card', '.card-blog', '.card-feature', '.selector', '.accordion-item',
+      '.faq-group-title', '.lead-box', '.guides-list li', '.related-posts-grid > *', '.contact-layout > *', '.day-plan > *',
+      '.article-body > section > h2', '.figure-cpf', '.cta-final', '.encadre-bref'].join(',');
+    const els = [...document.querySelectorAll(sel)].filter((el) => !el.closest('.ds-header, .ds-mobile-menu, .consent, .course-aside'));
+    const vh = innerHeight;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach((el) => {
+      if (el.getBoundingClientRect().top < vh) return; // déjà visible au chargement : pas d'effet
+      const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.matches(sel)) : [];
+      const i = Math.max(0, sibs.indexOf(el));
+      el.style.setProperty('--reveal-delay', `${Math.min(i, 5) * 70}ms`);
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
 
   /* ════════ 13. SESSIONS (données : assets/sessions.js) ════════
      Remplit le calendrier, la « prochaine session » et la liste
