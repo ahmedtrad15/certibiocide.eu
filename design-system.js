@@ -568,30 +568,103 @@
     initHeader(); initTOC(); initAccordion(); initBlog(); initCounters(); initSmoothScroll(); initImages();
     initConsent(); initClickTracking(); initThanksPage();
     document.querySelectorAll('form[data-cb-lead]').forEach(initForm);
-    initActionBar(); initSelector(); initReveal();
+    initActionBar(); initSelector(); initSessions();
   };
 
-  /* ════════ 12. ANIMATIONS AU DÉFILEMENT ════════
-     Les éléments apparaissent en fondu quand ils entrent à l'écran.
-     Rien n'est masqué sans JavaScript ni quand l'utilisateur
-     a demandé moins d'animations. */
-  function initReveal() {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const sel = ['.section-header', '.trust-item', '.usp-card', '.step-card', '.card-blog', '.card-feature', '.selector', '.accordion-item',
-      '.faq-group-title', '.lead-box', '.guides-list li', '.related-posts-grid > *', '.contact-layout > *', '.day-plan > *',
-      '.article-body > section > h2', '.figure-cpf', '.cta-final', '.encadre-bref'].join(',');
-    const els = [...document.querySelectorAll(sel)].filter((el) => !el.closest('.ds-header, .ds-mobile-menu, .consent, .course-aside'));
-    const vh = innerHeight;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach((el) => {
-      if (el.getBoundingClientRect().top < vh) return; // déjà visible au chargement : pas d'effet
-      const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.matches(sel)) : [];
-      const i = Math.max(0, sibs.indexOf(el));
-      el.style.setProperty('--reveal-delay', `${Math.min(i, 5) * 70}ms`);
-      el.classList.add('reveal');
-      io.observe(el);
+
+
+  /* ════════ 13. SESSIONS (données : assets/sessions.js) ════════
+     Remplit le calendrier, la « prochaine session » et la liste
+     « Session souhaitée » du formulaire à partir d'une seule source.
+     Les sessions terminées sont masquées automatiquement. */
+  const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const DAYS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  const DAYS_LONG = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const parseDay = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+  const dayNum = (d) => (d.getDate() === 1 ? '1er' : String(d.getDate()));
+  const rangeLabel = (s, e) => (s.getMonth() === e.getMonth()
+    ? `${dayNum(s)} – ${dayNum(e)} ${MONTHS[s.getMonth()]} ${s.getFullYear()}`
+    : `${dayNum(s)} ${MONTHS[s.getMonth()]} – ${dayNum(e)} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`);
+  const rangeLong = (s, e) => `du ${DAYS_LONG[s.getDay()]} ${dayNum(s)} au ${DAYS_LONG[e.getDay()]} ${dayNum(e)} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`;
+  function upcoming(key) {
+    const c = (window.CB_SESSIONS || {})[key];
+    if (!c || !Array.isArray(c.dates)) return null;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const seen = new Set();
+    const list = c.dates.map(([a, b]) => ({ id: a, start: parseDay(a), end: parseDay(b) }))
+      .filter((x) => x.end >= today && !seen.has(x.id) && seen.add(x.id))
+      .sort((x, y) => x.start - y.start);
+    return { conf: c, list };
+  }
+  function initSessions() {
+    // Prochaine session (le texte d'origine reste affiché s'il n'y a plus de date)
+    document.querySelectorAll('[data-next-session]').forEach((el) => {
+      const u = upcoming(el.dataset.nextSession);
+      if (u && u.list.length) el.textContent = rangeLabel(u.list[0].start, u.list[0].end);
+    });
+    // Informations communes
+    document.querySelectorAll('[data-sessions-info]').forEach((el) => {
+      const u = upcoming(el.dataset.sessionsInfo);
+      if (!u) return;
+      el.innerHTML = `<p class="sessions-title">${u.conf.titre}</p>
+        <dl class="sessions-facts">
+          <div><dt>Horaires</dt><dd>${u.conf.horaires}</dd></div>
+          <div><dt>Modalité</dt><dd>${u.conf.modalite}</dd></div>
+          <div><dt>Dates</dt><dd>${u.list.length} session${u.list.length > 1 ? 's' : ''} programmée${u.list.length > 1 ? 's' : ''}</dd></div>
+        </dl>`;
+    });
+    // Calendrier groupé par mois
+    document.querySelectorAll('[data-sessions]').forEach((el) => {
+      const key = el.dataset.sessions; const u = upcoming(key);
+      if (!u) return;
+      if (!u.list.length) { el.innerHTML = `<p>Les prochaines dates seront publiées prochainement. Appelez-nous au <a href="${CFG.phoneHref}">${CFG.phoneLabel}</a>.</p>`; return; }
+      const groups = new Map();
+      u.list.forEach((x) => { const k = `${MONTHS[x.start.getMonth()]} ${x.start.getFullYear()}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+      const VISIBLE_MONTHS = 3;
+      const block = ([month, rows]) => `<section class="sessions-month" aria-label="Sessions de ${month}">
+          <h3 class="sessions-month-title">${month.charAt(0).toUpperCase() + month.slice(1)}</h3>
+          <ul class="sessions-list">${rows.map((x) => `
+            <li class="sessions-row">
+              <span class="sessions-date"><span class="sessions-days">${x.start.getDate()}–${x.end.getDate()}</span>
+              <span class="sessions-weekdays">${DAYS[x.start.getDay()]} – ${DAYS[x.end.getDay()]}</span></span>
+              <a class="sessions-book" href="${CFG.bookingUrl}?formation=${key}&amp;session=${x.id}" aria-label="Réserver la session ${rangeLong(x.start, x.end)}">Réserver</a>
+            </li>`).join('')}
+          </ul>
+        </section>`;
+      const all = [...groups];
+      const first = all.slice(0, VISIBLE_MONTHS); const rest = all.slice(VISIBLE_MONTHS);
+      const restCount = rest.reduce((n, [, rows]) => n + rows.length, 0);
+      el.innerHTML = first.map(block).join('') + (rest.length ? `
+        <div class="sessions-rest" id="sessions-rest-${key}" hidden>${rest.map(block).join('')}</div>
+        <p class="sessions-toggle-wrap"><button type="button" class="btn btn--secondary sessions-toggle" aria-expanded="false" aria-controls="sessions-rest-${key}">Afficher les ${restCount} autres dates (${rest[0][0]} – ${rest[rest.length - 1][0]})</button></p>` : '');
+      const btn = el.querySelector('.sessions-toggle');
+      if (btn) btn.addEventListener('click', () => {
+        const box = el.querySelector('.sessions-rest'); const open = box.hidden;
+        box.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Masquer les dates suivantes' : `Afficher les ${restCount} autres dates (${rest[0][0]} – ${rest[rest.length - 1][0]})`;
+      });
+    });
+    // Formulaire d'inscription : liste « Session souhaitée »
+    document.querySelectorAll('[data-session-field]').forEach((group) => {
+      const key = group.dataset.sessionField; const u = upcoming(key);
+      const select = group.querySelector('select');
+      const form = group.closest('form');
+      const formation = form && form.querySelector('[name="formation"]');
+      if (!u || !u.list.length || !select || !formation) return;
+      u.list.forEach((x) => {
+        const o = document.createElement('option');
+        o.value = `${rangeLabel(x.start, x.end)} (${x.id})`;
+        o.textContent = `${rangeLabel(x.start, x.end)} · ${DAYS[x.start.getDay()]} – ${DAYS[x.end.getDay()]}`;
+        o.dataset.id = x.id;
+        select.appendChild(o);
+      });
+      const wanted = new URLSearchParams(location.search).get('session');
+      if (wanted) {
+        const opt = [...select.options].find((o) => o.dataset.id === wanted);
+        if (opt) { opt.selected = true; if (!formation.value) formation.value = u.conf.formation; }
+      }
+      const sync = () => { group.hidden = formation.value !== u.conf.formation; if (group.hidden) select.value = ''; };
+      formation.addEventListener('change', sync); sync();
     });
   }
 
