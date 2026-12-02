@@ -502,7 +502,6 @@
     bar.dataset.cbLocation = 'mobile_bar';
     bar.innerHTML = `
       <a class="action-bar-btn" href="${CFG.phoneHref}">${icon('phone')}<span>Appeler</span></a>
-      <a class="action-bar-btn" href="${CFG.whatsappHref}" target="_blank" rel="noopener">${icon('message')}<span>WhatsApp</span></a>
       <a class="action-bar-btn action-bar-btn--primary" href="${booking}">${icon('calendar')}<span>Réserver</span></a>`;
     document.body.append(bar);
     root.classList.add('has-action-bar');
@@ -596,97 +595,148 @@
   }
 
   /* ════════ 13. SESSIONS (données : assets/sessions.js) ════════
-     Remplit le calendrier, la « prochaine session » et la liste
-     « Session souhaitée » du formulaire à partir d'une seule source.
-     Les sessions terminées sont masquées automatiquement. */
+     Une seule source pour : le calendrier des pages formation, les onglets
+     de l'accueil, la « Prochaine session » des cartes et la liste
+     « Session souhaitée » du formulaire. Les sessions terminées sont
+     masquées automatiquement. */
   const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const DAYS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
   const DAYS_LONG = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   const parseDay = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
   const dayNum = (d) => (d.getDate() === 1 ? '1er' : String(d.getDate()));
-  const rangeLabel = (s, e) => (s.getMonth() === e.getMonth()
-    ? `${dayNum(s)} – ${dayNum(e)} ${MONTHS[s.getMonth()]} ${s.getFullYear()}`
-    : `${dayNum(s)} ${MONTHS[s.getMonth()]} – ${dayNum(e)} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`);
-  const rangeLong = (s, e) => `du ${DAYS_LONG[s.getDay()]} ${dayNum(s)} au ${DAYS_LONG[e.getDay()]} ${dayNum(e)} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`;
+  const sameDay = (s, e) => s.getTime() === e.getTime();
+  const rangeLabel = (s, e) => {
+    if (sameDay(s, e)) return `${dayNum(s)} ${MONTHS[s.getMonth()]} ${s.getFullYear()}`;
+    return s.getMonth() === e.getMonth()
+      ? `${dayNum(s)} – ${dayNum(e)} ${MONTHS[s.getMonth()]} ${s.getFullYear()}`
+      : `${dayNum(s)} ${MONTHS[s.getMonth()]} – ${dayNum(e)} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`;
+  };
+  const rangeLong = (s, e) => (sameDay(s, e)
+    ? `du ${DAYS_LONG[s.getDay()]} ${dayNum(s)} ${MONTHS[s.getMonth()]} ${s.getFullYear()}`
+    : `du ${DAYS_LONG[s.getDay()]} ${dayNum(s)} au ${DAYS_LONG[e.getDay()]} ${dayNum(e)} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`);
+  const weekdays = (s, e) => (sameDay(s, e) ? DAYS[s.getDay()] : `${DAYS[s.getDay()]} – ${DAYS[e.getDay()]}`);
+  const dayRange = (s, e) => (sameDay(s, e) ? String(s.getDate()) : `${s.getDate()}–${e.getDate()}`);
+  const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
   function upcoming(key) {
     const c = (window.CB_SESSIONS || {})[key];
     if (!c || !Array.isArray(c.dates)) return null;
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const seen = new Set();
-    const list = c.dates.map(([a, b]) => ({ id: a, start: parseDay(a), end: parseDay(b) }))
+    const list = c.dates.map(([a, b]) => ({ id: a, start: parseDay(a), end: parseDay(b || a) }))
       .filter((x) => x.end >= today && !seen.has(x.id) && seen.add(x.id))
       .sort((x, y) => x.start - y.start);
-    return { conf: c, list };
+    return { key, conf: c, list };
   }
+  const bookingHref = (key, x) => `${CFG.bookingUrl}?formation=${key}&amp;session=${x.id}`;
+
+  function renderCalendar(el) {
+    const key = el.dataset.sessions; const u = upcoming(key);
+    if (!u) return;
+    if (!u.list.length) { el.innerHTML = `<p class="sessions-empty">Les prochaines dates seront publiées prochainement. Appelez-nous au <a href="${CFG.phoneHref}">${CFG.phoneLabel}</a>.</p>`; return; }
+    const groups = new Map();
+    u.list.forEach((x) => { const k = `${MONTHS[x.start.getMonth()]} ${x.start.getFullYear()}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+    const block = ([month, rows]) => `<div class="sessions-month">
+        <p class="sessions-month-title">${month.charAt(0).toUpperCase() + month.slice(1)}</p>
+        <ul class="sessions-list">${rows.map((x) => `
+          <li><a class="sessions-chip" href="${bookingHref(key, x)}" aria-label="Réserver la session ${rangeLong(x.start, x.end)}">
+            <span class="sessions-days">${dayRange(x.start, x.end)}</span>
+            <span class="sessions-weekdays">${weekdays(x.start, x.end)}</span>
+          </a></li>`).join('')}
+        </ul>
+      </div>`;
+    const limit = parseInt(el.dataset.sessionsMonths || '4', 10);
+    const all = [...groups]; const first = all.slice(0, limit); const rest = all.slice(limit);
+    const restCount = rest.reduce((n, [, rows]) => n + rows.length, 0);
+    const restLabel = () => `Afficher ${restCount > 1 ? `les ${restCount} autres dates` : 'l’autre date'} (${rest[0][0]}${rest.length > 1 ? ` – ${rest[rest.length - 1][0]}` : ''})`;
+    el.innerHTML = `<div class="sessions-grid">${first.map(block).join('')}${rest.length ? `<div class="sessions-rest" id="sessions-rest-${key}-${Math.random().toString(36).slice(2, 7)}" hidden>${rest.map(block).join('')}</div>` : ''}</div>
+      ${rest.length ? `<p class="sessions-toggle-wrap"><button type="button" class="sessions-toggle" aria-expanded="false">${restLabel()}</button></p>` : ''}`;
+    const btn = el.querySelector('.sessions-toggle');
+    if (btn) {
+      const box = el.querySelector('.sessions-rest');
+      btn.setAttribute('aria-controls', box.id);
+      btn.addEventListener('click', () => {
+        const open = box.hidden; box.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Masquer les dates suivantes' : restLabel();
+      });
+    }
+  }
+
+  function initSessionTabs(root) {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const k = { ArrowRight: 1, ArrowLeft: -1, Home: 'first', End: 'last' }[e.key];
+        if (k === undefined) return;
+        e.preventDefault();
+        const n = k === 'first' ? 0 : k === 'last' ? tabs.length - 1 : (i + k + tabs.length) % tabs.length;
+        select(tabs[n], true);
+      });
+    });
+    select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+  }
+
   function initSessions() {
     // Prochaine session (le texte d'origine reste affiché s'il n'y a plus de date)
     document.querySelectorAll('[data-next-session]').forEach((el) => {
       const u = upcoming(el.dataset.nextSession);
       if (u && u.list.length) el.textContent = rangeLabel(u.list[0].start, u.list[0].end);
     });
+    // Nombre de dates (onglets)
+    document.querySelectorAll('[data-sessions-count]').forEach((el) => {
+      const u = upcoming(el.dataset.sessionsCount);
+      if (u) el.textContent = plural(u.list.length, 'date');
+    });
     // Informations communes
     document.querySelectorAll('[data-sessions-info]').forEach((el) => {
       const u = upcoming(el.dataset.sessionsInfo);
       if (!u) return;
       el.innerHTML = `<p class="sessions-title">${u.conf.titre}</p>
-        <dl class="sessions-facts">
-          <div><dt>Horaires</dt><dd>${u.conf.horaires}</dd></div>
-          <div><dt>Modalité</dt><dd>${u.conf.modalite}</dd></div>
-          <div><dt>Dates</dt><dd>${u.list.length} session${u.list.length > 1 ? 's' : ''} programmée${u.list.length > 1 ? 's' : ''}</dd></div>
-        </dl>`;
+        <ul class="sessions-facts">
+          <li><span>Horaires</span> ${u.conf.horaires}</li>
+          <li><span>Modalité</span> ${u.conf.modalite}</li>
+        </ul>
+        <p class="sessions-hint">Cliquez sur une date pour réserver votre place.</p>`;
     });
-    // Calendrier groupé par mois
-    document.querySelectorAll('[data-sessions]').forEach((el) => {
-      const key = el.dataset.sessions; const u = upcoming(key);
-      if (!u) return;
-      if (!u.list.length) { el.innerHTML = `<p>Les prochaines dates seront publiées prochainement. Appelez-nous au <a href="${CFG.phoneHref}">${CFG.phoneLabel}</a>.</p>`; return; }
-      const groups = new Map();
-      u.list.forEach((x) => { const k = `${MONTHS[x.start.getMonth()]} ${x.start.getFullYear()}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
-      const VISIBLE_MONTHS = 3;
-      const block = ([month, rows]) => `<section class="sessions-month" aria-label="Sessions de ${month}">
-          <h3 class="sessions-month-title">${month.charAt(0).toUpperCase() + month.slice(1)}</h3>
-          <ul class="sessions-list">${rows.map((x) => `
-            <li class="sessions-row">
-              <span class="sessions-date"><span class="sessions-days">${x.start.getDate()}–${x.end.getDate()}</span>
-              <span class="sessions-weekdays">${DAYS[x.start.getDay()]} – ${DAYS[x.end.getDay()]}</span></span>
-              <a class="sessions-book" href="${CFG.bookingUrl}?formation=${key}&amp;session=${x.id}" aria-label="Réserver la session ${rangeLong(x.start, x.end)}">Réserver</a>
-            </li>`).join('')}
-          </ul>
-        </section>`;
-      const all = [...groups];
-      const first = all.slice(0, VISIBLE_MONTHS); const rest = all.slice(VISIBLE_MONTHS);
-      const restCount = rest.reduce((n, [, rows]) => n + rows.length, 0);
-      el.innerHTML = first.map(block).join('') + (rest.length ? `
-        <div class="sessions-rest" id="sessions-rest-${key}" hidden>${rest.map(block).join('')}</div>
-        <p class="sessions-toggle-wrap"><button type="button" class="btn btn--secondary sessions-toggle" aria-expanded="false" aria-controls="sessions-rest-${key}">Afficher les ${restCount} autres dates (${rest[0][0]} – ${rest[rest.length - 1][0]})</button></p>` : '');
-      const btn = el.querySelector('.sessions-toggle');
-      if (btn) btn.addEventListener('click', () => {
-        const box = el.querySelector('.sessions-rest'); const open = box.hidden;
-        box.hidden = !open; btn.setAttribute('aria-expanded', String(open));
-        btn.textContent = open ? 'Masquer les dates suivantes' : `Afficher les ${restCount} autres dates (${rest[0][0]} – ${rest[rest.length - 1][0]})`;
-      });
-    });
-    // Formulaire d'inscription : liste « Session souhaitée »
+    document.querySelectorAll('[data-sessions]').forEach(renderCalendar);
+    document.querySelectorAll('[data-sessions-tabs]').forEach(initSessionTabs);
+
+    // Formulaire d'inscription : liste « Session souhaitée » selon la formation choisie
     document.querySelectorAll('[data-session-field]').forEach((group) => {
-      const key = group.dataset.sessionField; const u = upcoming(key);
       const select = group.querySelector('select');
       const form = group.closest('form');
       const formation = form && form.querySelector('[name="formation"]');
-      if (!u || !u.list.length || !select || !formation) return;
-      u.list.forEach((x) => {
-        const o = document.createElement('option');
-        o.value = `${rangeLabel(x.start, x.end)} (${x.id})`;
-        o.textContent = `${rangeLabel(x.start, x.end)} · ${DAYS[x.start.getDay()]} – ${DAYS[x.end.getDay()]}`;
-        o.dataset.id = x.id;
-        select.appendChild(o);
-      });
-      const wanted = new URLSearchParams(location.search).get('session');
-      if (wanted) {
-        const opt = [...select.options].find((o) => o.dataset.id === wanted);
-        if (opt) { opt.selected = true; if (!formation.value) formation.value = u.conf.formation; }
-      }
-      const sync = () => { group.hidden = formation.value !== u.conf.formation; if (group.hidden) select.value = ''; };
-      formation.addEventListener('change', sync); sync();
+      if (!select || !formation) return;
+      const byFormation = {};
+      Object.keys(window.CB_SESSIONS || {}).forEach((k) => { const u = upcoming(k); if (u && u.list.length) byFormation[u.conf.formation] = u; });
+      const placeholder = select.options[0] ? select.options[0].cloneNode(true) : new Option('Je choisirai plus tard', '');
+      const fill = (u) => {
+        select.innerHTML = ''; select.appendChild(placeholder.cloneNode(true));
+        if (!u) return;
+        u.list.forEach((x) => {
+          const o = document.createElement('option');
+          o.value = `${rangeLabel(x.start, x.end)} (${x.id})`;
+          o.textContent = `${rangeLabel(x.start, x.end)} · ${weekdays(x.start, x.end)}`;
+          o.dataset.id = x.id;
+          select.appendChild(o);
+        });
+      };
+      const sync = () => { const u = byFormation[formation.value]; fill(u); group.hidden = !u; };
+      const params = new URLSearchParams(location.search);
+      const wantedKey = params.get('formation'); const wanted = params.get('session');
+      if (wanted && wantedKey && window.CB_SESSIONS && window.CB_SESSIONS[wantedKey] && !formation.value) formation.value = window.CB_SESSIONS[wantedKey].formation;
+      sync();
+      if (wanted) { const opt = [...select.options].find((o) => o.dataset.id === wanted); if (opt) opt.selected = true; }
+      formation.addEventListener('change', sync);
     });
   }
 
