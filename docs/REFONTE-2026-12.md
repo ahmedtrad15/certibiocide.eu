@@ -45,6 +45,18 @@ work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
   "Ce que dit la notice officielle" box and a fixed introduction.
 - **Cleanup:** unused images, `media.zip` and `exter.jpg` removed.
 
+### Update 7 — photos
+
+25 supplied photos, optimised to WebP in `media/` (descriptive French names, a
+1200 px version and a 640 px `-640` version; photos that were only 640 px wide have
+the small file only). They are used for:
+- the 35 blog articles that had no image: card thumbnail (blog, related posts,
+  homepage) and a photo at the top of the article;
+- homepage course cards, the Désinfectants and Nuisibles pages (3 photos each),
+  the "Nos formations" cards, "Qui sommes-nous" and the sign-up page;
+- `og:image` (social sharing) on 43 pages and `image` in the Article structured data.
+Every photo has a French alt text; photos below the fold load lazily.
+
 ### Update 6 — Désinfectants sessions, homepage tabs, no WhatsApp
 
 - **WhatsApp removed everywhere:** contact blocks (accueil, inscription, merci),
