@@ -45,7 +45,10 @@ work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
   "Ce que dit la notice officielle" box and a fixed introduction.
 - **Cleanup:** unused images, `media.zip` and `exter.jpg` removed.
 
-### Update 5 — visual refresh and session calendar (not yet deployed)
+### Update 5 — Nuisibles session calendar
+
+The visual refresh tried in this update was reverted at the owner's request: the
+design (styles, fonts, layout) is the previous version. Only the sessions remain.
 
 **Sessions (single source):** `assets/sessions.js`. Edit the `dates` list
 (start, end as `AAAA-MM-JJ`) and save; nothing else to touch. It feeds:
@@ -59,19 +62,7 @@ work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
   (`inscription.html?formation=nuisibles&session=2027-01-12`). The chosen session
   is sent with the form (`session` field) to Web3Forms and the backup webhook.
 Past sessions disappear on their own (a session stays listed until its last day).
-
-**Design system (section 31 of `design-system.css`, loaded last):**
-- Type: Source Serif 4 (titles) + Source Sans 3 (text), 17 px body, fluid scale
-  `--h1-fluid`, `--h2-fluid`, `--h3-fluid`.
-- Colour tokens: `--ink`, `--text`, `--muted`, `--paper`, `--sage-50/100`, `--rule`,
-  `--rule-strong`, `--forest-700/800/900`, `--leaf`, `--red-700`. All text pairs pass
-  WCAG AA (4.5:1+); field borders pass 3:1.
-- Flat surfaces: 1 px rules instead of shadows, 3–6 px radii, sentence-case labels,
-  left-aligned section titles, one content edge aligned with the logo.
-- Motion: decorative motion removed (scroll reveals, hover lifts, hero fade); only
-  state changes remain (menus, accordions, focus, colour on hover).
-- Fixed on the way: `--container-lg` was used but never defined (inner pages had no
-  max width); tablet header buttons; `[hidden]` overridden by component CSS.
+Code: section 13 of `design-system.js`; styles: section 31 of `design-system.css`.
 
 ### Update 4
 
