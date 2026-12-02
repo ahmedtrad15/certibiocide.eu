@@ -45,6 +45,19 @@ work on any host (GitHub Pages sub-folder, OVH, or opened straight from disk).
   "Ce que dit la notice officielle" box and a fixed introduction.
 - **Cleanup:** unused images, `media.zip` and `exter.jpg` removed.
 
+### Update 6 — Désinfectants sessions, homepage tabs, no WhatsApp
+
+- **WhatsApp removed everywhere:** contact blocks (accueil, inscription, merci),
+  mobile action bar (now Appeler + Réserver), and the FAQ answer that mentioned it.
+- **13 Certibiocide Désinfectants sessions** (one day, 09:00 – 17:00, en visio)
+  added to `assets/sessions.js`, next to the 28 Nuisibles sessions. One-day sessions
+  use the same date as start and end.
+- **Homepage "Prochaines sessions"** with two tabs (Désinfectants · Nuisibles),
+  keyboard accessible (arrow keys, Home/End). Each date is a link that opens the
+  sign-up form with the course and the session pre-selected.
+- Same date layout on both course pages; the next session shows on all four
+  course cards; the form's "Session souhaitée" list follows the chosen course.
+
 ### Update 5 — Nuisibles session calendar
 
 The visual refresh tried in this update was reverted at the owner's request: the

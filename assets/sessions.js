@@ -4,17 +4,38 @@
    Pour ajouter, déplacer ou supprimer une session : modifier la liste
    « dates » ci-dessous (format AAAA-MM-JJ, début puis fin), puis
    enregistrer. Toutes les pages se mettent à jour automatiquement :
-   - page Certibiocide Nuisibles (section « Prochaines sessions ») ;
-   - « Prochaine session » sur l'accueil et la page Nuisibles ;
+   - accueil : section « Prochaines sessions » (onglets par formation) ;
+   - pages Certibiocide Désinfectants et Nuisibles (« Prochaines sessions ») ;
+   - « Prochaine session » sur les cartes formation ;
    - liste « Session souhaitée » du formulaire d'inscription.
+   Session d'une journée : même date en début et en fin.
    Les sessions terminées disparaissent d'elles-mêmes.
    ===================================================================== */
 window.CB_SESSIONS = {
+  desinfectants: {
+    titre: 'Formation Distanciel Certibiocide Désinfectant – 1 journée',
+    horaires: '09:00 – 17:00',
+    modalite: 'En visio, Distanciel, depuis chez soi',
+    formation: 'Certibiocide Désinfectants (7 h)',   // valeur envoyée par le formulaire
+    page: 'certibiocide-desinfectants.html',
+    duree: '1 journée',
+    dates: [
+      ['2026-12-11', '2026-12-11'], ['2026-12-18', '2026-12-18'],
+      ['2027-01-07', '2027-01-07'], ['2027-01-22', '2027-01-22'],
+      ['2027-02-04', '2027-02-04'], ['2027-02-19', '2027-02-19'],
+      ['2027-03-11', '2027-03-11'], ['2027-03-26', '2027-03-26'],
+      ['2027-04-08', '2027-04-08'], ['2027-04-23', '2027-04-23'],
+      ['2027-05-13', '2027-05-13'], ['2027-05-28', '2027-05-28'],
+      ['2027-06-25', '2027-06-25'],
+    ],
+  },
   nuisibles: {
     titre: 'Formation Distanciel Certibiocides Nuisibles – 3 jours',
     horaires: '09:00 – 17:00',
     modalite: 'En visio, Distanciel, depuis chez soi',
     formation: 'Certibiocide Nuisibles (21 h)',   // valeur envoyée par le formulaire
+    page: 'certibiocide-nuisibles.html',
+    duree: '3 jours',
     dates: [
       // Décembre 2026
       ['2026-12-07', '2026-12-09'], ['2026-12-14', '2026-12-16'], ['2026-12-21', '2026-12-23'], ['2026-12-28', '2026-12-30'],

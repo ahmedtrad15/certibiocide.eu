@@ -250,7 +250,7 @@
             <dl class="course-card-facts">
               <div><dt>Durée</dt><dd>7 h — 1 journée</dd></div>
               <div><dt>Tarif</dt><dd><strong>145 €</strong> en financement personnel · 195 € via CPF</dd></div>
-              <div><dt>Prochaine session</dt><dd>Toute l’année, sur demande</dd></div>
+              <div><dt>Prochaine session</dt><dd data-next-session="desinfectants">Toute l’année, sur demande</dd></div>
             </dl>
             <a href="certibiocide-desinfectants.html" class="btn btn--primary btn--lg btn--block">Voir la formation Désinfectants</a>
           </article>
@@ -282,6 +282,39 @@
           <li class="trust-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-monitor"></use></svg><span><strong>100 % en visio</strong><small>partout en France, formateur en direct</small></span></li>
           <li class="trust-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg><span><strong>+3 000 stagiaires</strong><small>certifiés</small></span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════ PROCHAINES SESSIONS (données : assets/sessions.js) ═══════════ -->
+    <section class="section home-sessions" id="sessions" aria-labelledby="home-sessions-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="home-sessions-title">Prochaines sessions</h2>
+          <p>Formations en visioconférence, de 09:00 à 17:00. Choisissez une formation, puis une date.</p>
+        </div>
+        <div class="sessions-tabs" data-sessions-tabs>
+          <div class="sessions-tablist" role="tablist" aria-label="Choisir une formation">
+            <button type="button" class="sessions-tab" role="tab" id="tab-desinfectants" aria-controls="panel-desinfectants" aria-selected="true">
+              <span class="sessions-tab-name">Certibiocide Désinfectants</span>
+              <span class="sessions-tab-meta">1 journée · <span data-sessions-count="desinfectants">13 dates</span></span>
+            </button>
+            <button type="button" class="sessions-tab" role="tab" id="tab-nuisibles" aria-controls="panel-nuisibles" aria-selected="false" tabindex="-1">
+              <span class="sessions-tab-name">Certibiocide Nuisibles</span>
+              <span class="sessions-tab-meta">3 jours · <span data-sessions-count="nuisibles">28 dates</span></span>
+            </button>
+          </div>
+          <div class="sessions-panel" id="panel-desinfectants" role="tabpanel" aria-labelledby="tab-desinfectants" tabindex="0">
+            <div class="sessions-info" data-sessions-info="desinfectants"></div>
+            <div class="sessions-calendar" data-sessions="desinfectants" data-sessions-months="4"></div>
+            <p class="sessions-more"><a href="certibiocide-desinfectants.html">Voir le programme de la formation Désinfectants</a></p>
+          </div>
+          <div class="sessions-panel" id="panel-nuisibles" role="tabpanel" aria-labelledby="tab-nuisibles" tabindex="0" hidden>
+            <div class="sessions-info" data-sessions-info="nuisibles"></div>
+            <div class="sessions-calendar" data-sessions="nuisibles" data-sessions-months="4"></div>
+            <p class="sessions-more"><a href="certibiocide-nuisibles.html">Voir le programme de la formation Nuisibles</a></p>
+          </div>
+          <noscript><p>Le calendrier des sessions nécessite JavaScript. Appelez-nous au <a href="tel:+33744313608">07 44 31 36 08</a> pour connaître les dates.</p></noscript>
+        </div>
       </div>
     </section>
 
@@ -606,7 +639,6 @@
           <p class="contact-side-title">Vous préférez nous joindre directement ?</p>
           <ul class="contact-options" data-cb-location="contact">
             <li><a href="tel:+33744313608" class="contact-option"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg><span><strong>07 44 31 36 08</strong><small>Appel ou SMS, rappel sous 24 h ouvrées</small></span></a></li>
-            <li><a href="https://wa.me/33744313608?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20formation%20Certibiocide." class="contact-option" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message"></use></svg><span><strong>WhatsApp</strong><small>Réponse rapide par message</small></span></a></li>
             <li><a href="mailto:contact@formapest.com" class="contact-option"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span><strong>contact@formapest.com</strong><small>Réponse sous 24 h ouvrées</small></span></a></li>
           </ul>
           <img src="media/contact-certibiocide.jpg" alt="Formateur certibiocide.eu en tenue de protection" width="460" height="500" loading="lazy" class="contact-photo">
